@@ -1,0 +1,2 @@
+include USAGE.md export_manifest.json
+include tests/conftest.py

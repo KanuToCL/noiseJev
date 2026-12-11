@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noisejev"
+version = "0.1.0rc1"
+description = "Local streaming runner for the noiseJev-16k RC1 speech-fault detector"
+readme = "QUICKSTART.md"
+requires-python = ">=3.10"
+# No single SPDX expression: original code is Apache-2.0 (LICENSE), bundled Jev code keeps its notices.
+license-files = ["LICENSE", "NOTICE", "notices/**/*"]
+dependencies = [
+    "numpy>=1.26,<3",
+    "torch>=2.6,<3",
+    "safetensors==0.7.0",
+    "transformers==5.3.0",
+    "huggingface-hub>=1.0,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Source = "https://github.com/KanuToCL/noiseJev"
+Weights = "https://huggingface.co/kanutoCL/noiseJev-16k/tree/6af51818202c2110e94bd0f424ac155a4f64e7e4"
+
+[project.scripts]
+noisejev = "noisejev.__main__:main"
+noisejev-download = "noisejev.hub:main"
+
+[tool.setuptools]
+packages = ["noisejev", "noisejev._upstream"]
+
+[tool.setuptools.package-data]
+"noisejev._upstream" = ["mel_filters.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

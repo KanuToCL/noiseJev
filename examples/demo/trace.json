@@ -1,0 +1,5996 @@
+{
+ "schema": "noisejev.demo.v2",
+ "model": "kanutoCL/noiseJev-16k",
+ "revision": "6af51818202c2110e94bd0f424ac155a4f64e7e4",
+ "device": "cpu",
+ "runtime": {
+  "torch": "2.9.1+cpu",
+  "numpy": "2.3.5",
+  "threads": 8
+ },
+ "audio_sha256": "7d0b7fd48c27229cb7debca64235e30816ca02c78f06c71ef6b35621c61404ee",
+ "sample_rate": 16000,
+ "n_samples": 2416000,
+ "hop_samples": 7680,
+ "window_samples": 38400,
+ "labels": [
+  "noise",
+  "music",
+  "reverb",
+  "clipping",
+  "lowpass",
+  "highpass",
+  "codec",
+  "packet_loss",
+  "hum",
+  "clicks",
+  "pitch_shift",
+  "time_stretch"
+ ],
+ "thresholds": {
+  "noise": 0.99908895,
+  "music": 0.99752738,
+  "reverb": 0.99975154,
+  "clipping": 0.99994455,
+  "lowpass": 0.99986363,
+  "highpass": 0.99908895,
+  "codec": 0.99979657,
+  "packet_loss": 0.98787157,
+  "hum": 0.99966465,
+  "clicks": 0.98015969,
+  "pitch_shift": 0.96770454,
+  "time_stretch": 0.95689275
+ },
+ "off_ratio": 0.8,
+ "hold_samples": 16000,
+ "seed": 20261211,
+ "layout": "single",
+ "sources": {
+  "speech": {
+   "corpus": "VCTK 0.92",
+   "speaker": "p225",
+   "mic": "mic1",
+   "files": [
+    {
+     "file": "p225_001_mic1.flac",
+     "sha256": "2439aaaaf7edc055d4051a1c43c3130582dcb4c3f4c797936fe118208d06b1bb"
+    },
+    {
+     "file": "p225_002_mic1.flac",
+     "sha256": "dade5ee98727b5a41abdc55c25bf58d5dddae940f200924133974134942ba4fb"
+    },
+    {
+     "file": "p225_003_mic1.flac",
+     "sha256": "877a8327608bd37b82d125adca98bdf7c92c904dff8c58fb711d7d9be364dc99"
+    },
+    {
+     "file": "p225_004_mic1.flac",
+     "sha256": "1246c29924c2707cfe39c2123fbd37340fbe337000729a926aeffaeacde9050b"
+    },
+    {
+     "file": "p225_005_mic1.flac",
+     "sha256": "1447829bb068e0185a8dd7349abda9e16980148c220847a6785ae0be908b369a"
+    },
+    {
+     "file": "p225_006_mic1.flac",
+     "sha256": "d7e68924b9017ed970d9cc84b3efdf8da3e223ac6af686b614720d2d2ba6aceb"
+    },
+    {
+     "file": "p225_007_mic1.flac",
+     "sha256": "258816c57e92c23172295f50bd5130f4ba29bb0586c94ed697421f829b753b24"
+    },
+    {
+     "file": "p225_008_mic1.flac",
+     "sha256": "c4c4d3e1e128821c364db33fcec4b708e36edcea3bbc70f5334d6715aa4e00f9"
+    },
+    {
+     "file": "p225_009_mic1.flac",
+     "sha256": "e4ae82efddc866aea0ddd7b1b8cb6ed80c49a8019c8d929d86af6a7c47961942"
+    },
+    {
+     "file": "p225_010_mic1.flac",
+     "sha256": "251411400225ebb7534b0fe1f661af5ee7b4a055927a7218c67cee4846a04d9f"
+    },
+    {
+     "file": "p225_011_mic1.flac",
+     "sha256": "8eaa96bb597b8ea88198b35da6f4a4e546125bc92c114e0aaee1cd87e7f08bbb"
+    },
+    {
+     "file": "p225_012_mic1.flac",
+     "sha256": "41c0c7af9f64232a3e44d4b852d433688d49a58998bf0e42ed90846a27548815"
+    },
+    {
+     "file": "p225_013_mic1.flac",
+     "sha256": "904c0dee950a43ba0c6ae471211c93366aab99ee66fa8af4a63ab82fa2cdb928"
+    },
+    {
+     "file": "p225_014_mic1.flac",
+     "sha256": "5136377e0e01b41e23f942a682436db033270a24c5393d64aeadf340c106ddf6"
+    },
+    {
+     "file": "p225_016_mic1.flac",
+     "sha256": "1da4054fe912f09319bff9318a5c19895d3c9a72c05aae190b2c9c33ab856497"
+    },
+    {
+     "file": "p225_017_mic1.flac",
+     "sha256": "710247e1a38392be80eb477eccdad72b56bd0fca31d0b4be8df1dcbfbeb43d38"
+    },
+    {
+     "file": "p225_018_mic1.flac",
+     "sha256": "85b01dde78e700c9441c4e92301da9a281886c53e18452fa3fee0695a9c5c834"
+    },
+    {
+     "file": "p225_019_mic1.flac",
+     "sha256": "663b21c1c0c920c0648c16e5fc23c7e024c5e0e93d5aa83aab7e3021beedc3a7"
+    },
+    {
+     "file": "p225_020_mic1.flac",
+     "sha256": "490d1fccd08ade9e68914ec6f89794a203fb6b7258e4ec8608d1b6ddf75b208f"
+    },
+    {
+     "file": "p225_021_mic1.flac",
+     "sha256": "92b75593a8ff681f880cb70f1e9bc71c9549891e95a09427fabd9e844ebb0f57"
+    },
+    {
+     "file": "p225_022_mic1.flac",
+     "sha256": "a4a88b254b17544e05fb259ded18c294b133abda8ff515ae9c72e842b64ec9d0"
+    },
+    {
+     "file": "p225_023_mic1.flac",
+     "sha256": "ac0751ba9aebfe1ccf55066bdfb779a636232e7ce7965be2fbd8c69881a0489a"
+    },
+    {
+     "file": "p225_024_mic1.flac",
+     "sha256": "f90c5df56354f0ca529920d4517ed390e1187f0e278a80ee2964592c15d2b642"
+    },
+    {
+     "file": "p225_025_mic1.flac",
+     "sha256": "83799ca18bf2bec724b730f478398aed59b7a8bf60c061e19407a707563cf1e6"
+    },
+    {
+     "file": "p225_026_mic1.flac",
+     "sha256": "5bc1131498e55aa7451ef28ad529d77864b4ee32ae55b342705df3fd88536efe"
+    }
+   ]
+  },
+  "music": {
+   "corpus": "MUSAN",
+   "file": "music/rfm/music-rfm-0049.wav",
+   "crop_start_s": 30.0,
+   "sha256": "2580dc95bae7e05810d7519e0493a6fc3dfec5ac057eb2fbaae35d198a8da705"
+  },
+  "rir": {
+   "corpus": "RIRS_NOISES",
+   "file": "simulated_rirs/largeroom/Room002/Room002-00001.wav",
+   "sha256": "c82988d9e25e9035310f8d5e0c3cc00b10893e10b60830c317ec277c19c5a4c7"
+  }
+ },
+ "injections": [
+  {
+   "label": "noise",
+   "start_sample": 114345,
+   "end_sample": 210345,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "snr_db": 0.0,
+   "band_hz": [
+    100,
+    7000
+   ]
+  },
+  {
+   "label": "hum",
+   "start_sample": 306134,
+   "end_sample": 402134,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "f0_hz": 50,
+   "harmonics": 6,
+   "level_db": -16.0
+  },
+  {
+   "label": "lowpass",
+   "start_sample": 502583,
+   "end_sample": 598583,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "cutoff_hz": 1400,
+   "order": 6
+  },
+  {
+   "label": "clicks",
+   "start_sample": 694718,
+   "end_sample": 790718,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "per_second": 16,
+   "length_samples": [
+    8,
+    39
+   ],
+   "count": 96
+  },
+  {
+   "label": "pitch_shift",
+   "start_sample": 880408,
+   "end_sample": 976408,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "semitones": -7
+  },
+  {
+   "label": "music",
+   "start_sample": 1075888,
+   "end_sample": 1171888,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "snr_db": 0.0
+  },
+  {
+   "label": "clipping",
+   "start_sample": 1264950,
+   "end_sample": 1360950,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "percentile": 75
+  },
+  {
+   "label": "codec",
+   "start_sample": 1456720,
+   "end_sample": 1552720,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "format": "MP3",
+   "compression_level": 0.985,
+   "bitrate_mode": "CONSTANT",
+   "measured_delay_samples": 1105,
+   "approx_kbps": 8.1
+  },
+  {
+   "label": "packet_loss",
+   "start_sample": 1654889,
+   "end_sample": 1750889,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "frame_ms": 20,
+   "fraction": 0.26,
+   "lost_frames": 78
+  },
+  {
+   "label": "reverb",
+   "start_sample": 1847103,
+   "end_sample": 1943103,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "wet": 0.85
+  },
+  {
+   "label": "highpass",
+   "start_sample": 2032115,
+   "end_sample": 2128115,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "cutoff_hz": 950,
+   "order": 6
+  },
+  {
+   "label": "time_stretch",
+   "start_sample": 2228949,
+   "end_sample": 2324949,
+   "level": "strong",
+   "difference_gain": 1.0,
+   "rate": 0.7
+  }
+ ],
+ "outcomes": {
+  "rule": {
+   "tolerance_s": 0.1,
+   "evidence_window_s": 2.4
+  },
+  "summary": {
+   "episodes": 12,
+   "detected": 12,
+   "missed": 0,
+   "within_1s": 5,
+   "median_delay_s": 1.2417500000000001,
+   "false_alarm": 0,
+   "confusion": 2,
+   "repeat": 0,
+   "warmup": 0
+  },
+  "episodes": [
+   {
+    "label": "noise",
+    "start_s": 7.1465625,
+    "end_s": 13.1465625,
+    "outcome": "detected",
+    "alert_on_s": 7.68,
+    "delay_s": 0.5334,
+    "before_offset": true
+   },
+   {
+    "label": "hum",
+    "start_s": 19.133375,
+    "end_s": 25.133375,
+    "outcome": "detected",
+    "alert_on_s": 21.6,
+    "delay_s": 2.4666,
+    "before_offset": true
+   },
+   {
+    "label": "lowpass",
+    "start_s": 31.4114375,
+    "end_s": 37.4114375,
+    "outcome": "detected",
+    "alert_on_s": 34.56,
+    "delay_s": 3.1486,
+    "before_offset": true
+   },
+   {
+    "label": "clicks",
+    "start_s": 43.419875,
+    "end_s": 49.419875,
+    "outcome": "detected",
+    "alert_on_s": 43.68,
+    "delay_s": 0.2601,
+    "before_offset": true
+   },
+   {
+    "label": "pitch_shift",
+    "start_s": 55.0255,
+    "end_s": 61.0255,
+    "outcome": "detected",
+    "alert_on_s": 58.56,
+    "delay_s": 3.5345,
+    "before_offset": true
+   },
+   {
+    "label": "music",
+    "start_s": 67.243,
+    "end_s": 73.243,
+    "outcome": "detected",
+    "alert_on_s": 67.68,
+    "delay_s": 0.437,
+    "before_offset": true
+   },
+   {
+    "label": "clipping",
+    "start_s": 79.059375,
+    "end_s": 85.059375,
+    "outcome": "detected",
+    "alert_on_s": 81.12,
+    "delay_s": 2.0606,
+    "before_offset": true
+   },
+   {
+    "label": "codec",
+    "start_s": 91.045,
+    "end_s": 97.045,
+    "outcome": "detected",
+    "alert_on_s": 92.64,
+    "delay_s": 1.595,
+    "before_offset": true
+   },
+   {
+    "label": "packet_loss",
+    "start_s": 103.4305625,
+    "end_s": 109.4305625,
+    "outcome": "detected",
+    "alert_on_s": 103.68,
+    "delay_s": 0.2494,
+    "before_offset": true
+   },
+   {
+    "label": "reverb",
+    "start_s": 115.4439375,
+    "end_s": 121.4439375,
+    "outcome": "detected",
+    "alert_on_s": 116.16,
+    "delay_s": 0.7161,
+    "before_offset": true
+   },
+   {
+    "label": "highpass",
+    "start_s": 127.0071875,
+    "end_s": 133.0071875,
+    "outcome": "detected",
+    "alert_on_s": 128.16,
+    "delay_s": 1.1528,
+    "before_offset": true
+   },
+   {
+    "label": "time_stretch",
+    "start_s": 139.3093125,
+    "end_s": 145.3093125,
+    "outcome": "detected",
+    "alert_on_s": 140.64,
+    "delay_s": 1.3307,
+    "before_offset": true
+   }
+  ],
+  "extra": [
+   {
+    "label": "time_stretch",
+    "time_s": 57.12,
+    "kind": "confusion",
+    "during": "pitch_shift"
+   },
+   {
+    "label": "time_stretch",
+    "time_s": 69.6,
+    "kind": "confusion",
+    "during": "music"
+   }
+  ]
+ },
+ "clean_control": {
+  "seconds": 151.0,
+  "openings": []
+ },
+ "events": [
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "noise",
+   "score": 0.999714,
+   "end_sample": 122880,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "noise",
+   "score": 0.057056,
+   "end_sample": 245760,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "hum",
+   "score": 0.999864,
+   "end_sample": 345600,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "hum",
+   "score": 0.015478,
+   "end_sample": 430080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "lowpass",
+   "score": 0.999909,
+   "end_sample": 552960,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "lowpass",
+   "score": 0.000551,
+   "end_sample": 645120,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "clicks",
+   "score": 0.998778,
+   "end_sample": 698880,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "clicks",
+   "score": 0.001306,
+   "end_sample": 821760,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "time_stretch",
+   "score": 0.999849,
+   "end_sample": 913920,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "pitch_shift",
+   "score": 0.975896,
+   "end_sample": 936960,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "pitch_shift",
+   "score": 0.000797,
+   "end_sample": 1006080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "time_stretch",
+   "score": 0.058665,
+   "end_sample": 1006080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "music",
+   "score": 1.0,
+   "end_sample": 1082880,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "time_stretch",
+   "score": 0.974124,
+   "end_sample": 1113600,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "time_stretch",
+   "score": 0.012131,
+   "end_sample": 1144320,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "music",
+   "score": 0.002168,
+   "end_sample": 1205760,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "clipping",
+   "score": 0.999966,
+   "end_sample": 1297920,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "clipping",
+   "score": 0.03067,
+   "end_sample": 1390080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "codec",
+   "score": 0.999986,
+   "end_sample": 1482240,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "codec",
+   "score": 0.000308,
+   "end_sample": 1582080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "packet_loss",
+   "score": 0.99999,
+   "end_sample": 1658880,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "packet_loss",
+   "score": 0.200459,
+   "end_sample": 1774080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "reverb",
+   "score": 0.999999,
+   "end_sample": 1858560,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "reverb",
+   "score": 0.000406,
+   "end_sample": 1973760,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "highpass",
+   "score": 0.999801,
+   "end_sample": 2050560,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "highpass",
+   "score": 0.001658,
+   "end_sample": 2158080,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "on",
+   "label": "time_stretch",
+   "score": 0.999845,
+   "end_sample": 2250240,
+   "warmup": false
+  },
+  {
+   "type": "alert",
+   "kind": "off",
+   "label": "time_stretch",
+   "score": 0.002303,
+   "end_sample": 2365440,
+   "warmup": false
+  }
+ ],
+ "hops": [
+  {
+   "end_sample": 7680,
+   "scores": {
+    "noise": 0.01219914760440588,
+    "music": 0.0010810260428115726,
+    "reverb": 0.0057758307084441185,
+    "clipping": 0.00041465216781944036,
+    "lowpass": 8.175497350748628e-05,
+    "highpass": 0.00019131287990603596,
+    "codec": 0.0025148489512503147,
+    "packet_loss": 0.00032000101055018604,
+    "hum": 0.001985304057598114,
+    "clicks": 0.0008113102521747351,
+    "pitch_shift": 0.00023228208010550588,
+    "time_stretch": 0.0023299427703022957
+   }
+  },
+  {
+   "end_sample": 15360,
+   "scores": {
+    "noise": 0.005284533835947514,
+    "music": 0.0008864790434017777,
+    "reverb": 0.0008194045512937009,
+    "clipping": 0.0002811883168760687,
+    "lowpass": 0.0002087833418045193,
+    "highpass": 0.00020728811796288937,
+    "codec": 0.0007276972755789757,
+    "packet_loss": 0.00012613831495400518,
+    "hum": 0.0012981545878574252,
+    "clicks": 0.0005175679107196629,
+    "pitch_shift": 0.0001810272369766608,
+    "time_stretch": 0.0012475181138142943
+   }
+  },
+  {
+   "end_sample": 23040,
+   "scores": {
+    "noise": 0.004474629182368517,
+    "music": 0.00044606716255657375,
+    "reverb": 0.0005514414515346289,
+    "clipping": 8.874762716004625e-05,
+    "lowpass": 0.0003593015135265887,
+    "highpass": 0.00040668260771781206,
+    "codec": 0.0011006727581843734,
+    "packet_loss": 0.0004384666681289673,
+    "hum": 0.0010806770296767354,
+    "clicks": 0.0009130098624154925,
+    "pitch_shift": 0.00015067498316057026,
+    "time_stretch": 0.002237575128674507
+   }
+  },
+  {
+   "end_sample": 30720,
+   "scores": {
+    "noise": 0.004523112904280424,
+    "music": 0.00023379563936032355,
+    "reverb": 0.0005073344800621271,
+    "clipping": 0.0006126515218056738,
+    "lowpass": 0.001949268626049161,
+    "highpass": 0.0018965733470395207,
+    "codec": 0.003984829876571894,
+    "packet_loss": 0.0007294192328117788,
+    "hum": 0.0004068346170242876,
+    "clicks": 0.0002650396781973541,
+    "pitch_shift": 0.00039400954847224057,
+    "time_stretch": 0.0017269307281821966
+   }
+  },
+  {
+   "end_sample": 38400,
+   "scores": {
+    "noise": 0.00526065519079566,
+    "music": 0.0004526773118413985,
+    "reverb": 0.0006817175890319049,
+    "clipping": 0.0008296299492940307,
+    "lowpass": 0.0009877514094114304,
+    "highpass": 0.015592331998050213,
+    "codec": 0.003843991318717599,
+    "packet_loss": 0.16783885657787323,
+    "hum": 0.0005392151069827378,
+    "clicks": 0.0019902929197996855,
+    "pitch_shift": 0.0003655926266219467,
+    "time_stretch": 0.001212043920531869
+   }
+  },
+  {
+   "end_sample": 46080,
+   "scores": {
+    "noise": 0.00458734855055809,
+    "music": 0.0002024343702942133,
+    "reverb": 0.0008568398770876229,
+    "clipping": 0.0011539673432707787,
+    "lowpass": 0.0005564526072703302,
+    "highpass": 0.0032380109187215567,
+    "codec": 0.002067902125418186,
+    "packet_loss": 0.06924056261777878,
+    "hum": 0.0004345575871411711,
+    "clicks": 0.001197861391119659,
+    "pitch_shift": 0.00023900088854134083,
+    "time_stretch": 0.0012356373481452465
+   }
+  },
+  {
+   "end_sample": 53760,
+   "scores": {
+    "noise": 0.006347319111227989,
+    "music": 0.00057059625396505,
+    "reverb": 0.0009251689189113677,
+    "clipping": 0.0019508610712364316,
+    "lowpass": 0.00049652747111395,
+    "highpass": 0.0004730347718577832,
+    "codec": 0.0024930075742304325,
+    "packet_loss": 0.0023595483507961035,
+    "hum": 0.0010248227044939995,
+    "clicks": 0.0009546443470753729,
+    "pitch_shift": 0.0003116498701274395,
+    "time_stretch": 0.0009866482578217983
+   }
+  },
+  {
+   "end_sample": 61440,
+   "scores": {
+    "noise": 0.005895709153264761,
+    "music": 0.0004042078217025846,
+    "reverb": 0.00014855746121611446,
+    "clipping": 0.002062414772808552,
+    "lowpass": 0.00011948368046432734,
+    "highpass": 0.00027452403446659446,
+    "codec": 0.0009475138504058123,
+    "packet_loss": 0.0009927317732945085,
+    "hum": 0.0009988776873797178,
+    "clicks": 0.0007898339536041021,
+    "pitch_shift": 0.00026929090381599963,
+    "time_stretch": 0.0006270275916904211
+   }
+  },
+  {
+   "end_sample": 69120,
+   "scores": {
+    "noise": 0.001842415425926447,
+    "music": 0.00012788630556315184,
+    "reverb": 0.0004647354653570801,
+    "clipping": 0.0009925909107550979,
+    "lowpass": 0.00014668269432149827,
+    "highpass": 7.154239574447274e-05,
+    "codec": 0.0005117127439007163,
+    "packet_loss": 0.0003131142584607005,
+    "hum": 0.00022745635942555964,
+    "clicks": 0.00013011132250539958,
+    "pitch_shift": 0.00022279245604295284,
+    "time_stretch": 0.001219373312778771
+   }
+  },
+  {
+   "end_sample": 76800,
+   "scores": {
+    "noise": 0.002307836664840579,
+    "music": 0.00020348827820271254,
+    "reverb": 0.00025384812033735216,
+    "clipping": 0.000892906857188791,
+    "lowpass": 0.0002576551341917366,
+    "highpass": 0.00011235928104724735,
+    "codec": 0.0007192391785793006,
+    "packet_loss": 0.00016886998491827399,
+    "hum": 0.0010747095802798867,
+    "clicks": 0.00024642262724228203,
+    "pitch_shift": 0.00016060139751061797,
+    "time_stretch": 0.0007764542242512107
+   }
+  },
+  {
+   "end_sample": 84480,
+   "scores": {
+    "noise": 0.004004151560366154,
+    "music": 0.0007277826662175357,
+    "reverb": 0.0012248718412593007,
+    "clipping": 0.0037583333905786276,
+    "lowpass": 0.00305186421610415,
+    "highpass": 0.0005445251008495688,
+    "codec": 0.006817113608121872,
+    "packet_loss": 0.004176001064479351,
+    "hum": 0.0005235141143202782,
+    "clicks": 0.006218351423740387,
+    "pitch_shift": 0.0023228630889207125,
+    "time_stretch": 0.003006423357874155
+   }
+  },
+  {
+   "end_sample": 92160,
+   "scores": {
+    "noise": 0.002497422508895397,
+    "music": 0.0001320646406384185,
+    "reverb": 0.0006156364106573164,
+    "clipping": 0.000816616287920624,
+    "lowpass": 0.0010754034155979753,
+    "highpass": 7.009961700532585e-05,
+    "codec": 0.008829914033412933,
+    "packet_loss": 8.463895210297778e-05,
+    "hum": 0.000614864460658282,
+    "clicks": 0.00020679223234765232,
+    "pitch_shift": 0.00037867415812797844,
+    "time_stretch": 0.0023964038118720055
+   }
+  },
+  {
+   "end_sample": 99840,
+   "scores": {
+    "noise": 0.004837325308471918,
+    "music": 0.00044554914347827435,
+    "reverb": 0.001828200533054769,
+    "clipping": 0.0008035979699343443,
+    "lowpass": 0.002258711028844118,
+    "highpass": 0.0002998921263497323,
+    "codec": 0.00494752824306488,
+    "packet_loss": 0.22967547178268433,
+    "hum": 0.0010266193421557546,
+    "clicks": 0.00044094640179537237,
+    "pitch_shift": 0.0005085250013507903,
+    "time_stretch": 0.0010953033342957497
+   }
+  },
+  {
+   "end_sample": 107520,
+   "scores": {
+    "noise": 0.004794655367732048,
+    "music": 0.0009178564650937915,
+    "reverb": 0.008152658119797707,
+    "clipping": 0.0011261195177212358,
+    "lowpass": 0.0009194314479827881,
+    "highpass": 0.0007070855353958905,
+    "codec": 0.002732363296672702,
+    "packet_loss": 0.2746649384498596,
+    "hum": 0.0022270032204687595,
+    "clicks": 0.0005119596607983112,
+    "pitch_shift": 0.001617348869331181,
+    "time_stretch": 0.0029493116308003664
+   }
+  },
+  {
+   "end_sample": 115200,
+   "scores": {
+    "noise": 0.9961071610450745,
+    "music": 0.0007432288839481771,
+    "reverb": 0.0024884145241230726,
+    "clipping": 0.00048664698260836303,
+    "lowpass": 0.005902943201363087,
+    "highpass": 0.0001687270705588162,
+    "codec": 0.0037890232633799314,
+    "packet_loss": 0.01005680114030838,
+    "hum": 0.0018201979110017419,
+    "clicks": 0.0002617437276057899,
+    "pitch_shift": 0.0016666005831211805,
+    "time_stretch": 0.003047619014978409
+   }
+  },
+  {
+   "end_sample": 122880,
+   "scores": {
+    "noise": 0.9997140765190125,
+    "music": 0.0012920591980218887,
+    "reverb": 0.006583834066987038,
+    "clipping": 0.0002679971803445369,
+    "lowpass": 0.00020823461818508804,
+    "highpass": 0.00043079149327240884,
+    "codec": 0.0020338043104857206,
+    "packet_loss": 0.0005361064686439931,
+    "hum": 0.001442920183762908,
+    "clicks": 8.674729178892449e-05,
+    "pitch_shift": 0.000937420001719147,
+    "time_stretch": 0.0012198606273159385
+   }
+  },
+  {
+   "end_sample": 130560,
+   "scores": {
+    "noise": 0.999045193195343,
+    "music": 0.004082044120877981,
+    "reverb": 0.01143569964915514,
+    "clipping": 0.0002353751624468714,
+    "lowpass": 0.00011113101936643943,
+    "highpass": 0.0002981701691169292,
+    "codec": 0.003677813336253166,
+    "packet_loss": 0.0001933161838678643,
+    "hum": 0.007310002576559782,
+    "clicks": 0.0021900306455790997,
+    "pitch_shift": 0.0006626405520364642,
+    "time_stretch": 0.0023646578192710876
+   }
+  },
+  {
+   "end_sample": 138240,
+   "scores": {
+    "noise": 0.9998301267623901,
+    "music": 0.0026836248580366373,
+    "reverb": 0.013868936337530613,
+    "clipping": 0.0005875480128452182,
+    "lowpass": 8.256058936240152e-05,
+    "highpass": 8.644736954011023e-05,
+    "codec": 0.015033341012895107,
+    "packet_loss": 0.00011564509622985497,
+    "hum": 0.0037175966426730156,
+    "clicks": 0.0035030755680054426,
+    "pitch_shift": 0.0008349391282536089,
+    "time_stretch": 0.003376383101567626
+   }
+  },
+  {
+   "end_sample": 145920,
+   "scores": {
+    "noise": 0.9997921586036682,
+    "music": 0.006901124957948923,
+    "reverb": 0.01670525223016739,
+    "clipping": 0.0004751039668917656,
+    "lowpass": 0.00011743511277018115,
+    "highpass": 4.6037086576689035e-05,
+    "codec": 0.008569934405386448,
+    "packet_loss": 0.00014828091661911458,
+    "hum": 0.01362153422087431,
+    "clicks": 0.004162111319601536,
+    "pitch_shift": 0.0013416275614872575,
+    "time_stretch": 0.0019285528687760234
+   }
+  },
+  {
+   "end_sample": 153600,
+   "scores": {
+    "noise": 0.9999347925186157,
+    "music": 0.015347540378570557,
+    "reverb": 0.022675268352031708,
+    "clipping": 0.0004003079666290432,
+    "lowpass": 7.918673509266227e-05,
+    "highpass": 3.8105685234768316e-05,
+    "codec": 0.0028936807066202164,
+    "packet_loss": 0.0001046688630594872,
+    "hum": 0.011985523626208305,
+    "clicks": 0.007526814006268978,
+    "pitch_shift": 0.003184929024428129,
+    "time_stretch": 0.0036155064590275288
+   }
+  },
+  {
+   "end_sample": 161280,
+   "scores": {
+    "noise": 0.999954104423523,
+    "music": 0.03877929598093033,
+    "reverb": 0.006695362273603678,
+    "clipping": 0.0011073157656937838,
+    "lowpass": 0.00011711192928487435,
+    "highpass": 9.651669824961573e-05,
+    "codec": 0.013886803761124611,
+    "packet_loss": 0.0008200356387533247,
+    "hum": 0.11427579820156097,
+    "clicks": 0.005840162746608257,
+    "pitch_shift": 0.0028594897594302893,
+    "time_stretch": 0.0017043109983205795
+   }
+  },
+  {
+   "end_sample": 168960,
+   "scores": {
+    "noise": 0.9998999834060669,
+    "music": 0.020748093724250793,
+    "reverb": 0.0016866005025804043,
+    "clipping": 0.0008058655075728893,
+    "lowpass": 0.0003880379954352975,
+    "highpass": 0.00013405201025307178,
+    "codec": 0.00718075642362237,
+    "packet_loss": 0.0006358011742122471,
+    "hum": 0.0765138491988182,
+    "clicks": 0.007125647738575935,
+    "pitch_shift": 0.001688120188191533,
+    "time_stretch": 0.0017781943315640092
+   }
+  },
+  {
+   "end_sample": 176640,
+   "scores": {
+    "noise": 0.9998449087142944,
+    "music": 0.01812427118420601,
+    "reverb": 0.01019767951220274,
+    "clipping": 0.0006468780338764191,
+    "lowpass": 0.00041604743455536664,
+    "highpass": 7.097309571690857e-05,
+    "codec": 0.006287616677582264,
+    "packet_loss": 0.0006527163204737008,
+    "hum": 0.13903778791427612,
+    "clicks": 0.0032205136958509684,
+    "pitch_shift": 0.001936563872732222,
+    "time_stretch": 0.0028956460300832987
+   }
+  },
+  {
+   "end_sample": 184320,
+   "scores": {
+    "noise": 0.9998434782028198,
+    "music": 0.018724452704191208,
+    "reverb": 0.011627260595560074,
+    "clipping": 0.00039188595837913454,
+    "lowpass": 0.00015373938367702067,
+    "highpass": 8.90554438228719e-05,
+    "codec": 0.004120217636227608,
+    "packet_loss": 0.00027927750488743186,
+    "hum": 0.07080831378698349,
+    "clicks": 0.004598927218466997,
+    "pitch_shift": 0.0024182505439966917,
+    "time_stretch": 0.0057073249481618404
+   }
+  },
+  {
+   "end_sample": 192000,
+   "scores": {
+    "noise": 0.9998708963394165,
+    "music": 0.032767776399850845,
+    "reverb": 0.010635528713464737,
+    "clipping": 0.0005034394562244415,
+    "lowpass": 9.786806185729802e-05,
+    "highpass": 4.172959961579181e-05,
+    "codec": 0.006491178181022406,
+    "packet_loss": 0.00018761432147584856,
+    "hum": 0.10382629185914993,
+    "clicks": 0.004785948432981968,
+    "pitch_shift": 0.002963168313726783,
+    "time_stretch": 0.005833654664456844
+   }
+  },
+  {
+   "end_sample": 199680,
+   "scores": {
+    "noise": 0.999659538269043,
+    "music": 0.02916862815618515,
+    "reverb": 0.00378998089581728,
+    "clipping": 0.0003964423667639494,
+    "lowpass": 0.00011478222586447373,
+    "highpass": 6.224370008567348e-05,
+    "codec": 0.003938546869903803,
+    "packet_loss": 0.0006445480976253748,
+    "hum": 0.09991703182458878,
+    "clicks": 0.007666110526770353,
+    "pitch_shift": 0.001203675172291696,
+    "time_stretch": 0.0015764259733259678
+   }
+  },
+  {
+   "end_sample": 207360,
+   "scores": {
+    "noise": 0.999924898147583,
+    "music": 0.029323766008019447,
+    "reverb": 0.006397622637450695,
+    "clipping": 0.0004221560084261,
+    "lowpass": 0.00025999080389738083,
+    "highpass": 2.4330176529474556e-05,
+    "codec": 0.0029558278620243073,
+    "packet_loss": 0.0006033734534867108,
+    "hum": 0.2593747675418854,
+    "clicks": 0.0055883824825286865,
+    "pitch_shift": 0.0014315254520624876,
+    "time_stretch": 0.001956433057785034
+   }
+  },
+  {
+   "end_sample": 215040,
+   "scores": {
+    "noise": 0.999783456325531,
+    "music": 0.015532910823822021,
+    "reverb": 0.00978290569037199,
+    "clipping": 0.0022251997143030167,
+    "lowpass": 0.010966856963932514,
+    "highpass": 5.029841486248188e-05,
+    "codec": 0.003315835725516081,
+    "packet_loss": 0.000793385086581111,
+    "hum": 0.1545228362083435,
+    "clicks": 0.004655658267438412,
+    "pitch_shift": 0.004683004692196846,
+    "time_stretch": 0.009362244047224522
+   }
+  },
+  {
+   "end_sample": 222720,
+   "scores": {
+    "noise": 0.9840750694274902,
+    "music": 0.00018403901776764542,
+    "reverb": 0.0251493938267231,
+    "clipping": 0.0013077360345050693,
+    "lowpass": 0.018879219889640808,
+    "highpass": 0.00030935657559894025,
+    "codec": 0.007422837428748608,
+    "packet_loss": 0.0007827690569683909,
+    "hum": 0.0016014666762202978,
+    "clicks": 0.00034069071989506483,
+    "pitch_shift": 0.004335316363722086,
+    "time_stretch": 0.011560868471860886
+   }
+  },
+  {
+   "end_sample": 230400,
+   "scores": {
+    "noise": 0.544179379940033,
+    "music": 7.245899178087711e-05,
+    "reverb": 0.007996803149580956,
+    "clipping": 0.001310796127654612,
+    "lowpass": 0.015545180067420006,
+    "highpass": 0.04761989042162895,
+    "codec": 0.00537896528840065,
+    "packet_loss": 0.06399528682231903,
+    "hum": 0.0008859530207701027,
+    "clicks": 0.0037336992099881172,
+    "pitch_shift": 0.001265703933313489,
+    "time_stretch": 0.003400480141863227
+   }
+  },
+  {
+   "end_sample": 238080,
+   "scores": {
+    "noise": 0.14888055622577667,
+    "music": 7.103945245034993e-05,
+    "reverb": 0.0029862455558031797,
+    "clipping": 0.0011093022767454386,
+    "lowpass": 0.003032425884157419,
+    "highpass": 0.0006862439913675189,
+    "codec": 0.006217664573341608,
+    "packet_loss": 0.013845276087522507,
+    "hum": 0.0005256044096313417,
+    "clicks": 0.002219902817159891,
+    "pitch_shift": 0.0003105107170995325,
+    "time_stretch": 0.0017259109299629927
+   }
+  },
+  {
+   "end_sample": 245760,
+   "scores": {
+    "noise": 0.05705636367201805,
+    "music": 4.624547727871686e-05,
+    "reverb": 0.0015183634823188186,
+    "clipping": 0.0005572519148699939,
+    "lowpass": 0.0006748066516593099,
+    "highpass": 0.0004820368776563555,
+    "codec": 0.004063677042722702,
+    "packet_loss": 0.002855731640011072,
+    "hum": 0.00063124462030828,
+    "clicks": 0.0004285183676984161,
+    "pitch_shift": 0.00020403439702931792,
+    "time_stretch": 0.0016768984496593475
+   }
+  },
+  {
+   "end_sample": 253440,
+   "scores": {
+    "noise": 0.004099257756024599,
+    "music": 0.0002605471236165613,
+    "reverb": 0.0005757528124377131,
+    "clipping": 0.0003571297856979072,
+    "lowpass": 0.00014782098878640682,
+    "highpass": 0.00023978676472324878,
+    "codec": 0.0004904140369035304,
+    "packet_loss": 0.0004608694289345294,
+    "hum": 0.0013083993690088391,
+    "clicks": 0.0011516024824231863,
+    "pitch_shift": 0.00032622547587379813,
+    "time_stretch": 0.0005592707311734557
+   }
+  },
+  {
+   "end_sample": 261120,
+   "scores": {
+    "noise": 0.002436929615214467,
+    "music": 0.00018011573411058635,
+    "reverb": 0.0004310157964937389,
+    "clipping": 0.00019610521849244833,
+    "lowpass": 0.00022713560611009598,
+    "highpass": 0.00010156763164559379,
+    "codec": 0.0008090289775282145,
+    "packet_loss": 0.0003416528052184731,
+    "hum": 0.0005496054072864354,
+    "clicks": 0.00046678175567649305,
+    "pitch_shift": 0.00020243861945345998,
+    "time_stretch": 0.0008443350088782609
+   }
+  },
+  {
+   "end_sample": 268800,
+   "scores": {
+    "noise": 0.059082139283418655,
+    "music": 0.00034445791970938444,
+    "reverb": 0.000320886611007154,
+    "clipping": 0.0001510658476036042,
+    "lowpass": 0.0007026212406344712,
+    "highpass": 0.00010949720308417454,
+    "codec": 0.0009775254875421524,
+    "packet_loss": 0.00017766769451554865,
+    "hum": 0.0007578802760690451,
+    "clicks": 0.0005259348545223475,
+    "pitch_shift": 0.0002695971052162349,
+    "time_stretch": 0.0011101918062195182
+   }
+  },
+  {
+   "end_sample": 276480,
+   "scores": {
+    "noise": 0.13812167942523956,
+    "music": 0.00024437790852971375,
+    "reverb": 0.0005925970035605133,
+    "clipping": 0.0003250637382734567,
+    "lowpass": 0.0005756919272243977,
+    "highpass": 0.00011697789159370586,
+    "codec": 0.001033724402077496,
+    "packet_loss": 0.00023669438087381423,
+    "hum": 0.006443979684263468,
+    "clicks": 0.00018792226910591125,
+    "pitch_shift": 0.0002928862813860178,
+    "time_stretch": 0.0010882776696234941
+   }
+  },
+  {
+   "end_sample": 284160,
+   "scores": {
+    "noise": 0.07096204906702042,
+    "music": 0.00038292273529805243,
+    "reverb": 0.0013676885282620788,
+    "clipping": 0.0032450456637889147,
+    "lowpass": 0.0012806637678295374,
+    "highpass": 0.0003305848513264209,
+    "codec": 0.0037003590259701014,
+    "packet_loss": 0.0028731494676321745,
+    "hum": 0.001074673142284155,
+    "clicks": 0.0015943462494760752,
+    "pitch_shift": 0.0015415502712130547,
+    "time_stretch": 0.001678997534327209
+   }
+  },
+  {
+   "end_sample": 291840,
+   "scores": {
+    "noise": 0.0852716937661171,
+    "music": 0.00012024650641251355,
+    "reverb": 0.0003838135744445026,
+    "clipping": 0.0016940266359597445,
+    "lowpass": 0.0006325653521344066,
+    "highpass": 0.00012030028301523998,
+    "codec": 0.0013433863641694188,
+    "packet_loss": 0.0034223413094878197,
+    "hum": 0.0005665734643116593,
+    "clicks": 0.00038013342418707907,
+    "pitch_shift": 0.00023338895698543638,
+    "time_stretch": 0.001850890927016735
+   }
+  },
+  {
+   "end_sample": 299520,
+   "scores": {
+    "noise": 0.026472752913832664,
+    "music": 0.0002307807153556496,
+    "reverb": 0.0005229757516644895,
+    "clipping": 0.0008594634709879756,
+    "lowpass": 0.0004049718554597348,
+    "highpass": 0.0022117462940514088,
+    "codec": 0.0007701250724494457,
+    "packet_loss": 0.022596802562475204,
+    "hum": 0.0004907067050226033,
+    "clicks": 0.00014393229503184557,
+    "pitch_shift": 0.0003298746014479548,
+    "time_stretch": 0.002507480327039957
+   }
+  },
+  {
+   "end_sample": 307200,
+   "scores": {
+    "noise": 0.005623635370284319,
+    "music": 0.0010871735867112875,
+    "reverb": 0.0011573893716558814,
+    "clipping": 0.0009289786103181541,
+    "lowpass": 0.00035340525209903717,
+    "highpass": 0.00022274466755334288,
+    "codec": 0.0007871362613514066,
+    "packet_loss": 0.05371249467134476,
+    "hum": 0.9704773426055908,
+    "clicks": 0.0009966575307771564,
+    "pitch_shift": 0.0005917320377193391,
+    "time_stretch": 0.0014579944545403123
+   }
+  },
+  {
+   "end_sample": 314880,
+   "scores": {
+    "noise": 0.011730491183698177,
+    "music": 0.0034844803158193827,
+    "reverb": 0.003675904357805848,
+    "clipping": 0.0014954089419916272,
+    "lowpass": 0.00020800325728487223,
+    "highpass": 0.00019261003762949258,
+    "codec": 0.0011097207898274064,
+    "packet_loss": 0.014003422111272812,
+    "hum": 0.9994588494300842,
+    "clicks": 0.006388554349541664,
+    "pitch_shift": 0.001008907682262361,
+    "time_stretch": 0.00045929383486509323
+   }
+  },
+  {
+   "end_sample": 322560,
+   "scores": {
+    "noise": 0.014897165820002556,
+    "music": 0.004091923125088215,
+    "reverb": 0.001455966616049409,
+    "clipping": 0.00027535681147128344,
+    "lowpass": 9.25644562812522e-05,
+    "highpass": 0.0001908542908495292,
+    "codec": 0.0007150906603783369,
+    "packet_loss": 0.010239044204354286,
+    "hum": 0.9992979764938354,
+    "clicks": 0.005637320224195719,
+    "pitch_shift": 0.0005046807345934212,
+    "time_stretch": 0.000968347245361656
+   }
+  },
+  {
+   "end_sample": 330240,
+   "scores": {
+    "noise": 0.01638275757431984,
+    "music": 0.0013115247711539268,
+    "reverb": 0.00048666991642676294,
+    "clipping": 0.00014245195779949427,
+    "lowpass": 0.0002788060810416937,
+    "highpass": 0.0002303210785612464,
+    "codec": 0.0008598914137110114,
+    "packet_loss": 0.0044688209891319275,
+    "hum": 0.9995587468147278,
+    "clicks": 0.00404331274330616,
+    "pitch_shift": 0.0007136919302865863,
+    "time_stretch": 0.0005560626741498709
+   }
+  },
+  {
+   "end_sample": 337920,
+   "scores": {
+    "noise": 0.007328968029469252,
+    "music": 0.0017581576248630881,
+    "reverb": 0.00161745585501194,
+    "clipping": 0.0004127125139348209,
+    "lowpass": 0.001004698220640421,
+    "highpass": 0.00035220233257859945,
+    "codec": 0.002050453796982765,
+    "packet_loss": 0.009713943116366863,
+    "hum": 0.9994401335716248,
+    "clicks": 0.006984253413975239,
+    "pitch_shift": 0.0012878942070528865,
+    "time_stretch": 0.0016919980989769101
+   }
+  },
+  {
+   "end_sample": 345600,
+   "scores": {
+    "noise": 0.007944279350340366,
+    "music": 0.0014478436205536127,
+    "reverb": 0.0004135740455240011,
+    "clipping": 0.00011773808364523575,
+    "lowpass": 0.00048255547881126404,
+    "highpass": 0.0004361574538052082,
+    "codec": 0.0009954547276720405,
+    "packet_loss": 0.0018743370892480016,
+    "hum": 0.999863862991333,
+    "clicks": 0.0033078540582209826,
+    "pitch_shift": 0.0006186119862832129,
+    "time_stretch": 0.0013099948409944773
+   }
+  },
+  {
+   "end_sample": 353280,
+   "scores": {
+    "noise": 0.025008853524923325,
+    "music": 0.0006180574418976903,
+    "reverb": 0.0028452316764742136,
+    "clipping": 0.0007732298108749092,
+    "lowpass": 0.0003321131516713649,
+    "highpass": 0.00013744831085205078,
+    "codec": 0.0011994638480246067,
+    "packet_loss": 0.000518674380145967,
+    "hum": 0.9999369382858276,
+    "clicks": 0.0007877001189626753,
+    "pitch_shift": 0.0017697680741548538,
+    "time_stretch": 0.014023523777723312
+   }
+  },
+  {
+   "end_sample": 360960,
+   "scores": {
+    "noise": 0.0023672340903431177,
+    "music": 0.0007122121169231832,
+    "reverb": 0.0009868037886917591,
+    "clipping": 0.00019853448611684144,
+    "lowpass": 0.00030417623929679394,
+    "highpass": 9.095024142879993e-05,
+    "codec": 0.0008201337186619639,
+    "packet_loss": 0.00031342782313004136,
+    "hum": 0.9999371767044067,
+    "clicks": 0.0006701314123347402,
+    "pitch_shift": 0.00030186824733391404,
+    "time_stretch": 0.004260596819221973
+   }
+  },
+  {
+   "end_sample": 368640,
+   "scores": {
+    "noise": 0.0028481308836489916,
+    "music": 0.0009679985232651234,
+    "reverb": 0.001236809534020722,
+    "clipping": 0.0004416384035721421,
+    "lowpass": 0.0003340492257848382,
+    "highpass": 0.00011561731662368402,
+    "codec": 0.004820132628083229,
+    "packet_loss": 0.0005230148672126234,
+    "hum": 0.9995880722999573,
+    "clicks": 0.0010744413593783975,
+    "pitch_shift": 0.00027039021370001137,
+    "time_stretch": 0.0026099041569978
+   }
+  },
+  {
+   "end_sample": 376320,
+   "scores": {
+    "noise": 0.007322796154767275,
+    "music": 0.0017769758123904467,
+    "reverb": 0.0019941574428230524,
+    "clipping": 0.0006092035910114646,
+    "lowpass": 0.00040267733857035637,
+    "highpass": 0.00011317025200696662,
+    "codec": 0.004092860035598278,
+    "packet_loss": 0.0005469298339448869,
+    "hum": 0.9999212026596069,
+    "clicks": 0.0006818309775553644,
+    "pitch_shift": 0.0005176357226446271,
+    "time_stretch": 0.004200853407382965
+   }
+  },
+  {
+   "end_sample": 384000,
+   "scores": {
+    "noise": 0.005283796694129705,
+    "music": 0.0007864048820920289,
+    "reverb": 0.0008822452509775758,
+    "clipping": 0.0004976385389454663,
+    "lowpass": 0.0003736764192581177,
+    "highpass": 6.131476402515545e-05,
+    "codec": 0.0025397168938070536,
+    "packet_loss": 0.00021909123461227864,
+    "hum": 0.9999620914459229,
+    "clicks": 0.0006723890546709299,
+    "pitch_shift": 0.0004551096062641591,
+    "time_stretch": 0.0016436801524832845
+   }
+  },
+  {
+   "end_sample": 391680,
+   "scores": {
+    "noise": 0.005790704861283302,
+    "music": 0.0015828815521672368,
+    "reverb": 0.0003887516795657575,
+    "clipping": 0.0003529959649313241,
+    "lowpass": 0.01703336089849472,
+    "highpass": 0.00012652970326598734,
+    "codec": 0.0018607662059366703,
+    "packet_loss": 0.0003675539919640869,
+    "hum": 0.9999185800552368,
+    "clicks": 0.0006464318139478564,
+    "pitch_shift": 0.0009864127496257424,
+    "time_stretch": 0.002007734030485153
+   }
+  },
+  {
+   "end_sample": 399360,
+   "scores": {
+    "noise": 0.003983614966273308,
+    "music": 0.0007470715790987015,
+    "reverb": 0.0008554240339435637,
+    "clipping": 0.00029674964025616646,
+    "lowpass": 0.010222848504781723,
+    "highpass": 5.903134660911746e-05,
+    "codec": 0.002197314752265811,
+    "packet_loss": 0.00019484787480905652,
+    "hum": 0.9999856948852539,
+    "clicks": 0.0004154890193603933,
+    "pitch_shift": 0.0006072893738746643,
+    "time_stretch": 0.0010471261339262128
+   }
+  },
+  {
+   "end_sample": 407040,
+   "scores": {
+    "noise": 0.0045817517675459385,
+    "music": 0.0007764638867229223,
+    "reverb": 0.0035559150855988264,
+    "clipping": 0.00018952558457385749,
+    "lowpass": 0.004167981445789337,
+    "highpass": 0.014295876026153564,
+    "codec": 0.0020956206135451794,
+    "packet_loss": 0.0008962913416326046,
+    "hum": 0.9999852180480957,
+    "clicks": 0.0004596392100211233,
+    "pitch_shift": 0.002840104978531599,
+    "time_stretch": 0.004530554171651602
+   }
+  },
+  {
+   "end_sample": 414720,
+   "scores": {
+    "noise": 0.003229402471333742,
+    "music": 0.00011211119272047654,
+    "reverb": 0.0008016133215278387,
+    "clipping": 0.00018989387899637222,
+    "lowpass": 0.003218143479898572,
+    "highpass": 0.004140455275774002,
+    "codec": 0.0012948125367984176,
+    "packet_loss": 0.0003990451223216951,
+    "hum": 0.7875174283981323,
+    "clicks": 0.00010314911924069747,
+    "pitch_shift": 0.0008350572315976024,
+    "time_stretch": 0.004057868849486113
+   }
+  },
+  {
+   "end_sample": 422400,
+   "scores": {
+    "noise": 0.0027810519095510244,
+    "music": 0.0001473282027291134,
+    "reverb": 0.0003402340516913682,
+    "clipping": 9.975189459510148e-05,
+    "lowpass": 0.0012884445022791624,
+    "highpass": 0.0003972591075580567,
+    "codec": 0.0019635753706097603,
+    "packet_loss": 0.00023554307699669152,
+    "hum": 0.058911293745040894,
+    "clicks": 0.00011527296737767756,
+    "pitch_shift": 0.00021845335140824318,
+    "time_stretch": 0.002298101084306836
+   }
+  },
+  {
+   "end_sample": 430080,
+   "scores": {
+    "noise": 0.0026698808651417494,
+    "music": 0.0001940865331562236,
+    "reverb": 0.00016149081056937575,
+    "clipping": 0.00028079532785341144,
+    "lowpass": 0.00016997124475892633,
+    "highpass": 0.0002416153729427606,
+    "codec": 0.0005530039197765291,
+    "packet_loss": 0.00010365376510890201,
+    "hum": 0.015478231012821198,
+    "clicks": 0.0002581826120149344,
+    "pitch_shift": 0.00010877423483179882,
+    "time_stretch": 0.001284069032408297
+   }
+  },
+  {
+   "end_sample": 437760,
+   "scores": {
+    "noise": 0.0019415895221754909,
+    "music": 0.00013515145110432059,
+    "reverb": 0.0001350837992504239,
+    "clipping": 0.00022320302377920598,
+    "lowpass": 0.0005406581913121045,
+    "highpass": 0.00010197533265454695,
+    "codec": 0.0005174134857952595,
+    "packet_loss": 8.534649532521144e-05,
+    "hum": 0.0015985667705535889,
+    "clicks": 0.00021367760200519115,
+    "pitch_shift": 0.00011227124923607334,
+    "time_stretch": 0.0017606783658266068
+   }
+  },
+  {
+   "end_sample": 445440,
+   "scores": {
+    "noise": 0.0020468642469495535,
+    "music": 0.00020150250929873437,
+    "reverb": 0.0001795062271412462,
+    "clipping": 0.00015953970432747155,
+    "lowpass": 0.00040581359644420445,
+    "highpass": 0.00013931794092059135,
+    "codec": 0.0005566642503254116,
+    "packet_loss": 0.00012484226317610592,
+    "hum": 0.0003482974716462195,
+    "clicks": 0.001144247711636126,
+    "pitch_shift": 0.00018041343719232827,
+    "time_stretch": 0.0012118142331019044
+   }
+  },
+  {
+   "end_sample": 453120,
+   "scores": {
+    "noise": 0.004196365363895893,
+    "music": 0.00022028938110452145,
+    "reverb": 0.00032856391044333577,
+    "clipping": 0.0002696950687095523,
+    "lowpass": 0.0006315804203040898,
+    "highpass": 0.00011145703319925815,
+    "codec": 0.0007955362088978291,
+    "packet_loss": 0.0001044310920406133,
+    "hum": 0.0005565013852901757,
+    "clicks": 0.0005240750615485013,
+    "pitch_shift": 0.00021896949328947812,
+    "time_stretch": 0.0013078643241897225
+   }
+  },
+  {
+   "end_sample": 460800,
+   "scores": {
+    "noise": 0.0056129340082407,
+    "music": 0.0001965481205843389,
+    "reverb": 0.00021894025849178433,
+    "clipping": 0.00026698675355874,
+    "lowpass": 0.0005368476849980652,
+    "highpass": 9.446604235563427e-05,
+    "codec": 0.0008527904865331948,
+    "packet_loss": 7.722294685663655e-05,
+    "hum": 0.0007266121683642268,
+    "clicks": 0.0003014762478414923,
+    "pitch_shift": 0.00017664521874394268,
+    "time_stretch": 0.001482567866332829
+   }
+  },
+  {
+   "end_sample": 468480,
+   "scores": {
+    "noise": 0.0033298779744654894,
+    "music": 0.00043590847053565085,
+    "reverb": 0.0005587133928202093,
+    "clipping": 0.00030418584356084466,
+    "lowpass": 0.0009172771824523807,
+    "highpass": 0.00010093012679135427,
+    "codec": 0.0013451959239318967,
+    "packet_loss": 6.666507397312671e-05,
+    "hum": 0.000420770316850394,
+    "clicks": 0.00041528427391313016,
+    "pitch_shift": 0.0002867654839064926,
+    "time_stretch": 0.0030196127481758595
+   }
+  },
+  {
+   "end_sample": 476160,
+   "scores": {
+    "noise": 0.006500185467302799,
+    "music": 0.0005326721002347767,
+    "reverb": 0.00019383888866286725,
+    "clipping": 0.0004446560051292181,
+    "lowpass": 0.003540595294907689,
+    "highpass": 0.0004153916088398546,
+    "codec": 0.0009362052660435438,
+    "packet_loss": 0.0026273070834577084,
+    "hum": 0.0017897170037031174,
+    "clicks": 0.0027353260666131973,
+    "pitch_shift": 0.002095203846693039,
+    "time_stretch": 0.003000288037583232
+   }
+  },
+  {
+   "end_sample": 483840,
+   "scores": {
+    "noise": 0.0025915217120200396,
+    "music": 0.00017246464267373085,
+    "reverb": 0.00020255870185792446,
+    "clipping": 0.0003416008548811078,
+    "lowpass": 0.0014826038386672735,
+    "highpass": 0.0001336168497800827,
+    "codec": 0.0014371981378644705,
+    "packet_loss": 0.0002836866769939661,
+    "hum": 0.0011298410827293992,
+    "clicks": 0.0004667328030336648,
+    "pitch_shift": 0.00029171473579481244,
+    "time_stretch": 0.0017778371693566442
+   }
+  },
+  {
+   "end_sample": 491520,
+   "scores": {
+    "noise": 0.004777534399181604,
+    "music": 0.0003051970270462334,
+    "reverb": 0.0002279854816151783,
+    "clipping": 0.00028152926824986935,
+    "lowpass": 0.0005356771289370954,
+    "highpass": 0.00011352022556820884,
+    "codec": 0.0013306272448971868,
+    "packet_loss": 0.00017638233839534223,
+    "hum": 0.002256199950352311,
+    "clicks": 0.00026418420020490885,
+    "pitch_shift": 0.00021666054090019315,
+    "time_stretch": 0.0011893168557435274
+   }
+  },
+  {
+   "end_sample": 499200,
+   "scores": {
+    "noise": 0.003016913775354624,
+    "music": 0.00021927535999566317,
+    "reverb": 0.00021031039068475366,
+    "clipping": 0.0001656102976994589,
+    "lowpass": 0.00036164469202049077,
+    "highpass": 8.705190703039989e-05,
+    "codec": 0.0005088343750685453,
+    "packet_loss": 8.590663492213935e-05,
+    "hum": 0.0020188044290989637,
+    "clicks": 0.0001896656904136762,
+    "pitch_shift": 0.0001798886660253629,
+    "time_stretch": 0.001322298776358366
+   }
+  },
+  {
+   "end_sample": 506880,
+   "scores": {
+    "noise": 0.004427188076078892,
+    "music": 0.00022155004262458533,
+    "reverb": 0.008342284709215164,
+    "clipping": 0.0002017214719671756,
+    "lowpass": 0.0015394870424643159,
+    "highpass": 0.0002836022758856416,
+    "codec": 0.0019621714018285275,
+    "packet_loss": 0.00016160233644768596,
+    "hum": 0.0014733487041667104,
+    "clicks": 0.00016378813597839326,
+    "pitch_shift": 0.005704141221940517,
+    "time_stretch": 0.026909423992037773
+   }
+  },
+  {
+   "end_sample": 514560,
+   "scores": {
+    "noise": 0.002872634446248412,
+    "music": 0.00013729034981224686,
+    "reverb": 0.005443171598017216,
+    "clipping": 0.00019768427591770887,
+    "lowpass": 0.001046746619977057,
+    "highpass": 0.0001431745185982436,
+    "codec": 0.003477035788819194,
+    "packet_loss": 5.507929381565191e-05,
+    "hum": 0.0012726567219942808,
+    "clicks": 7.492735312553123e-05,
+    "pitch_shift": 0.0018803406273946166,
+    "time_stretch": 0.01108510047197342
+   }
+  },
+  {
+   "end_sample": 522240,
+   "scores": {
+    "noise": 0.0038977654185146093,
+    "music": 0.0002792205195873976,
+    "reverb": 0.002548030111938715,
+    "clipping": 0.0004445771628525108,
+    "lowpass": 0.001169528579339385,
+    "highpass": 0.00671757198870182,
+    "codec": 0.0025018181186169386,
+    "packet_loss": 0.3069201707839966,
+    "hum": 0.0006642690859735012,
+    "clicks": 0.00017278626910410821,
+    "pitch_shift": 0.0005154361133463681,
+    "time_stretch": 0.0035717629361897707
+   }
+  },
+  {
+   "end_sample": 529920,
+   "scores": {
+    "noise": 0.004308311268687248,
+    "music": 0.00019664072897285223,
+    "reverb": 0.0035821148194372654,
+    "clipping": 0.0003398860280867666,
+    "lowpass": 0.00031857183785177767,
+    "highpass": 0.001161916647106409,
+    "codec": 0.0020196556579321623,
+    "packet_loss": 0.03463486582040787,
+    "hum": 0.0005387404235079885,
+    "clicks": 7.325142360059544e-05,
+    "pitch_shift": 0.00042535713873803616,
+    "time_stretch": 0.002030435251072049
+   }
+  },
+  {
+   "end_sample": 537600,
+   "scores": {
+    "noise": 0.006985608953982592,
+    "music": 6.497833237517625e-05,
+    "reverb": 0.0013060432393103838,
+    "clipping": 0.00011361943325027823,
+    "lowpass": 0.5572727918624878,
+    "highpass": 0.0006787785678170621,
+    "codec": 0.04433274269104004,
+    "packet_loss": 0.0007673362852074206,
+    "hum": 0.979399561882019,
+    "clicks": 0.0003258381912019104,
+    "pitch_shift": 0.0024185623042285442,
+    "time_stretch": 0.3755101263523102
+   }
+  },
+  {
+   "end_sample": 545280,
+   "scores": {
+    "noise": 0.009822368621826172,
+    "music": 0.00018764294509310275,
+    "reverb": 0.01980123296380043,
+    "clipping": 0.00045536429388448596,
+    "lowpass": 0.9998594522476196,
+    "highpass": 0.0001917168265208602,
+    "codec": 0.03851692005991936,
+    "packet_loss": 0.0012337598018348217,
+    "hum": 0.0018018725095316768,
+    "clicks": 0.00018185227236244828,
+    "pitch_shift": 0.0012784803984686732,
+    "time_stretch": 0.0009026023326441646
+   }
+  },
+  {
+   "end_sample": 552960,
+   "scores": {
+    "noise": 0.011443729512393475,
+    "music": 0.00014005987031850964,
+    "reverb": 0.01484841387718916,
+    "clipping": 0.00017646391643211246,
+    "lowpass": 0.9999089241027832,
+    "highpass": 0.00010320392902940512,
+    "codec": 0.04695649817585945,
+    "packet_loss": 0.00017774308798834682,
+    "hum": 0.0027401091065257788,
+    "clicks": 0.0006058060098439455,
+    "pitch_shift": 0.0012651205761358142,
+    "time_stretch": 0.001028453349135816
+   }
+  },
+  {
+   "end_sample": 560640,
+   "scores": {
+    "noise": 0.007612959481775761,
+    "music": 0.00024087379279080778,
+    "reverb": 0.00167965074069798,
+    "clipping": 0.0002838608925230801,
+    "lowpass": 0.9999814033508301,
+    "highpass": 0.00011383730452507734,
+    "codec": 0.025705866515636444,
+    "packet_loss": 3.692890459205955e-05,
+    "hum": 0.0050267609767615795,
+    "clicks": 0.0004428883839864284,
+    "pitch_shift": 0.0006292147445492446,
+    "time_stretch": 0.0015565798385068774
+   }
+  },
+  {
+   "end_sample": 568320,
+   "scores": {
+    "noise": 0.005751162767410278,
+    "music": 0.0005575510440394282,
+    "reverb": 0.002632831921800971,
+    "clipping": 0.000617416575551033,
+    "lowpass": 0.999964714050293,
+    "highpass": 0.00017416014452464879,
+    "codec": 0.015492232516407967,
+    "packet_loss": 0.00010300562280463055,
+    "hum": 0.009700612165033817,
+    "clicks": 0.0004491623549256474,
+    "pitch_shift": 0.026128310710191727,
+    "time_stretch": 0.0035778027959167957
+   }
+  },
+  {
+   "end_sample": 576000,
+   "scores": {
+    "noise": 0.035076167434453964,
+    "music": 0.007953382097184658,
+    "reverb": 0.006010833662003279,
+    "clipping": 0.0008737550815567374,
+    "lowpass": 0.9999967813491821,
+    "highpass": 0.0004471370193641633,
+    "codec": 0.015165443532168865,
+    "packet_loss": 0.0005263574421405792,
+    "hum": 0.0064027137123048306,
+    "clicks": 0.0014847704442217946,
+    "pitch_shift": 0.01143500953912735,
+    "time_stretch": 0.02528519742190838
+   }
+  },
+  {
+   "end_sample": 583680,
+   "scores": {
+    "noise": 0.016429340466856956,
+    "music": 0.0022139372304081917,
+    "reverb": 0.0011227834038436413,
+    "clipping": 0.0004969289293512702,
+    "lowpass": 0.9999979734420776,
+    "highpass": 0.0005054895882494748,
+    "codec": 0.008182118646800518,
+    "packet_loss": 8.025543502299115e-05,
+    "hum": 0.0018402989953756332,
+    "clicks": 0.0009202237124554813,
+    "pitch_shift": 0.0018604579381644726,
+    "time_stretch": 0.008166697807610035
+   }
+  },
+  {
+   "end_sample": 591360,
+   "scores": {
+    "noise": 0.016757922247052193,
+    "music": 0.0010635934304445982,
+    "reverb": 0.0006863483577035367,
+    "clipping": 0.0002026928123086691,
+    "lowpass": 0.9999997615814209,
+    "highpass": 0.0004746020131278783,
+    "codec": 0.01688454858958721,
+    "packet_loss": 0.00016374082770198584,
+    "hum": 0.0012581030605360866,
+    "clicks": 0.005837198346853256,
+    "pitch_shift": 0.001066866097971797,
+    "time_stretch": 0.006218990311026573
+   }
+  },
+  {
+   "end_sample": 599040,
+   "scores": {
+    "noise": 0.01297436747699976,
+    "music": 0.0009214029414579272,
+    "reverb": 0.0016295795794576406,
+    "clipping": 0.00019572171731851995,
+    "lowpass": 0.9999998807907104,
+    "highpass": 0.00043510785326361656,
+    "codec": 0.020620353519916534,
+    "packet_loss": 2.6592040740069933e-05,
+    "hum": 0.0007599848904646933,
+    "clicks": 0.0020918864756822586,
+    "pitch_shift": 0.00210764491930604,
+    "time_stretch": 0.007650553248822689
+   }
+  },
+  {
+   "end_sample": 606720,
+   "scores": {
+    "noise": 0.032280128449201584,
+    "music": 0.00041180194239132106,
+    "reverb": 0.006670273840427399,
+    "clipping": 0.0008890433236956596,
+    "lowpass": 0.999997615814209,
+    "highpass": 0.0007527830312028527,
+    "codec": 0.010154850780963898,
+    "packet_loss": 7.661334529984742e-05,
+    "hum": 0.0011675579007714987,
+    "clicks": 0.0007628193125128746,
+    "pitch_shift": 0.004448501858860254,
+    "time_stretch": 0.012880543246865273
+   }
+  },
+  {
+   "end_sample": 614400,
+   "scores": {
+    "noise": 0.026394769549369812,
+    "music": 0.0010364524787291884,
+    "reverb": 0.005709717515856028,
+    "clipping": 0.0012923015747219324,
+    "lowpass": 0.999870777130127,
+    "highpass": 0.26432302594184875,
+    "codec": 0.009895741939544678,
+    "packet_loss": 0.08151572197675705,
+    "hum": 0.0027494635432958603,
+    "clicks": 0.0004865771916229278,
+    "pitch_shift": 0.0030860942788422108,
+    "time_stretch": 0.014838115312159061
+   }
+  },
+  {
+   "end_sample": 622080,
+   "scores": {
+    "noise": 0.03425952419638634,
+    "music": 0.0006696232594549656,
+    "reverb": 0.005699120927602053,
+    "clipping": 0.000670793408062309,
+    "lowpass": 0.9729275107383728,
+    "highpass": 0.00027051399229094386,
+    "codec": 0.005061544477939606,
+    "packet_loss": 0.49989035725593567,
+    "hum": 0.004389695357531309,
+    "clicks": 0.0006287648575380445,
+    "pitch_shift": 0.0008389797294512391,
+    "time_stretch": 0.0030289681162685156
+   }
+  },
+  {
+   "end_sample": 629760,
+   "scores": {
+    "noise": 0.018052920699119568,
+    "music": 0.000735610316041857,
+    "reverb": 0.014688615687191486,
+    "clipping": 0.0014674942940473557,
+    "lowpass": 0.7157745957374573,
+    "highpass": 0.00020094668434467167,
+    "codec": 0.005325262434780598,
+    "packet_loss": 0.0050834291614592075,
+    "hum": 0.01032059546560049,
+    "clicks": 0.0006003618473187089,
+    "pitch_shift": 0.0009104064083658159,
+    "time_stretch": 0.00924613792449236
+   }
+  },
+  {
+   "end_sample": 637440,
+   "scores": {
+    "noise": 0.008865642361342907,
+    "music": 0.0005855502677150071,
+    "reverb": 0.026712151244282722,
+    "clipping": 0.00042175737326033413,
+    "lowpass": 0.00047429243568331003,
+    "highpass": 0.000460599985672161,
+    "codec": 0.001873081550002098,
+    "packet_loss": 0.00171147589571774,
+    "hum": 0.005586707964539528,
+    "clicks": 0.0009843389270827174,
+    "pitch_shift": 0.000324288965202868,
+    "time_stretch": 0.000955227529630065
+   }
+  },
+  {
+   "end_sample": 645120,
+   "scores": {
+    "noise": 0.0037312451750040054,
+    "music": 0.0002923534484580159,
+    "reverb": 0.00034623313695192337,
+    "clipping": 0.00017389381537213922,
+    "lowpass": 0.0005507499445229769,
+    "highpass": 0.00012123584019718692,
+    "codec": 0.0007918532937765121,
+    "packet_loss": 0.00036219260073266923,
+    "hum": 0.0009489114745520055,
+    "clicks": 0.00032163149444386363,
+    "pitch_shift": 0.00019042786152567714,
+    "time_stretch": 0.0014943454880267382
+   }
+  },
+  {
+   "end_sample": 652800,
+   "scores": {
+    "noise": 0.0032057303469628096,
+    "music": 0.0001387912780046463,
+    "reverb": 0.0004668167093768716,
+    "clipping": 0.00013234475045464933,
+    "lowpass": 0.00042769586434587836,
+    "highpass": 6.54981704428792e-05,
+    "codec": 0.000887179106939584,
+    "packet_loss": 0.00015715639165136963,
+    "hum": 0.0009004398598335683,
+    "clicks": 0.0002315499441465363,
+    "pitch_shift": 0.00015567093214485794,
+    "time_stretch": 0.0010100409854203463
+   }
+  },
+  {
+   "end_sample": 660480,
+   "scores": {
+    "noise": 0.005033438093960285,
+    "music": 0.00031316172680817544,
+    "reverb": 0.0005117152468301356,
+    "clipping": 0.0006444639875553548,
+    "lowpass": 0.0008036400540731847,
+    "highpass": 8.89978909981437e-05,
+    "codec": 0.00179732171818614,
+    "packet_loss": 0.0004358635633252561,
+    "hum": 0.0012485207989811897,
+    "clicks": 0.00048304375377483666,
+    "pitch_shift": 0.0003422201843932271,
+    "time_stretch": 0.001027934718877077
+   }
+  },
+  {
+   "end_sample": 668160,
+   "scores": {
+    "noise": 0.003233813913539052,
+    "music": 0.00020163608132861555,
+    "reverb": 0.00021312902390491217,
+    "clipping": 0.0002642993349581957,
+    "lowpass": 0.00026012840680778027,
+    "highpass": 6.755474169040099e-05,
+    "codec": 0.0005596877308562398,
+    "packet_loss": 0.0002484254364389926,
+    "hum": 0.001206379965879023,
+    "clicks": 0.00037162876105867326,
+    "pitch_shift": 0.0001904492819448933,
+    "time_stretch": 0.0008638748549856246
+   }
+  },
+  {
+   "end_sample": 675840,
+   "scores": {
+    "noise": 0.0024134309496730566,
+    "music": 0.0001257464464288205,
+    "reverb": 0.0003036297857761383,
+    "clipping": 0.0002814696927089244,
+    "lowpass": 0.0020001668017357588,
+    "highpass": 6.509057857329026e-05,
+    "codec": 0.0012635744642466307,
+    "packet_loss": 0.00024714143364690244,
+    "hum": 0.0004366174980532378,
+    "clicks": 0.00016850967949721962,
+    "pitch_shift": 0.0004933126620016992,
+    "time_stretch": 0.0014044028939679265
+   }
+  },
+  {
+   "end_sample": 683520,
+   "scores": {
+    "noise": 0.0025453423149883747,
+    "music": 0.00012853683438152075,
+    "reverb": 0.00017380164354108274,
+    "clipping": 0.00022476070444099605,
+    "lowpass": 0.0002206223289249465,
+    "highpass": 6.417464464902878e-05,
+    "codec": 0.00046713565825484693,
+    "packet_loss": 7.778887811582536e-05,
+    "hum": 0.0007714575040154159,
+    "clicks": 0.00017584531451575458,
+    "pitch_shift": 0.00019578424689825624,
+    "time_stretch": 0.0007459010230377316
+   }
+  },
+  {
+   "end_sample": 691200,
+   "scores": {
+    "noise": 0.0029609983321279287,
+    "music": 0.00011777670442825183,
+    "reverb": 0.00013223703717812896,
+    "clipping": 0.000891997420694679,
+    "lowpass": 0.0006378869293257594,
+    "highpass": 9.378174581797794e-05,
+    "codec": 0.0025425883941352367,
+    "packet_loss": 0.00022543784871231765,
+    "hum": 0.00048724416410550475,
+    "clicks": 0.0003035409317817539,
+    "pitch_shift": 0.00017354893498122692,
+    "time_stretch": 0.0007275270763784647
+   }
+  },
+  {
+   "end_sample": 698880,
+   "scores": {
+    "noise": 0.003781956387683749,
+    "music": 0.00011179627472301945,
+    "reverb": 0.00040329984039999545,
+    "clipping": 0.0008217495051212609,
+    "lowpass": 0.00042327947448939085,
+    "highpass": 8.635302947368473e-05,
+    "codec": 0.0023786656092852354,
+    "packet_loss": 0.0006074975244700909,
+    "hum": 0.0005543205770663917,
+    "clicks": 0.9987780451774597,
+    "pitch_shift": 0.0001634824729990214,
+    "time_stretch": 0.0007889391854405403
+   }
+  },
+  {
+   "end_sample": 706560,
+   "scores": {
+    "noise": 0.007532276213169098,
+    "music": 0.00021093332907184958,
+    "reverb": 0.002119481796398759,
+    "clipping": 0.002151523483917117,
+    "lowpass": 0.0003726440772879869,
+    "highpass": 0.00011080234980909154,
+    "codec": 0.002794720698148012,
+    "packet_loss": 0.0001267390907742083,
+    "hum": 0.0006656826590187848,
+    "clicks": 0.9999992847442627,
+    "pitch_shift": 0.00045999843860045075,
+    "time_stretch": 0.12166617065668106
+   }
+  },
+  {
+   "end_sample": 714240,
+   "scores": {
+    "noise": 0.003363583469763398,
+    "music": 8.928230818128213e-05,
+    "reverb": 0.0004954225732944906,
+    "clipping": 0.0006821640999987721,
+    "lowpass": 0.03479023277759552,
+    "highpass": 0.00016844495257828385,
+    "codec": 0.009565197862684727,
+    "packet_loss": 5.1845607231371105e-05,
+    "hum": 0.0008174232207238674,
+    "clicks": 0.9999997615814209,
+    "pitch_shift": 0.00021017466497141868,
+    "time_stretch": 0.006920262705534697
+   }
+  },
+  {
+   "end_sample": 721920,
+   "scores": {
+    "noise": 0.002760873641818762,
+    "music": 0.00016096212493721396,
+    "reverb": 0.000953976996243,
+    "clipping": 0.0003081996401306242,
+    "lowpass": 0.00946858711540699,
+    "highpass": 0.0006407177424989641,
+    "codec": 0.016223154962062836,
+    "packet_loss": 0.0005507386522367597,
+    "hum": 0.0012938898289576173,
+    "clicks": 0.9999768733978271,
+    "pitch_shift": 0.00027576350839808583,
+    "time_stretch": 0.004821290727704763
+   }
+  },
+  {
+   "end_sample": 729600,
+   "scores": {
+    "noise": 0.0044924067333340645,
+    "music": 0.0003331167681608349,
+    "reverb": 0.0015156795270740986,
+    "clipping": 0.0014485366409644485,
+    "lowpass": 0.001676031737588346,
+    "highpass": 0.001601310446858406,
+    "codec": 0.011662421748042107,
+    "packet_loss": 0.004853850696235895,
+    "hum": 0.0034657446667551994,
+    "clicks": 0.9995384216308594,
+    "pitch_shift": 0.00042077770922333,
+    "time_stretch": 0.007798259146511555
+   }
+  },
+  {
+   "end_sample": 737280,
+   "scores": {
+    "noise": 0.01503914687782526,
+    "music": 0.0006330354954116046,
+    "reverb": 0.0011942452983930707,
+    "clipping": 0.00601784884929657,
+    "lowpass": 0.0289414394646883,
+    "highpass": 0.0006652094889432192,
+    "codec": 0.010175034403800964,
+    "packet_loss": 0.004034282173961401,
+    "hum": 0.0012788762105628848,
+    "clicks": 0.9985993504524231,
+    "pitch_shift": 0.006417537108063698,
+    "time_stretch": 0.0018678754568099976
+   }
+  },
+  {
+   "end_sample": 744960,
+   "scores": {
+    "noise": 0.015929345041513443,
+    "music": 0.00015003369480837137,
+    "reverb": 0.0028184473048895597,
+    "clipping": 0.026898391544818878,
+    "lowpass": 0.0332864448428154,
+    "highpass": 0.14537669718265533,
+    "codec": 0.013080691918730736,
+    "packet_loss": 0.0022793500684201717,
+    "hum": 0.0014776826137676835,
+    "clicks": 0.9999445676803589,
+    "pitch_shift": 0.004662986379116774,
+    "time_stretch": 0.0019473194843158126
+   }
+  },
+  {
+   "end_sample": 752640,
+   "scores": {
+    "noise": 0.0037999898195266724,
+    "music": 0.00015368529420811683,
+    "reverb": 0.0051453146152198315,
+    "clipping": 0.0053099277429282665,
+    "lowpass": 0.025764591991901398,
+    "highpass": 0.005251086782664061,
+    "codec": 0.3251807987689972,
+    "packet_loss": 0.0012004828313365579,
+    "hum": 0.002603973960503936,
+    "clicks": 0.9999958276748657,
+    "pitch_shift": 0.0056080627255141735,
+    "time_stretch": 0.006977579556405544
+   }
+  },
+  {
+   "end_sample": 760320,
+   "scores": {
+    "noise": 0.007137640845030546,
+    "music": 0.000724528799764812,
+    "reverb": 0.005095985252410173,
+    "clipping": 0.005196745973080397,
+    "lowpass": 0.004240739159286022,
+    "highpass": 0.007951531559228897,
+    "codec": 0.273641437292099,
+    "packet_loss": 0.010732686147093773,
+    "hum": 0.0044640060514211655,
+    "clicks": 0.999994158744812,
+    "pitch_shift": 0.0029571575578302145,
+    "time_stretch": 0.017326444387435913
+   }
+  },
+  {
+   "end_sample": 768000,
+   "scores": {
+    "noise": 0.0055015250109136105,
+    "music": 0.0007601195829920471,
+    "reverb": 0.0010277926921844482,
+    "clipping": 0.0024089289363473654,
+    "lowpass": 0.0018249915447086096,
+    "highpass": 0.003536425530910492,
+    "codec": 0.06653480976819992,
+    "packet_loss": 0.005192037671804428,
+    "hum": 0.00371651747263968,
+    "clicks": 0.9993517994880676,
+    "pitch_shift": 0.0009407094912603498,
+    "time_stretch": 0.02421792969107628
+   }
+  },
+  {
+   "end_sample": 775680,
+   "scores": {
+    "noise": 0.003052315441891551,
+    "music": 0.0009899286087602377,
+    "reverb": 0.0008475370705127716,
+    "clipping": 0.00263504171743989,
+    "lowpass": 0.0004251740756444633,
+    "highpass": 0.0009792527416720986,
+    "codec": 0.03534483537077904,
+    "packet_loss": 0.015214504674077034,
+    "hum": 0.0038860857021063566,
+    "clicks": 0.9990881681442261,
+    "pitch_shift": 0.0006633011507801712,
+    "time_stretch": 0.012429912574589252
+   }
+  },
+  {
+   "end_sample": 783360,
+   "scores": {
+    "noise": 0.003789746668189764,
+    "music": 0.0008562979055568576,
+    "reverb": 0.0003988643002230674,
+    "clipping": 0.002495269989594817,
+    "lowpass": 0.0018951431848108768,
+    "highpass": 0.000394974194932729,
+    "codec": 0.037966422736644745,
+    "packet_loss": 0.0037073586136102676,
+    "hum": 0.005563515704125166,
+    "clicks": 0.9972049593925476,
+    "pitch_shift": 0.0006556366570293903,
+    "time_stretch": 0.004852906800806522
+   }
+  },
+  {
+   "end_sample": 791040,
+   "scores": {
+    "noise": 0.06479699164628983,
+    "music": 0.0008040982065722346,
+    "reverb": 0.0018699968932196498,
+    "clipping": 0.0015904261963441968,
+    "lowpass": 0.00542754540219903,
+    "highpass": 0.0010205284925177693,
+    "codec": 0.07184354215860367,
+    "packet_loss": 0.005755434278398752,
+    "hum": 0.0044228569604456425,
+    "clicks": 0.9992886781692505,
+    "pitch_shift": 0.00161217141430825,
+    "time_stretch": 0.003277146490290761
+   }
+  },
+  {
+   "end_sample": 798720,
+   "scores": {
+    "noise": 0.10974527150392532,
+    "music": 0.0002356731565669179,
+    "reverb": 0.0009254029719159007,
+    "clipping": 0.00045919755939394236,
+    "lowpass": 0.0026849242858588696,
+    "highpass": 0.0002784522366710007,
+    "codec": 0.011293461546301842,
+    "packet_loss": 0.0017094346694648266,
+    "hum": 0.0005022201221436262,
+    "clicks": 0.8495663404464722,
+    "pitch_shift": 0.0006461610901169479,
+    "time_stretch": 0.0017629133071750402
+   }
+  },
+  {
+   "end_sample": 806400,
+   "scores": {
+    "noise": 0.01912459172308445,
+    "music": 8.462854020763189e-05,
+    "reverb": 0.00023935778881423175,
+    "clipping": 0.0003806839231401682,
+    "lowpass": 0.0006493785185739398,
+    "highpass": 0.0001559881493449211,
+    "codec": 0.0020491203758865595,
+    "packet_loss": 0.0008205906488001347,
+    "hum": 0.00037430928205139935,
+    "clicks": 0.04721171408891678,
+    "pitch_shift": 0.0002229373640147969,
+    "time_stretch": 0.0013633883791044354
+   }
+  },
+  {
+   "end_sample": 814080,
+   "scores": {
+    "noise": 0.009217713959515095,
+    "music": 0.0001557398063596338,
+    "reverb": 0.0003820913261733949,
+    "clipping": 0.0009663072414696217,
+    "lowpass": 0.0005921134143136442,
+    "highpass": 0.00011921873374376446,
+    "codec": 0.0018561753677204251,
+    "packet_loss": 0.001321903895586729,
+    "hum": 0.00044098275247961283,
+    "clicks": 0.027461087331175804,
+    "pitch_shift": 0.00016617801156826317,
+    "time_stretch": 0.0013618316734209657
+   }
+  },
+  {
+   "end_sample": 821760,
+   "scores": {
+    "noise": 0.004801727365702391,
+    "music": 0.0001536035561002791,
+    "reverb": 0.00025238277157768607,
+    "clipping": 0.00046464201295748353,
+    "lowpass": 0.0009526386857032776,
+    "highpass": 0.00010907107935054228,
+    "codec": 0.0011505399597808719,
+    "packet_loss": 0.00021855856175534427,
+    "hum": 0.0010457539465278387,
+    "clicks": 0.0013056197203695774,
+    "pitch_shift": 0.00015018857084214687,
+    "time_stretch": 0.001298182993195951
+   }
+  },
+  {
+   "end_sample": 829440,
+   "scores": {
+    "noise": 0.0022852295078337193,
+    "music": 0.00029080448439344764,
+    "reverb": 0.00027450674679130316,
+    "clipping": 0.0008132635848596692,
+    "lowpass": 0.0015333578921854496,
+    "highpass": 0.008358916267752647,
+    "codec": 0.0011835908517241478,
+    "packet_loss": 0.011874021030962467,
+    "hum": 0.0004675356613006443,
+    "clicks": 0.0009314353228546679,
+    "pitch_shift": 0.00044822116615250707,
+    "time_stretch": 0.0032860205974429846
+   }
+  },
+  {
+   "end_sample": 837120,
+   "scores": {
+    "noise": 0.0017176845576614141,
+    "music": 0.00016753208183217794,
+    "reverb": 0.0017470703460276127,
+    "clipping": 0.0004936158074997365,
+    "lowpass": 0.0009259348153136671,
+    "highpass": 0.0012917706044390798,
+    "codec": 0.0010681358398869634,
+    "packet_loss": 0.002212692517787218,
+    "hum": 0.0004176916554570198,
+    "clicks": 0.0002679095487110317,
+    "pitch_shift": 0.00028772014775313437,
+    "time_stretch": 0.0013474366860464215
+   }
+  },
+  {
+   "end_sample": 844800,
+   "scores": {
+    "noise": 0.00302035640925169,
+    "music": 0.00010518614726606756,
+    "reverb": 0.005857355426996946,
+    "clipping": 0.00043907586950808764,
+    "lowpass": 0.0018321735551580787,
+    "highpass": 0.00038970657624304295,
+    "codec": 0.0024713824968785048,
+    "packet_loss": 0.0003403852169867605,
+    "hum": 0.0005028541199862957,
+    "clicks": 9.780144318938255e-05,
+    "pitch_shift": 0.0006471052765846252,
+    "time_stretch": 0.0021645280066877604
+   }
+  },
+  {
+   "end_sample": 852480,
+   "scores": {
+    "noise": 0.0017435281770303845,
+    "music": 0.00016190340102184564,
+    "reverb": 0.0007211767951957881,
+    "clipping": 0.0001321627787547186,
+    "lowpass": 0.0004484720411710441,
+    "highpass": 0.00021850857592653483,
+    "codec": 0.0014488996239379048,
+    "packet_loss": 0.00014060462126508355,
+    "hum": 0.0006297919317148626,
+    "clicks": 0.0001628110621822998,
+    "pitch_shift": 0.00019199248345103115,
+    "time_stretch": 0.0009580362238921225
+   }
+  },
+  {
+   "end_sample": 860160,
+   "scores": {
+    "noise": 0.002508165081962943,
+    "music": 0.0002825077099259943,
+    "reverb": 0.00263247755356133,
+    "clipping": 0.00028619656222872436,
+    "lowpass": 0.0004659318074118346,
+    "highpass": 0.0001305395708186552,
+    "codec": 0.0035241967998445034,
+    "packet_loss": 0.00040020933374762535,
+    "hum": 0.0005324690137058496,
+    "clicks": 0.0004874996666330844,
+    "pitch_shift": 0.0004457611357793212,
+    "time_stretch": 0.000876337755471468
+   }
+  },
+  {
+   "end_sample": 867840,
+   "scores": {
+    "noise": 0.0020767822861671448,
+    "music": 0.00023036501079332083,
+    "reverb": 0.0017091466579586267,
+    "clipping": 0.00017320143524557352,
+    "lowpass": 0.0003476444398984313,
+    "highpass": 7.7122422226239e-05,
+    "codec": 0.0046927230432629585,
+    "packet_loss": 0.00011519088729983196,
+    "hum": 0.0010134874610230327,
+    "clicks": 0.00022949358390178531,
+    "pitch_shift": 0.00022839210578240454,
+    "time_stretch": 0.0011958879185840487
+   }
+  },
+  {
+   "end_sample": 875520,
+   "scores": {
+    "noise": 0.002106057945638895,
+    "music": 0.00024775436031632125,
+    "reverb": 0.000810244120657444,
+    "clipping": 0.0005000426317565143,
+    "lowpass": 0.0006594269652850926,
+    "highpass": 6.225723336683586e-05,
+    "codec": 0.005839147139340639,
+    "packet_loss": 0.00014006080164108425,
+    "hum": 0.0007780319429002702,
+    "clicks": 0.0003576244635041803,
+    "pitch_shift": 0.00019635613716673106,
+    "time_stretch": 0.0015890669310465455
+   }
+  },
+  {
+   "end_sample": 883200,
+   "scores": {
+    "noise": 0.0020749073009938,
+    "music": 0.00016204225539695472,
+    "reverb": 0.0014509035972878337,
+    "clipping": 0.0005160484579391778,
+    "lowpass": 0.0025212778709828854,
+    "highpass": 0.0397799126803875,
+    "codec": 0.007433137856423855,
+    "packet_loss": 0.0004883691435679793,
+    "hum": 0.0002947437751572579,
+    "clicks": 0.0004616919031832367,
+    "pitch_shift": 0.0016070196870714426,
+    "time_stretch": 0.003206905210390687
+   }
+  },
+  {
+   "end_sample": 890880,
+   "scores": {
+    "noise": 0.002153585199266672,
+    "music": 0.00011604686733335257,
+    "reverb": 0.0010947608388960361,
+    "clipping": 0.00031970886630006135,
+    "lowpass": 0.0011345271486788988,
+    "highpass": 0.0010471252026036382,
+    "codec": 0.0024039095733314753,
+    "packet_loss": 0.000151973741594702,
+    "hum": 0.00032524910056963563,
+    "clicks": 0.00015881496074143797,
+    "pitch_shift": 0.0003937805013265461,
+    "time_stretch": 0.002196419984102249
+   }
+  },
+  {
+   "end_sample": 898560,
+   "scores": {
+    "noise": 0.005077454261481762,
+    "music": 0.00020046347344759852,
+    "reverb": 0.002016417682170868,
+    "clipping": 0.0015095802955329418,
+    "lowpass": 0.009389125742018223,
+    "highpass": 0.0003846180916298181,
+    "codec": 0.006331102456897497,
+    "packet_loss": 0.0002932671341113746,
+    "hum": 0.0008646897622384131,
+    "clicks": 0.00020408225827850401,
+    "pitch_shift": 0.02809269167482853,
+    "time_stretch": 0.0019091072026640177
+   }
+  },
+  {
+   "end_sample": 906240,
+   "scores": {
+    "noise": 0.0018229453125968575,
+    "music": 4.998993972549215e-05,
+    "reverb": 0.0021943235769867897,
+    "clipping": 0.00030201594927348197,
+    "lowpass": 0.0008313209982588887,
+    "highpass": 7.88573597674258e-05,
+    "codec": 0.006044103763997555,
+    "packet_loss": 5.751990829594433e-05,
+    "hum": 0.0018571997061371803,
+    "clicks": 0.00029479069053195417,
+    "pitch_shift": 0.8817752003669739,
+    "time_stretch": 0.37376245856285095
+   }
+  },
+  {
+   "end_sample": 913920,
+   "scores": {
+    "noise": 0.005616322625428438,
+    "music": 2.8317992473603226e-05,
+    "reverb": 0.0008542572613805532,
+    "clipping": 3.0140439776005223e-05,
+    "lowpass": 8.842998795444146e-05,
+    "highpass": 4.5869113819207996e-05,
+    "codec": 0.0004213562933728099,
+    "packet_loss": 2.2161631932249293e-05,
+    "hum": 0.0008458593511022627,
+    "clicks": 5.540437632589601e-05,
+    "pitch_shift": 0.7245351672172546,
+    "time_stretch": 0.9998489618301392
+   }
+  },
+  {
+   "end_sample": 921600,
+   "scores": {
+    "noise": 0.008606165647506714,
+    "music": 1.2481646990636364e-05,
+    "reverb": 0.00020322264754213393,
+    "clipping": 0.00020385179959703237,
+    "lowpass": 1.4420877960219514e-05,
+    "highpass": 5.355125267669791e-06,
+    "codec": 0.0005764059606008232,
+    "packet_loss": 1.8697533960221335e-05,
+    "hum": 0.0009689881117083132,
+    "clicks": 6.316194685496157e-06,
+    "pitch_shift": 0.8244789838790894,
+    "time_stretch": 0.9996998310089111
+   }
+  },
+  {
+   "end_sample": 929280,
+   "scores": {
+    "noise": 0.03153587877750397,
+    "music": 7.319940050365403e-05,
+    "reverb": 0.0005021804245188832,
+    "clipping": 0.00032483821269124746,
+    "lowpass": 7.630151230841875e-05,
+    "highpass": 1.866947059170343e-05,
+    "codec": 0.0016280155396088958,
+    "packet_loss": 3.770837065530941e-05,
+    "hum": 0.0005148976924829185,
+    "clicks": 5.565410901908763e-05,
+    "pitch_shift": 0.8792746067047119,
+    "time_stretch": 0.9998418092727661
+   }
+  },
+  {
+   "end_sample": 936960,
+   "scores": {
+    "noise": 0.01309884525835514,
+    "music": 5.312642679200508e-05,
+    "reverb": 0.0003382988797966391,
+    "clipping": 0.0021396137308329344,
+    "lowpass": 0.00024780514650046825,
+    "highpass": 4.40329204138834e-05,
+    "codec": 0.0017512441845610738,
+    "packet_loss": 7.742321758996695e-05,
+    "hum": 0.00029807467944920063,
+    "clicks": 0.00020943451090715826,
+    "pitch_shift": 0.9758962392807007,
+    "time_stretch": 0.9992325305938721
+   }
+  },
+  {
+   "end_sample": 944640,
+   "scores": {
+    "noise": 0.023028364405035973,
+    "music": 0.0001770899398252368,
+    "reverb": 0.00022331796935759485,
+    "clipping": 0.0023574749939143658,
+    "lowpass": 0.00013320391008164734,
+    "highpass": 4.6746736188651994e-05,
+    "codec": 0.0007370238890871406,
+    "packet_loss": 7.180820102803409e-05,
+    "hum": 0.00016898661851882935,
+    "clicks": 5.715417137253098e-05,
+    "pitch_shift": 0.9617658257484436,
+    "time_stretch": 0.999677300453186
+   }
+  },
+  {
+   "end_sample": 952320,
+   "scores": {
+    "noise": 0.02373512089252472,
+    "music": 9.075045818462968e-05,
+    "reverb": 0.00048655865248292685,
+    "clipping": 0.00032582730636931956,
+    "lowpass": 0.00028962496435269713,
+    "highpass": 4.263266600901261e-05,
+    "codec": 0.03222567215561867,
+    "packet_loss": 1.7997157556237653e-05,
+    "hum": 0.00020919181406497955,
+    "clicks": 7.576764619443566e-05,
+    "pitch_shift": 0.9363251328468323,
+    "time_stretch": 0.9999805688858032
+   }
+  },
+  {
+   "end_sample": 960000,
+   "scores": {
+    "noise": 0.049871042370796204,
+    "music": 0.00021506031043827534,
+    "reverb": 0.00030395708745345473,
+    "clipping": 0.002257415559142828,
+    "lowpass": 0.00044581168913282454,
+    "highpass": 0.00015533255646005273,
+    "codec": 0.015588497743010521,
+    "packet_loss": 7.163181726355106e-05,
+    "hum": 6.315284554148093e-05,
+    "clicks": 0.00010281514551024884,
+    "pitch_shift": 0.9847426414489746,
+    "time_stretch": 0.9999923706054688
+   }
+  },
+  {
+   "end_sample": 967680,
+   "scores": {
+    "noise": 0.04464176669716835,
+    "music": 0.001079833717085421,
+    "reverb": 0.004015068989247084,
+    "clipping": 0.00018117089348379523,
+    "lowpass": 0.0011273082345724106,
+    "highpass": 6.308242882369086e-05,
+    "codec": 0.01633627340197563,
+    "packet_loss": 0.00013710366329178214,
+    "hum": 7.990294398041442e-05,
+    "clicks": 8.320347114931792e-05,
+    "pitch_shift": 0.9621185660362244,
+    "time_stretch": 0.9999984502792358
+   }
+  },
+  {
+   "end_sample": 975360,
+   "scores": {
+    "noise": 0.152666375041008,
+    "music": 0.005199917126446962,
+    "reverb": 0.014227299951016903,
+    "clipping": 0.00023402355145663023,
+    "lowpass": 0.0007790868985466659,
+    "highpass": 9.806068555917591e-05,
+    "codec": 0.010658567771315575,
+    "packet_loss": 0.000965078012086451,
+    "hum": 0.000486296194139868,
+    "clicks": 0.000203782255994156,
+    "pitch_shift": 0.9704293608665466,
+    "time_stretch": 0.9999808073043823
+   }
+  },
+  {
+   "end_sample": 983040,
+   "scores": {
+    "noise": 0.10891824960708618,
+    "music": 0.005285684484988451,
+    "reverb": 0.0006576038431376219,
+    "clipping": 0.0005503870779648423,
+    "lowpass": 0.00045437246444635093,
+    "highpass": 0.00020995675004087389,
+    "codec": 0.0031514870934188366,
+    "packet_loss": 0.010358331725001335,
+    "hum": 0.003332374384626746,
+    "clicks": 0.0016675424994900823,
+    "pitch_shift": 0.9478800892829895,
+    "time_stretch": 0.9944603443145752
+   }
+  },
+  {
+   "end_sample": 990720,
+   "scores": {
+    "noise": 0.01651521399617195,
+    "music": 0.0007817790610715747,
+    "reverb": 0.0001593817287357524,
+    "clipping": 0.00039667333476245403,
+    "lowpass": 0.0005087293684482574,
+    "highpass": 9.9411845440045e-05,
+    "codec": 0.017683234065771103,
+    "packet_loss": 0.0006713427137583494,
+    "hum": 0.004889455158263445,
+    "clicks": 0.0004964375402778387,
+    "pitch_shift": 0.0007807080983184278,
+    "time_stretch": 0.06301335990428925
+   }
+  },
+  {
+   "end_sample": 998400,
+   "scores": {
+    "noise": 0.014064275659620762,
+    "music": 0.0008591879159212112,
+    "reverb": 0.0007792903343215585,
+    "clipping": 0.0002744293014984578,
+    "lowpass": 0.0008508854662068188,
+    "highpass": 0.00019533524755388498,
+    "codec": 0.0019525133538991213,
+    "packet_loss": 0.02386128157377243,
+    "hum": 0.0017349229892715812,
+    "clicks": 0.0006440255674533546,
+    "pitch_shift": 0.003105025039985776,
+    "time_stretch": 0.07220740616321564
+   }
+  },
+  {
+   "end_sample": 1006080,
+   "scores": {
+    "noise": 0.008760625496506691,
+    "music": 0.00038936271448619664,
+    "reverb": 0.0007851877016946673,
+    "clipping": 0.001006493577733636,
+    "lowpass": 0.00025508421822451055,
+    "highpass": 5.7856534112943336e-05,
+    "codec": 0.0011378423077985644,
+    "packet_loss": 0.003255824325606227,
+    "hum": 0.0018556418363004923,
+    "clicks": 0.00022327220358420163,
+    "pitch_shift": 0.0007972578168846667,
+    "time_stretch": 0.05866524577140808
+   }
+  },
+  {
+   "end_sample": 1013760,
+   "scores": {
+    "noise": 0.01242185477167368,
+    "music": 0.0004326722992118448,
+    "reverb": 0.0006497205467894673,
+    "clipping": 0.0010696224635466933,
+    "lowpass": 0.00019812960817944258,
+    "highpass": 6.152949208626524e-05,
+    "codec": 0.0010047216201201081,
+    "packet_loss": 0.00046601530630141497,
+    "hum": 0.0009399151895195246,
+    "clicks": 0.00017908174777403474,
+    "pitch_shift": 0.0003889520594384521,
+    "time_stretch": 0.0004865999217145145
+   }
+  },
+  {
+   "end_sample": 1021440,
+   "scores": {
+    "noise": 0.004526353441178799,
+    "music": 0.0004458333714865148,
+    "reverb": 0.0007531428709626198,
+    "clipping": 0.0007370123057626188,
+    "lowpass": 0.00014903176634106785,
+    "highpass": 8.62037850311026e-05,
+    "codec": 0.0009143805946223438,
+    "packet_loss": 0.00024269495042972267,
+    "hum": 0.00022395701671484858,
+    "clicks": 0.00029207818442955613,
+    "pitch_shift": 0.00025577342603355646,
+    "time_stretch": 0.0014288945822045207
+   }
+  },
+  {
+   "end_sample": 1029120,
+   "scores": {
+    "noise": 0.0027385444846004248,
+    "music": 0.0002070953050861135,
+    "reverb": 0.0002511783968657255,
+    "clipping": 0.0004970692098140717,
+    "lowpass": 0.0004206973244436085,
+    "highpass": 6.606965325772762e-05,
+    "codec": 0.0003592383291106671,
+    "packet_loss": 0.0001902285875985399,
+    "hum": 0.00021889245545025915,
+    "clicks": 0.000204675059649162,
+    "pitch_shift": 0.00025086343521252275,
+    "time_stretch": 0.0015049752546474338
+   }
+  },
+  {
+   "end_sample": 1036800,
+   "scores": {
+    "noise": 0.0032099050004035234,
+    "music": 0.00022756762336939573,
+    "reverb": 0.00021754068438895047,
+    "clipping": 0.00038180698174983263,
+    "lowpass": 0.00023211204097606242,
+    "highpass": 7.696461398154497e-05,
+    "codec": 0.0007431580452248454,
+    "packet_loss": 0.00012995248835068196,
+    "hum": 0.000390593457268551,
+    "clicks": 0.0002712148707360029,
+    "pitch_shift": 0.00016840062744449824,
+    "time_stretch": 0.0013671715278178453
+   }
+  },
+  {
+   "end_sample": 1044480,
+   "scores": {
+    "noise": 0.002199934097006917,
+    "music": 0.00023629549832548946,
+    "reverb": 0.00023530269390903413,
+    "clipping": 0.00042614145786501467,
+    "lowpass": 0.0002629869559314102,
+    "highpass": 5.3661002311855555e-05,
+    "codec": 0.0005013833288103342,
+    "packet_loss": 9.725822019390762e-05,
+    "hum": 0.0005389679572544992,
+    "clicks": 0.00029207818442955613,
+    "pitch_shift": 0.00017684881458990276,
+    "time_stretch": 0.0010218365350738168
+   }
+  },
+  {
+   "end_sample": 1052160,
+   "scores": {
+    "noise": 0.0063799782656133175,
+    "music": 0.0005522941355593503,
+    "reverb": 0.00035915221087634563,
+    "clipping": 0.001506922533735633,
+    "lowpass": 0.0005441468674689531,
+    "highpass": 8.118759433273226e-05,
+    "codec": 0.0010678758844733238,
+    "packet_loss": 0.00017594677046872675,
+    "hum": 0.001745535177178681,
+    "clicks": 0.0003214840544387698,
+    "pitch_shift": 0.00037442296161316335,
+    "time_stretch": 0.0010591601021587849
+   }
+  },
+  {
+   "end_sample": 1059840,
+   "scores": {
+    "noise": 0.004201347939670086,
+    "music": 0.0002831732272170484,
+    "reverb": 0.00037333247018978,
+    "clipping": 0.0007840026519261301,
+    "lowpass": 0.000360854814061895,
+    "highpass": 7.720711437286809e-05,
+    "codec": 0.0011841598898172379,
+    "packet_loss": 0.00013672713248524815,
+    "hum": 0.0008531403727829456,
+    "clicks": 0.00030522028100676835,
+    "pitch_shift": 0.0002602181921247393,
+    "time_stretch": 0.0010565232951194048
+   }
+  },
+  {
+   "end_sample": 1067520,
+   "scores": {
+    "noise": 0.004971143323928118,
+    "music": 0.00020404878887347877,
+    "reverb": 0.0004883619258180261,
+    "clipping": 0.001463741296902299,
+    "lowpass": 0.00037313002394512296,
+    "highpass": 6.980603211559355e-05,
+    "codec": 0.001063929870724678,
+    "packet_loss": 0.00014246947830542922,
+    "hum": 0.000296308338874951,
+    "clicks": 0.0002336028846912086,
+    "pitch_shift": 0.00020339399634394795,
+    "time_stretch": 0.001441406668163836
+   }
+  },
+  {
+   "end_sample": 1075200,
+   "scores": {
+    "noise": 0.007022686768323183,
+    "music": 0.0003648887504823506,
+    "reverb": 0.0007569116423837841,
+    "clipping": 0.002243091119453311,
+    "lowpass": 0.0006995631847530603,
+    "highpass": 0.00016960616630967706,
+    "codec": 0.0013858758611604571,
+    "packet_loss": 0.0006711281021125615,
+    "hum": 0.0006907415227033198,
+    "clicks": 0.000606620975304395,
+    "pitch_shift": 0.0007337795104831457,
+    "time_stretch": 0.0039171078242361546
+   }
+  },
+  {
+   "end_sample": 1082880,
+   "scores": {
+    "noise": 0.011611022986471653,
+    "music": 0.9999995231628418,
+    "reverb": 0.0025016264989972115,
+    "clipping": 0.0019748227205127478,
+    "lowpass": 0.00030826343572698534,
+    "highpass": 0.00013479134941007942,
+    "codec": 0.00036259510670788586,
+    "packet_loss": 0.00014138991537038237,
+    "hum": 0.001701371860690415,
+    "clicks": 0.00017997118993662298,
+    "pitch_shift": 0.00363136176019907,
+    "time_stretch": 0.012249395251274109
+   }
+  },
+  {
+   "end_sample": 1090560,
+   "scores": {
+    "noise": 0.007577750366181135,
+    "music": 0.9999971389770508,
+    "reverb": 0.002052461728453636,
+    "clipping": 0.0013587737921625376,
+    "lowpass": 1.8729513612925075e-05,
+    "highpass": 1.4377896150108427e-05,
+    "codec": 2.850641067198012e-05,
+    "packet_loss": 4.103400351596065e-05,
+    "hum": 0.003674048464745283,
+    "clicks": 0.00014587579062208533,
+    "pitch_shift": 0.002881089225411415,
+    "time_stretch": 0.01874430850148201
+   }
+  },
+  {
+   "end_sample": 1098240,
+   "scores": {
+    "noise": 0.010001595132052898,
+    "music": 0.999990701675415,
+    "reverb": 0.0020482430700212717,
+    "clipping": 0.002393905073404312,
+    "lowpass": 1.4390668184205424e-05,
+    "highpass": 2.8379254217725247e-05,
+    "codec": 9.505973139312118e-05,
+    "packet_loss": 8.43197776703164e-05,
+    "hum": 0.006920394022017717,
+    "clicks": 0.000170645653270185,
+    "pitch_shift": 0.005238195415586233,
+    "time_stretch": 0.051464859396219254
+   }
+  },
+  {
+   "end_sample": 1105920,
+   "scores": {
+    "noise": 0.013654830865561962,
+    "music": 0.9999991655349731,
+    "reverb": 0.07208703458309174,
+    "clipping": 0.025432990863919258,
+    "lowpass": 7.962064955790993e-06,
+    "highpass": 4.624124812835362e-06,
+    "codec": 0.000224525312660262,
+    "packet_loss": 6.685376865789294e-05,
+    "hum": 0.04243030771613121,
+    "clicks": 7.131699385354295e-05,
+    "pitch_shift": 0.027286289259791374,
+    "time_stretch": 0.7193066477775574
+   }
+  },
+  {
+   "end_sample": 1113600,
+   "scores": {
+    "noise": 0.010542572475969791,
+    "music": 0.9999970197677612,
+    "reverb": 0.05890916287899017,
+    "clipping": 0.10348091274499893,
+    "lowpass": 0.00027903023874387145,
+    "highpass": 3.026659760507755e-05,
+    "codec": 0.0008750736014917493,
+    "packet_loss": 0.0005535447271540761,
+    "hum": 0.08637911826372147,
+    "clicks": 0.004218663554638624,
+    "pitch_shift": 0.09279505908489227,
+    "time_stretch": 0.9741243124008179
+   }
+  },
+  {
+   "end_sample": 1121280,
+   "scores": {
+    "noise": 0.019221525639295578,
+    "music": 0.9999964237213135,
+    "reverb": 0.09270577877759933,
+    "clipping": 0.013311180286109447,
+    "lowpass": 9.111820691032335e-05,
+    "highpass": 1.8149885363527574e-05,
+    "codec": 0.0007064779638312757,
+    "packet_loss": 0.0003207236295565963,
+    "hum": 0.3118606209754944,
+    "clicks": 0.0027590100653469563,
+    "pitch_shift": 0.13979646563529968,
+    "time_stretch": 0.8575381636619568
+   }
+  },
+  {
+   "end_sample": 1128960,
+   "scores": {
+    "noise": 0.02149655856192112,
+    "music": 0.999992847442627,
+    "reverb": 0.006811678875237703,
+    "clipping": 0.0009095394634641707,
+    "lowpass": 2.2900476324139163e-05,
+    "highpass": 2.0116394807701e-05,
+    "codec": 0.00029868914862163365,
+    "packet_loss": 0.00023552017228212208,
+    "hum": 0.4759048819541931,
+    "clicks": 0.00203063921071589,
+    "pitch_shift": 0.0014222884783521295,
+    "time_stretch": 0.03432459756731987
+   }
+  },
+  {
+   "end_sample": 1136640,
+   "scores": {
+    "noise": 0.04057692363858223,
+    "music": 0.9999535083770752,
+    "reverb": 0.0007096842746250331,
+    "clipping": 0.0009464158792980015,
+    "lowpass": 0.0001980021334020421,
+    "highpass": 7.208909664768726e-05,
+    "codec": 0.003991815727204084,
+    "packet_loss": 0.00041875996976159513,
+    "hum": 0.43294423818588257,
+    "clicks": 0.0033343990799039602,
+    "pitch_shift": 0.00099934171885252,
+    "time_stretch": 0.006449972279369831
+   }
+  },
+  {
+   "end_sample": 1144320,
+   "scores": {
+    "noise": 0.098869189620018,
+    "music": 0.9999815225601196,
+    "reverb": 0.001303022145293653,
+    "clipping": 0.0006992265116423368,
+    "lowpass": 0.00018508097855374217,
+    "highpass": 5.5119700846262276e-05,
+    "codec": 0.003477085381746292,
+    "packet_loss": 0.000269348151050508,
+    "hum": 0.2978561222553253,
+    "clicks": 0.0067139300517737865,
+    "pitch_shift": 0.0009781626285985112,
+    "time_stretch": 0.012131165713071823
+   }
+  },
+  {
+   "end_sample": 1152000,
+   "scores": {
+    "noise": 0.043611686676740646,
+    "music": 0.9999622106552124,
+    "reverb": 0.0011513617355376482,
+    "clipping": 0.0022077825851738453,
+    "lowpass": 7.745636685285717e-05,
+    "highpass": 1.0111691153724678e-05,
+    "codec": 0.0029123404528945684,
+    "packet_loss": 0.00018506367632653564,
+    "hum": 0.3295212388038635,
+    "clicks": 0.004741746466606855,
+    "pitch_shift": 0.0011753668077290058,
+    "time_stretch": 0.0033223028294742107
+   }
+  },
+  {
+   "end_sample": 1159680,
+   "scores": {
+    "noise": 0.07379160821437836,
+    "music": 0.999932050704956,
+    "reverb": 0.002633557189255953,
+    "clipping": 0.0017630415968596935,
+    "lowpass": 0.0001269092463189736,
+    "highpass": 2.4553966795792803e-05,
+    "codec": 0.0019401494646444917,
+    "packet_loss": 0.0004514545726124197,
+    "hum": 0.24525482952594757,
+    "clicks": 0.004041258245706558,
+    "pitch_shift": 0.003058705246075988,
+    "time_stretch": 0.017718639224767685
+   }
+  },
+  {
+   "end_sample": 1167360,
+   "scores": {
+    "noise": 0.04871464520692825,
+    "music": 0.9999396800994873,
+    "reverb": 0.0010115987388417125,
+    "clipping": 0.0009126285440288484,
+    "lowpass": 0.0002631590177770704,
+    "highpass": 4.120897938264534e-05,
+    "codec": 0.002620625775307417,
+    "packet_loss": 0.0005899379029870033,
+    "hum": 0.11841243505477905,
+    "clicks": 0.0030548933427780867,
+    "pitch_shift": 0.0007671984494663775,
+    "time_stretch": 0.003073735861107707
+   }
+  },
+  {
+   "end_sample": 1175040,
+   "scores": {
+    "noise": 0.08878018707036972,
+    "music": 0.9999061822891235,
+    "reverb": 0.000491966144181788,
+    "clipping": 0.0009691599407233298,
+    "lowpass": 0.00024734792532399297,
+    "highpass": 8.455086208414286e-05,
+    "codec": 0.0012750935275107622,
+    "packet_loss": 0.0008913330966606736,
+    "hum": 0.16761867702007294,
+    "clicks": 0.0018848482286557555,
+    "pitch_shift": 0.0007338972645811737,
+    "time_stretch": 0.0025208727456629276
+   }
+  },
+  {
+   "end_sample": 1182720,
+   "scores": {
+    "noise": 0.00794061180204153,
+    "music": 0.8124130368232727,
+    "reverb": 0.007531592156738043,
+    "clipping": 0.0007793757831677794,
+    "lowpass": 0.0010029757395386696,
+    "highpass": 0.0001327571808360517,
+    "codec": 0.0018420183332636952,
+    "packet_loss": 0.0001519614306744188,
+    "hum": 0.0006952430121600628,
+    "clicks": 0.0004277700500097126,
+    "pitch_shift": 0.0012992697302252054,
+    "time_stretch": 0.004329770803451538
+   }
+  },
+  {
+   "end_sample": 1190400,
+   "scores": {
+    "noise": 0.004484057426452637,
+    "music": 0.08672349154949188,
+    "reverb": 0.0019861487671732903,
+    "clipping": 0.0006822749273851514,
+    "lowpass": 0.00041867990512400866,
+    "highpass": 0.0005588210187852383,
+    "codec": 0.000909872236661613,
+    "packet_loss": 0.0025887759402394295,
+    "hum": 0.0009088849765248597,
+    "clicks": 0.0002744580851867795,
+    "pitch_shift": 0.0006180786294862628,
+    "time_stretch": 0.0020308324601501226
+   }
+  },
+  {
+   "end_sample": 1198080,
+   "scores": {
+    "noise": 0.003130934201180935,
+    "music": 0.04381737858057022,
+    "reverb": 0.0005393492756411433,
+    "clipping": 0.0007301279110834002,
+    "lowpass": 2.9036746127530932e-05,
+    "highpass": 0.00020605258760042489,
+    "codec": 0.0005190574447624385,
+    "packet_loss": 0.0027526412159204483,
+    "hum": 0.0008072597556747496,
+    "clicks": 0.00017970676708500832,
+    "pitch_shift": 0.0002618448343127966,
+    "time_stretch": 0.0009252160671167076
+   }
+  },
+  {
+   "end_sample": 1205760,
+   "scores": {
+    "noise": 0.0025002716574817896,
+    "music": 0.00216789823025465,
+    "reverb": 0.00048446099390275776,
+    "clipping": 0.000486381963128224,
+    "lowpass": 2.4988454242702574e-05,
+    "highpass": 0.00044391315896064043,
+    "codec": 0.0004525703261606395,
+    "packet_loss": 0.0001604132994543761,
+    "hum": 0.0016610570019111037,
+    "clicks": 0.0003834255621768534,
+    "pitch_shift": 0.000265662296442315,
+    "time_stretch": 0.0005884416168555617
+   }
+  },
+  {
+   "end_sample": 1213440,
+   "scores": {
+    "noise": 0.0017446953570470214,
+    "music": 0.00018449196068104357,
+    "reverb": 0.00025144845130853355,
+    "clipping": 0.0003506176872178912,
+    "lowpass": 0.0003510898386593908,
+    "highpass": 0.0001905553654069081,
+    "codec": 0.0008554151281714439,
+    "packet_loss": 0.00013685249723494053,
+    "hum": 0.0006213395390659571,
+    "clicks": 0.00025817769346758723,
+    "pitch_shift": 0.0002033600612776354,
+    "time_stretch": 0.000709091080352664
+   }
+  },
+  {
+   "end_sample": 1221120,
+   "scores": {
+    "noise": 0.002436799928545952,
+    "music": 0.00037249631714075804,
+    "reverb": 0.00033297674963250756,
+    "clipping": 0.0005754914018325508,
+    "lowpass": 0.00023981030972208828,
+    "highpass": 0.00014358782209455967,
+    "codec": 0.0009607088868506253,
+    "packet_loss": 0.0005339579656720161,
+    "hum": 0.0009056424023583531,
+    "clicks": 0.0003395329986233264,
+    "pitch_shift": 0.0002347722474951297,
+    "time_stretch": 0.0008095302619040012
+   }
+  },
+  {
+   "end_sample": 1228800,
+   "scores": {
+    "noise": 0.002519103465601802,
+    "music": 0.0002690791734494269,
+    "reverb": 0.0002684367645997554,
+    "clipping": 0.0003133848076686263,
+    "lowpass": 0.0002735367161221802,
+    "highpass": 8.575726678827778e-05,
+    "codec": 0.0007884090300649405,
+    "packet_loss": 0.00015326017455663532,
+    "hum": 0.0010591914178803563,
+    "clicks": 0.00023168642655946314,
+    "pitch_shift": 0.00019912104471586645,
+    "time_stretch": 0.0010182796977460384
+   }
+  },
+  {
+   "end_sample": 1236480,
+   "scores": {
+    "noise": 0.0020886450074613094,
+    "music": 0.00017820823995862156,
+    "reverb": 0.0002033189666690305,
+    "clipping": 0.0004110260051675141,
+    "lowpass": 0.0007393882842734456,
+    "highpass": 6.611938442802057e-05,
+    "codec": 0.0011504354188218713,
+    "packet_loss": 0.0001082774979295209,
+    "hum": 0.0006090675015002489,
+    "clicks": 0.00020787633548025042,
+    "pitch_shift": 0.00024446789757348597,
+    "time_stretch": 0.0011509346077218652
+   }
+  },
+  {
+   "end_sample": 1244160,
+   "scores": {
+    "noise": 0.0016903758514672518,
+    "music": 0.00011919918324565515,
+    "reverb": 0.0002812612510751933,
+    "clipping": 0.0002683536149561405,
+    "lowpass": 0.0010545222321525216,
+    "highpass": 7.449553959304467e-05,
+    "codec": 0.0012006795732304454,
+    "packet_loss": 0.00010355615086155012,
+    "hum": 0.0005281067569740117,
+    "clicks": 0.0001540528319310397,
+    "pitch_shift": 0.00019492182764224708,
+    "time_stretch": 0.0008527266327291727
+   }
+  },
+  {
+   "end_sample": 1251840,
+   "scores": {
+    "noise": 0.002428253646939993,
+    "music": 0.00018133025150746107,
+    "reverb": 0.00022953997540753335,
+    "clipping": 0.0004094074247404933,
+    "lowpass": 0.0004587018920574337,
+    "highpass": 7.641962292836979e-05,
+    "codec": 0.0004547730495687574,
+    "packet_loss": 9.238791244570166e-05,
+    "hum": 0.0006419044220820069,
+    "clicks": 0.00015128451923374087,
+    "pitch_shift": 0.0002014107012655586,
+    "time_stretch": 0.0010693855583667755
+   }
+  },
+  {
+   "end_sample": 1259520,
+   "scores": {
+    "noise": 0.0021835556253790855,
+    "music": 0.00015166511002462357,
+    "reverb": 0.00019542577501852065,
+    "clipping": 0.0004772891406901181,
+    "lowpass": 0.0005752756260335445,
+    "highpass": 8.428328146692365e-05,
+    "codec": 0.0004988895379938185,
+    "packet_loss": 0.00022951701248530298,
+    "hum": 0.00033047140459530056,
+    "clicks": 0.00028123389347456396,
+    "pitch_shift": 0.00018222632934339345,
+    "time_stretch": 0.0014502869453281164
+   }
+  },
+  {
+   "end_sample": 1267200,
+   "scores": {
+    "noise": 0.001734666177071631,
+    "music": 6.86243292875588e-05,
+    "reverb": 0.000502476585097611,
+    "clipping": 0.00030428124591708183,
+    "lowpass": 0.002539892913773656,
+    "highpass": 0.00017541760462336242,
+    "codec": 0.0007504963432438672,
+    "packet_loss": 0.00018159652245230973,
+    "hum": 0.0003444454341661185,
+    "clicks": 0.00011673552944557741,
+    "pitch_shift": 0.0003840600838884711,
+    "time_stretch": 0.00205034832470119
+   }
+  },
+  {
+   "end_sample": 1274880,
+   "scores": {
+    "noise": 0.0014285354409366846,
+    "music": 0.00021543075854424387,
+    "reverb": 0.0007597741205245256,
+    "clipping": 0.0008267250377684832,
+    "lowpass": 0.0011612953385338187,
+    "highpass": 0.6289784908294678,
+    "codec": 0.0008078831015154719,
+    "packet_loss": 0.010023209266364574,
+    "hum": 0.000500705384183675,
+    "clicks": 0.00027402560226619244,
+    "pitch_shift": 0.0003314419591333717,
+    "time_stretch": 0.0012715988559648395
+   }
+  },
+  {
+   "end_sample": 1282560,
+   "scores": {
+    "noise": 0.0026765563525259495,
+    "music": 0.0001617336820345372,
+    "reverb": 0.0012730525340884924,
+    "clipping": 0.0003055175475310534,
+    "lowpass": 0.002519388683140278,
+    "highpass": 0.007663901429623365,
+    "codec": 0.0009439951390959322,
+    "packet_loss": 0.009855289943516254,
+    "hum": 0.0004779313167091459,
+    "clicks": 0.00016524686361663043,
+    "pitch_shift": 0.00032813253346830606,
+    "time_stretch": 0.000799833913333714
+   }
+  },
+  {
+   "end_sample": 1290240,
+   "scores": {
+    "noise": 0.003250706475228071,
+    "music": 2.6159914341405965e-05,
+    "reverb": 0.002926018089056015,
+    "clipping": 0.00033496637479402125,
+    "lowpass": 0.003978766966611147,
+    "highpass": 0.00021258267224766314,
+    "codec": 0.0020940795075148344,
+    "packet_loss": 0.00024868943728506565,
+    "hum": 0.00033494210219942033,
+    "clicks": 5.5835593229858205e-05,
+    "pitch_shift": 0.0006671269075013697,
+    "time_stretch": 0.0013262748252600431
+   }
+  },
+  {
+   "end_sample": 1297920,
+   "scores": {
+    "noise": 0.005827203392982483,
+    "music": 0.00023088241869118065,
+    "reverb": 0.001136396313086152,
+    "clipping": 0.9999659061431885,
+    "lowpass": 0.003130535362288356,
+    "highpass": 0.0001390641846228391,
+    "codec": 0.0007257367251440883,
+    "packet_loss": 0.0016527340048924088,
+    "hum": 0.0015352806076407433,
+    "clicks": 0.00041010644054040313,
+    "pitch_shift": 0.00043322326382622123,
+    "time_stretch": 0.0018276680493727326
+   }
+  },
+  {
+   "end_sample": 1305600,
+   "scores": {
+    "noise": 0.009204654954373837,
+    "music": 0.0004754195106215775,
+    "reverb": 0.0008501018164679408,
+    "clipping": 0.9999830722808838,
+    "lowpass": 0.0027907900512218475,
+    "highpass": 0.0002097836695611477,
+    "codec": 0.00037002345197834074,
+    "packet_loss": 0.0013022349448874593,
+    "hum": 0.001101193018257618,
+    "clicks": 0.000332645489834249,
+    "pitch_shift": 0.000937495962716639,
+    "time_stretch": 0.0013875147560611367
+   }
+  },
+  {
+   "end_sample": 1313280,
+   "scores": {
+    "noise": 0.016239138320088387,
+    "music": 0.00020229969231877476,
+    "reverb": 0.0012725276174023747,
+    "clipping": 0.9999613761901855,
+    "lowpass": 0.020377323031425476,
+    "highpass": 0.0007773633697070181,
+    "codec": 0.00035495098563842475,
+    "packet_loss": 0.0004443242505658418,
+    "hum": 0.0008278870373032987,
+    "clicks": 0.0004754922410938889,
+    "pitch_shift": 0.00044190726475790143,
+    "time_stretch": 0.0017863645916804671
+   }
+  },
+  {
+   "end_sample": 1320960,
+   "scores": {
+    "noise": 0.010011878795921803,
+    "music": 0.0007861351477913558,
+    "reverb": 0.0034363381564617157,
+    "clipping": 0.9999837875366211,
+    "lowpass": 0.007413522806018591,
+    "highpass": 0.00040993659058585763,
+    "codec": 0.0004027285613119602,
+    "packet_loss": 0.0007283328450284898,
+    "hum": 0.001324211130850017,
+    "clicks": 0.0010267288889735937,
+    "pitch_shift": 0.0008419922087341547,
+    "time_stretch": 0.005357316695153713
+   }
+  },
+  {
+   "end_sample": 1328640,
+   "scores": {
+    "noise": 0.004185807891190052,
+    "music": 0.00035613172804005444,
+    "reverb": 0.0003031415690202266,
+    "clipping": 0.9998446702957153,
+    "lowpass": 0.0013998715439811349,
+    "highpass": 0.00019054881704505533,
+    "codec": 0.0002477822417858988,
+    "packet_loss": 0.0011064436985179782,
+    "hum": 0.00040867572533898056,
+    "clicks": 0.0009044558391906321,
+    "pitch_shift": 0.0008367270929738879,
+    "time_stretch": 0.0013238871470093727
+   }
+  },
+  {
+   "end_sample": 1336320,
+   "scores": {
+    "noise": 0.004990628454834223,
+    "music": 0.0005023826961405575,
+    "reverb": 0.00041162516572512686,
+    "clipping": 0.9992884397506714,
+    "lowpass": 0.0008838892681524158,
+    "highpass": 0.00015394533693324775,
+    "codec": 0.00031385396141558886,
+    "packet_loss": 0.0003355970256961882,
+    "hum": 0.0002784811658784747,
+    "clicks": 0.0005922491545788944,
+    "pitch_shift": 0.0007208575843833387,
+    "time_stretch": 0.003571476088836789
+   }
+  },
+  {
+   "end_sample": 1344000,
+   "scores": {
+    "noise": 0.005131938960403204,
+    "music": 0.00039070722414180636,
+    "reverb": 0.00044256067485548556,
+    "clipping": 0.9995871186256409,
+    "lowpass": 0.00036830356111750007,
+    "highpass": 0.0001220884150825441,
+    "codec": 0.0006762706907466054,
+    "packet_loss": 0.0003117910528089851,
+    "hum": 0.000379695906303823,
+    "clicks": 0.0006065417546778917,
+    "pitch_shift": 0.0006928222137503326,
+    "time_stretch": 0.0024911051150411367
+   }
+  },
+  {
+   "end_sample": 1351680,
+   "scores": {
+    "noise": 0.006608743220567703,
+    "music": 0.001077802968211472,
+    "reverb": 0.0003711309691425413,
+    "clipping": 0.9998981952667236,
+    "lowpass": 0.0006924523040652275,
+    "highpass": 0.00023690344823990017,
+    "codec": 0.0003197567129973322,
+    "packet_loss": 0.0003289190062787384,
+    "hum": 0.00042767811100929976,
+    "clicks": 0.0020331484265625477,
+    "pitch_shift": 0.0007476762402802706,
+    "time_stretch": 0.0019881962798535824
+   }
+  },
+  {
+   "end_sample": 1359360,
+   "scores": {
+    "noise": 0.0032258525025099516,
+    "music": 0.0005901145050302148,
+    "reverb": 0.0003162140492349863,
+    "clipping": 0.9998701810836792,
+    "lowpass": 0.0015670127468183637,
+    "highpass": 0.00013176062202546746,
+    "codec": 0.0004555414489004761,
+    "packet_loss": 0.0002959271951112896,
+    "hum": 0.0007783996989019215,
+    "clicks": 0.0015000118874013424,
+    "pitch_shift": 0.0007127814460545778,
+    "time_stretch": 0.0019108287524431944
+   }
+  },
+  {
+   "end_sample": 1367040,
+   "scores": {
+    "noise": 0.0037110820412635803,
+    "music": 0.0004067175032105297,
+    "reverb": 0.0002762324293144047,
+    "clipping": 0.9997356534004211,
+    "lowpass": 0.0007934360764920712,
+    "highpass": 9.674402826931328e-05,
+    "codec": 0.00045548391062766314,
+    "packet_loss": 0.00025650509633123875,
+    "hum": 0.0006337593076750636,
+    "clicks": 0.0003277526702731848,
+    "pitch_shift": 0.0004902041982859373,
+    "time_stretch": 0.0009717955254018307
+   }
+  },
+  {
+   "end_sample": 1374720,
+   "scores": {
+    "noise": 0.003628145670518279,
+    "music": 0.0002585826732683927,
+    "reverb": 0.0003146484959870577,
+    "clipping": 0.07244925200939178,
+    "lowpass": 0.0006270075682550669,
+    "highpass": 8.200287265935913e-05,
+    "codec": 0.0009237309568561614,
+    "packet_loss": 6.0229845985304564e-05,
+    "hum": 0.00047158688539639115,
+    "clicks": 0.0001714961399557069,
+    "pitch_shift": 0.0001411374832969159,
+    "time_stretch": 0.0006739165401086211
+   }
+  },
+  {
+   "end_sample": 1382400,
+   "scores": {
+    "noise": 0.004433689638972282,
+    "music": 0.00020706489158328623,
+    "reverb": 0.00023853011953178793,
+    "clipping": 0.11011556535959244,
+    "lowpass": 0.0006742611876688898,
+    "highpass": 0.00015529582742601633,
+    "codec": 0.0005556289688684046,
+    "packet_loss": 0.00041444686939939857,
+    "hum": 0.0006467355997301638,
+    "clicks": 0.016528379172086716,
+    "pitch_shift": 0.0003117883752565831,
+    "time_stretch": 0.0005137593252584338
+   }
+  },
+  {
+   "end_sample": 1390080,
+   "scores": {
+    "noise": 0.003101891838014126,
+    "music": 0.00020782442879863083,
+    "reverb": 0.0014887970173731446,
+    "clipping": 0.030670376494526863,
+    "lowpass": 0.0010207550367340446,
+    "highpass": 0.00450323848053813,
+    "codec": 0.0011097292881458998,
+    "packet_loss": 0.009448179975152016,
+    "hum": 0.0004188058665022254,
+    "clicks": 0.0041432008147239685,
+    "pitch_shift": 0.0009152653510682285,
+    "time_stretch": 0.000779799185693264
+   }
+  },
+  {
+   "end_sample": 1397760,
+   "scores": {
+    "noise": 0.002975086448714137,
+    "music": 0.00012885933392681181,
+    "reverb": 0.0025559780187904835,
+    "clipping": 0.0004233928630128503,
+    "lowpass": 0.019891012459993362,
+    "highpass": 0.0012765158899128437,
+    "codec": 0.0059600998647511005,
+    "packet_loss": 0.000322981970384717,
+    "hum": 0.0003569784457795322,
+    "clicks": 0.00028180479421280324,
+    "pitch_shift": 0.0013515964383259416,
+    "time_stretch": 0.001892175292596221
+   }
+  },
+  {
+   "end_sample": 1405440,
+   "scores": {
+    "noise": 0.0025862320326268673,
+    "music": 0.00010001277405535802,
+    "reverb": 0.0008844445110298693,
+    "clipping": 0.0005524141597561538,
+    "lowpass": 0.004000251647084951,
+    "highpass": 0.00021727329294662923,
+    "codec": 0.00257684919051826,
+    "packet_loss": 0.0002671856200322509,
+    "hum": 0.0006796061061322689,
+    "clicks": 0.000504354655276984,
+    "pitch_shift": 0.0003414323728065938,
+    "time_stretch": 0.0008571117650717497
+   }
+  },
+  {
+   "end_sample": 1413120,
+   "scores": {
+    "noise": 0.003087386954575777,
+    "music": 0.00022438878659158945,
+    "reverb": 0.0002803801326081157,
+    "clipping": 0.0005791205330751836,
+    "lowpass": 0.00043358231778256595,
+    "highpass": 0.0004076937912032008,
+    "codec": 0.00036110999644733965,
+    "packet_loss": 0.0014457005308941007,
+    "hum": 0.0007034580921754241,
+    "clicks": 0.0020265248604118824,
+    "pitch_shift": 0.00024522797320969403,
+    "time_stretch": 0.0010850302642211318
+   }
+  },
+  {
+   "end_sample": 1420800,
+   "scores": {
+    "noise": 0.002488040365278721,
+    "music": 0.00027611444238573313,
+    "reverb": 0.000406045961426571,
+    "clipping": 0.0008226661593653262,
+    "lowpass": 0.00039816999924369156,
+    "highpass": 0.0003187836264260113,
+    "codec": 0.0008349016425199807,
+    "packet_loss": 0.0005353853921405971,
+    "hum": 0.0005837990902364254,
+    "clicks": 0.0012892336817458272,
+    "pitch_shift": 0.00038125741411931813,
+    "time_stretch": 0.0010688682086765766
+   }
+  },
+  {
+   "end_sample": 1428480,
+   "scores": {
+    "noise": 0.0030125437770038843,
+    "music": 0.00027124484768137336,
+    "reverb": 0.00033378912485204637,
+    "clipping": 0.0005213567055761814,
+    "lowpass": 0.0005669248639605939,
+    "highpass": 0.0001124829868786037,
+    "codec": 0.0011882393155246973,
+    "packet_loss": 0.00015914527466520667,
+    "hum": 0.0007041918579488993,
+    "clicks": 0.00035672332160174847,
+    "pitch_shift": 0.00018436464597471058,
+    "time_stretch": 0.0009037903510034084
+   }
+  },
+  {
+   "end_sample": 1436160,
+   "scores": {
+    "noise": 0.0025863500777632,
+    "music": 0.0003754242789000273,
+    "reverb": 0.00040365735185332596,
+    "clipping": 0.0004957300843670964,
+    "lowpass": 0.0007909125415608287,
+    "highpass": 0.00012952444376423955,
+    "codec": 0.0008720480254851282,
+    "packet_loss": 0.0001735729310894385,
+    "hum": 0.001940990099683404,
+    "clicks": 0.00020859668438788503,
+    "pitch_shift": 0.00018978996376972646,
+    "time_stretch": 0.0015067224157974124
+   }
+  },
+  {
+   "end_sample": 1443840,
+   "scores": {
+    "noise": 0.00251657422631979,
+    "music": 0.00028002134058624506,
+    "reverb": 0.0003276536299381405,
+    "clipping": 0.0010454973671585321,
+    "lowpass": 0.007995343767106533,
+    "highpass": 0.00015386316226795316,
+    "codec": 0.01384972408413887,
+    "packet_loss": 0.00029169971821829677,
+    "hum": 0.0004047090478707105,
+    "clicks": 0.0007005028310231864,
+    "pitch_shift": 0.00052920903544873,
+    "time_stretch": 0.0021522575989365578
+   }
+  },
+  {
+   "end_sample": 1451520,
+   "scores": {
+    "noise": 0.0027457959949970245,
+    "music": 0.00015331806207541376,
+    "reverb": 0.0020985323935747147,
+    "clipping": 0.0006737899966537952,
+    "lowpass": 0.00734370993450284,
+    "highpass": 0.00015440871356986463,
+    "codec": 0.004996990319341421,
+    "packet_loss": 9.7212141554337e-05,
+    "hum": 0.00034362252335995436,
+    "clicks": 0.0004908271948806942,
+    "pitch_shift": 0.0010973941534757614,
+    "time_stretch": 0.005534306168556213
+   }
+  },
+  {
+   "end_sample": 1459200,
+   "scores": {
+    "noise": 0.001890887157060206,
+    "music": 0.00028051596018485725,
+    "reverb": 0.0007198182865977287,
+    "clipping": 0.0008547991164959967,
+    "lowpass": 0.005314024630934,
+    "highpass": 0.016381582245230675,
+    "codec": 0.003756655612960458,
+    "packet_loss": 0.021467791870236397,
+    "hum": 0.00043317783274687827,
+    "clicks": 0.0002159621799364686,
+    "pitch_shift": 0.0003494993725325912,
+    "time_stretch": 0.0013059461489319801
+   }
+  },
+  {
+   "end_sample": 1466880,
+   "scores": {
+    "noise": 0.005021314136683941,
+    "music": 0.00025845153140835464,
+    "reverb": 0.6495745778083801,
+    "clipping": 0.0005258707096800208,
+    "lowpass": 0.010240526869893074,
+    "highpass": 0.0005518802208825946,
+    "codec": 0.006915067322552204,
+    "packet_loss": 0.007272934075444937,
+    "hum": 0.000650466769002378,
+    "clicks": 4.5967772166477516e-05,
+    "pitch_shift": 0.0009078770526684821,
+    "time_stretch": 0.0031315400265157223
+   }
+  },
+  {
+   "end_sample": 1474560,
+   "scores": {
+    "noise": 0.0013873653952032328,
+    "music": 0.00012619532935786992,
+    "reverb": 0.03956964612007141,
+    "clipping": 0.0006537653971463442,
+    "lowpass": 0.01096430141478777,
+    "highpass": 0.0003376818494871259,
+    "codec": 0.9880126714706421,
+    "packet_loss": 0.00048682355554774404,
+    "hum": 0.0006447941996157169,
+    "clicks": 0.00019944178347941488,
+    "pitch_shift": 0.0003585495869629085,
+    "time_stretch": 0.001402704045176506
+   }
+  },
+  {
+   "end_sample": 1482240,
+   "scores": {
+    "noise": 0.0013189542805776,
+    "music": 0.0003474400145933032,
+    "reverb": 0.005549742840230465,
+    "clipping": 0.0002730799315031618,
+    "lowpass": 0.023532867431640625,
+    "highpass": 0.0007099558133631945,
+    "codec": 0.9999858140945435,
+    "packet_loss": 0.0007517199264839292,
+    "hum": 0.0009701262461021543,
+    "clicks": 0.0003030288789886981,
+    "pitch_shift": 0.0007243938161991537,
+    "time_stretch": 0.0014090341283008456
+   }
+  },
+  {
+   "end_sample": 1489920,
+   "scores": {
+    "noise": 0.0021587435621768236,
+    "music": 0.00036207056837156415,
+    "reverb": 0.006126412656158209,
+    "clipping": 0.00043484597699716687,
+    "lowpass": 0.07774515450000763,
+    "highpass": 0.0004352760734036565,
+    "codec": 0.9999140501022339,
+    "packet_loss": 0.0005496931844390929,
+    "hum": 0.0021386193111538887,
+    "clicks": 0.000801701215095818,
+    "pitch_shift": 0.0008357688784599304,
+    "time_stretch": 0.0015326199354603887
+   }
+  },
+  {
+   "end_sample": 1497600,
+   "scores": {
+    "noise": 0.002209993777796626,
+    "music": 0.00024360071984119713,
+    "reverb": 0.0027213399298489094,
+    "clipping": 0.00020689873781520873,
+    "lowpass": 0.04491782188415527,
+    "highpass": 0.0003502891049720347,
+    "codec": 0.9999938011169434,
+    "packet_loss": 0.00017118996765930206,
+    "hum": 0.0027902114670723677,
+    "clicks": 0.0007233666256070137,
+    "pitch_shift": 0.0010254312073811889,
+    "time_stretch": 0.002379433950409293
+   }
+  },
+  {
+   "end_sample": 1505280,
+   "scores": {
+    "noise": 0.001840759883634746,
+    "music": 0.0002655002463143319,
+    "reverb": 0.0006665425025857985,
+    "clipping": 0.0002854721969924867,
+    "lowpass": 0.11677419394254684,
+    "highpass": 0.0003967459488194436,
+    "codec": 0.9999960660934448,
+    "packet_loss": 0.00028401464805938303,
+    "hum": 0.0024535672273486853,
+    "clicks": 0.0005433818441815674,
+    "pitch_shift": 0.0013338227290660143,
+    "time_stretch": 0.0026631420478224754
+   }
+  },
+  {
+   "end_sample": 1512960,
+   "scores": {
+    "noise": 0.002469204133376479,
+    "music": 0.000868259696289897,
+    "reverb": 0.00029267778154462576,
+    "clipping": 0.004131289664655924,
+    "lowpass": 0.3327925503253937,
+    "highpass": 0.0001692814112175256,
+    "codec": 0.9999822378158569,
+    "packet_loss": 0.00020626094192266464,
+    "hum": 0.001953443745151162,
+    "clicks": 0.004302885849028826,
+    "pitch_shift": 0.0035371314734220505,
+    "time_stretch": 0.0041235750541090965
+   }
+  },
+  {
+   "end_sample": 1520640,
+   "scores": {
+    "noise": 0.0030069579370319843,
+    "music": 0.0004851590492762625,
+    "reverb": 0.00048178175347857177,
+    "clipping": 0.00031606786069460213,
+    "lowpass": 0.09153818339109421,
+    "highpass": 0.0006483933539129794,
+    "codec": 0.9999954700469971,
+    "packet_loss": 0.00015808339230716228,
+    "hum": 0.00156198360491544,
+    "clicks": 0.0010084492387250066,
+    "pitch_shift": 0.011129787191748619,
+    "time_stretch": 0.010882195085287094
+   }
+  },
+  {
+   "end_sample": 1528320,
+   "scores": {
+    "noise": 0.0015012657968327403,
+    "music": 0.0004940470098517835,
+    "reverb": 0.001964090159162879,
+    "clipping": 0.0003162384673487395,
+    "lowpass": 0.06469976902008057,
+    "highpass": 0.0011424985714256763,
+    "codec": 0.9999920129776001,
+    "packet_loss": 0.0002329434355488047,
+    "hum": 0.0009153123828582466,
+    "clicks": 0.0008474732167087495,
+    "pitch_shift": 0.0019099886994808912,
+    "time_stretch": 0.010882214643061161
+   }
+  },
+  {
+   "end_sample": 1536000,
+   "scores": {
+    "noise": 0.0021842559799551964,
+    "music": 0.0005813736352138221,
+    "reverb": 0.00048537601833231747,
+    "clipping": 0.00042522960575297475,
+    "lowpass": 0.06422872841358185,
+    "highpass": 0.0006902611348778009,
+    "codec": 0.9999966621398926,
+    "packet_loss": 0.00014171007205732167,
+    "hum": 0.0027798116207122803,
+    "clicks": 0.0009058692958205938,
+    "pitch_shift": 0.0012770486064255238,
+    "time_stretch": 0.003922584932297468
+   }
+  },
+  {
+   "end_sample": 1543680,
+   "scores": {
+    "noise": 0.002269887598231435,
+    "music": 0.0006690334994345903,
+    "reverb": 0.0003953495470341295,
+    "clipping": 0.00034401455195620656,
+    "lowpass": 0.06608055531978607,
+    "highpass": 0.000532731763087213,
+    "codec": 0.9999561309814453,
+    "packet_loss": 0.00011231428652536124,
+    "hum": 0.0013403466437011957,
+    "clicks": 0.001086598844267428,
+    "pitch_shift": 0.0018536769784986973,
+    "time_stretch": 0.004155118949711323
+   }
+  },
+  {
+   "end_sample": 1551360,
+   "scores": {
+    "noise": 0.003279075026512146,
+    "music": 0.001701073837466538,
+    "reverb": 0.0012423333246260881,
+    "clipping": 0.00037301229895092547,
+    "lowpass": 0.04346838220953941,
+    "highpass": 0.004364049527794123,
+    "codec": 0.9995214939117432,
+    "packet_loss": 0.009231599047780037,
+    "hum": 0.0036650209221988916,
+    "clicks": 0.0004979583318345249,
+    "pitch_shift": 0.020043469965457916,
+    "time_stretch": 0.011365704238414764
+   }
+  },
+  {
+   "end_sample": 1559040,
+   "scores": {
+    "noise": 0.0025497672613710165,
+    "music": 0.0003075128479395062,
+    "reverb": 0.0007604890852235258,
+    "clipping": 0.00022750580683350563,
+    "lowpass": 0.005730265751481056,
+    "highpass": 0.0031400721054524183,
+    "codec": 0.9639067053794861,
+    "packet_loss": 0.0041554211638867855,
+    "hum": 0.0008854065672494471,
+    "clicks": 0.00028915368602611125,
+    "pitch_shift": 0.0010256607783958316,
+    "time_stretch": 0.0009218674385920167
+   }
+  },
+  {
+   "end_sample": 1566720,
+   "scores": {
+    "noise": 0.0018357079243287444,
+    "music": 0.0002327944675926119,
+    "reverb": 0.00018975451530423015,
+    "clipping": 0.00020445096015464514,
+    "lowpass": 0.0019341111183166504,
+    "highpass": 0.0009030990768224001,
+    "codec": 0.07556773722171783,
+    "packet_loss": 0.0007584358681924641,
+    "hum": 0.0008327921386808157,
+    "clicks": 0.00037027112557552755,
+    "pitch_shift": 0.0006674426258541644,
+    "time_stretch": 0.00040232526953332126
+   }
+  },
+  {
+   "end_sample": 1574400,
+   "scores": {
+    "noise": 0.004813140723854303,
+    "music": 0.0007364685297943652,
+    "reverb": 0.00041172344936057925,
+    "clipping": 0.001403275178745389,
+    "lowpass": 0.0007089984719641507,
+    "highpass": 0.00029162628925405443,
+    "codec": 0.00393378920853138,
+    "packet_loss": 0.0037762385327368975,
+    "hum": 0.0008265906944870949,
+    "clicks": 0.005076242610812187,
+    "pitch_shift": 0.0008698757155798376,
+    "time_stretch": 0.0010401905747130513
+   }
+  },
+  {
+   "end_sample": 1582080,
+   "scores": {
+    "noise": 0.0025955229066312313,
+    "music": 0.00016201041580643505,
+    "reverb": 0.00016228377353399992,
+    "clipping": 0.00010605008719721809,
+    "lowpass": 0.00040586350951343775,
+    "highpass": 0.0001477236219216138,
+    "codec": 0.00030848802998661995,
+    "packet_loss": 0.0001571572938701138,
+    "hum": 0.0003307235601823777,
+    "clicks": 0.0002941205748356879,
+    "pitch_shift": 0.00020685986964963377,
+    "time_stretch": 0.0005801732768304646
+   }
+  },
+  {
+   "end_sample": 1589760,
+   "scores": {
+    "noise": 0.0026114550419151783,
+    "music": 0.00014326655946206301,
+    "reverb": 0.0001765694614732638,
+    "clipping": 0.0001463995868107304,
+    "lowpass": 0.0003518324811011553,
+    "highpass": 8.331923163495958e-05,
+    "codec": 0.0004206317535135895,
+    "packet_loss": 0.00013035372830927372,
+    "hum": 0.00029877826455049217,
+    "clicks": 0.0002155873371521011,
+    "pitch_shift": 0.00016764618339948356,
+    "time_stretch": 0.0009598754113540053
+   }
+  },
+  {
+   "end_sample": 1597440,
+   "scores": {
+    "noise": 0.10373643785715103,
+    "music": 0.0025782051961869,
+    "reverb": 0.0013190848985686898,
+    "clipping": 0.0006074193515814841,
+    "lowpass": 0.005100401118397713,
+    "highpass": 7.266893953783438e-05,
+    "codec": 0.002124924911186099,
+    "packet_loss": 0.0014217746211215854,
+    "hum": 0.0036548248026520014,
+    "clicks": 0.001371014746837318,
+    "pitch_shift": 0.000929405796341598,
+    "time_stretch": 0.01287570595741272
+   }
+  },
+  {
+   "end_sample": 1605120,
+   "scores": {
+    "noise": 0.021871905773878098,
+    "music": 0.0015244648093357682,
+    "reverb": 0.0013582141837105155,
+    "clipping": 0.0004342507163528353,
+    "lowpass": 0.001685130293481052,
+    "highpass": 9.897891141008586e-05,
+    "codec": 0.0005104377050884068,
+    "packet_loss": 0.00020567413594108075,
+    "hum": 0.0008417378412559628,
+    "clicks": 0.0008635115227662027,
+    "pitch_shift": 0.0006804388831369579,
+    "time_stretch": 0.006939866580069065
+   }
+  },
+  {
+   "end_sample": 1612800,
+   "scores": {
+    "noise": 0.009474917314946651,
+    "music": 0.00018364127026870847,
+    "reverb": 0.000976859824731946,
+    "clipping": 0.0005869944579899311,
+    "lowpass": 0.007085517514497042,
+    "highpass": 9.416412649443373e-05,
+    "codec": 0.001626624260097742,
+    "packet_loss": 0.0002011418400797993,
+    "hum": 0.000643068749923259,
+    "clicks": 0.0003694700135383755,
+    "pitch_shift": 0.0007350532105192542,
+    "time_stretch": 0.002346951048821211
+   }
+  },
+  {
+   "end_sample": 1620480,
+   "scores": {
+    "noise": 0.004695490002632141,
+    "music": 0.0001950094010680914,
+    "reverb": 0.000523144262842834,
+    "clipping": 0.0002717516908887774,
+    "lowpass": 0.0030812686309218407,
+    "highpass": 8.351865108124912e-05,
+    "codec": 0.0011445917189121246,
+    "packet_loss": 0.0001847084640758112,
+    "hum": 0.0007344118785113096,
+    "clicks": 0.0002820313675329089,
+    "pitch_shift": 0.00025650826864875853,
+    "time_stretch": 0.0012223822996020317
+   }
+  },
+  {
+   "end_sample": 1628160,
+   "scores": {
+    "noise": 0.0028570068534463644,
+    "music": 0.0002477609959896654,
+    "reverb": 0.000325895962305367,
+    "clipping": 0.00048685623914934695,
+    "lowpass": 0.0005362444208003581,
+    "highpass": 7.716773689026013e-05,
+    "codec": 0.000722134776879102,
+    "packet_loss": 0.000194849562831223,
+    "hum": 0.0003625356184784323,
+    "clicks": 0.00043529720278456807,
+    "pitch_shift": 0.0001940993097377941,
+    "time_stretch": 0.0012972003314644098
+   }
+  },
+  {
+   "end_sample": 1635840,
+   "scores": {
+    "noise": 0.0029129344038665295,
+    "music": 0.00039895172812975943,
+    "reverb": 0.00023778418835718185,
+    "clipping": 0.0003255816991440952,
+    "lowpass": 0.0002582953602541238,
+    "highpass": 0.00014050999016035348,
+    "codec": 0.0011946435552090406,
+    "packet_loss": 0.00015733647160232067,
+    "hum": 0.0008945231675170362,
+    "clicks": 0.00033221638295799494,
+    "pitch_shift": 0.00021109930821694434,
+    "time_stretch": 0.0011342992074787617
+   }
+  },
+  {
+   "end_sample": 1643520,
+   "scores": {
+    "noise": 0.0027594862040132284,
+    "music": 0.00017812501755543053,
+    "reverb": 0.0004035706224385649,
+    "clipping": 0.00044043242814950645,
+    "lowpass": 0.0002366986736888066,
+    "highpass": 0.00010045636736322194,
+    "codec": 0.001217363984324038,
+    "packet_loss": 0.0002924446016550064,
+    "hum": 0.0004967257846146822,
+    "clicks": 0.00021798980014864355,
+    "pitch_shift": 0.0002404788974672556,
+    "time_stretch": 0.001595720648765564
+   }
+  },
+  {
+   "end_sample": 1651200,
+   "scores": {
+    "noise": 0.0026018298231065273,
+    "music": 0.000174016720848158,
+    "reverb": 0.0002787733683362603,
+    "clipping": 0.00038530159508809447,
+    "lowpass": 0.00020480489183682948,
+    "highpass": 7.962242671055719e-05,
+    "codec": 0.0009639504714868963,
+    "packet_loss": 0.00014844955876469612,
+    "hum": 0.00031336123356595635,
+    "clicks": 0.00028015219140797853,
+    "pitch_shift": 0.0001739329454721883,
+    "time_stretch": 0.001007354585453868
+   }
+  },
+  {
+   "end_sample": 1658880,
+   "scores": {
+    "noise": 0.0042678434401750565,
+    "music": 0.00033250407432205975,
+    "reverb": 0.0005396912456490099,
+    "clipping": 0.0019306293688714504,
+    "lowpass": 0.0002686349325813353,
+    "highpass": 9.104560012929142e-05,
+    "codec": 0.0012962444452568889,
+    "packet_loss": 0.9999901056289673,
+    "hum": 0.0003667417913675308,
+    "clicks": 0.0002465737343300134,
+    "pitch_shift": 0.0004234538064338267,
+    "time_stretch": 0.0010125291300937533
+   }
+  },
+  {
+   "end_sample": 1666560,
+   "scores": {
+    "noise": 0.005685526877641678,
+    "music": 0.0007888880791142583,
+    "reverb": 0.0010782727040350437,
+    "clipping": 0.0018147461814805865,
+    "lowpass": 0.0001918845227919519,
+    "highpass": 0.001836051233112812,
+    "codec": 0.0014194475952535868,
+    "packet_loss": 0.9999988079071045,
+    "hum": 0.0005638496950268745,
+    "clicks": 0.0002224199561169371,
+    "pitch_shift": 0.0005471796030178666,
+    "time_stretch": 0.0010431911796331406
+   }
+  },
+  {
+   "end_sample": 1674240,
+   "scores": {
+    "noise": 0.007563488092273474,
+    "music": 0.0006300071254372597,
+    "reverb": 0.0014897926012054086,
+    "clipping": 0.0016663252608850598,
+    "lowpass": 0.0002584229805506766,
+    "highpass": 0.0002146782208001241,
+    "codec": 0.002393070375546813,
+    "packet_loss": 0.9997712969779968,
+    "hum": 0.001283383695408702,
+    "clicks": 0.0009608906111679971,
+    "pitch_shift": 0.0006404597661457956,
+    "time_stretch": 0.0014314961154013872
+   }
+  },
+  {
+   "end_sample": 1681920,
+   "scores": {
+    "noise": 0.008119987323880196,
+    "music": 0.0005056408699601889,
+    "reverb": 0.015152928419411182,
+    "clipping": 0.003294480498880148,
+    "lowpass": 0.00019233219791203737,
+    "highpass": 0.00019932087161578238,
+    "codec": 0.0017975851660594344,
+    "packet_loss": 0.9901440143585205,
+    "hum": 0.0016409194795414805,
+    "clicks": 0.0016087581170722842,
+    "pitch_shift": 0.0018417991232126951,
+    "time_stretch": 0.0009703259565867484
+   }
+  },
+  {
+   "end_sample": 1689600,
+   "scores": {
+    "noise": 0.0037871822714805603,
+    "music": 0.00045609453809447587,
+    "reverb": 0.0029581827111542225,
+    "clipping": 0.0015630332054570317,
+    "lowpass": 8.196636918000877e-05,
+    "highpass": 0.00015365175204351544,
+    "codec": 0.0015281018568202853,
+    "packet_loss": 0.9999347925186157,
+    "hum": 0.0008049284806475043,
+    "clicks": 0.0004081769729964435,
+    "pitch_shift": 0.0006414760136976838,
+    "time_stretch": 0.0006466415943577886
+   }
+  },
+  {
+   "end_sample": 1697280,
+   "scores": {
+    "noise": 0.005940593313425779,
+    "music": 0.0007392012630589306,
+    "reverb": 0.0018496327102184296,
+    "clipping": 0.0007129989098757505,
+    "lowpass": 0.00017661610036157072,
+    "highpass": 0.00014853379980195314,
+    "codec": 0.0053398460149765015,
+    "packet_loss": 0.9999932050704956,
+    "hum": 0.0006381739513017237,
+    "clicks": 0.00200519897043705,
+    "pitch_shift": 0.00039219410973601043,
+    "time_stretch": 0.0018024619203060865
+   }
+  },
+  {
+   "end_sample": 1704960,
+   "scores": {
+    "noise": 0.0035371482372283936,
+    "music": 0.0005397473578341305,
+    "reverb": 0.0018103885231539607,
+    "clipping": 0.00027396867517381907,
+    "lowpass": 0.00014216902491170913,
+    "highpass": 6.659391510766e-05,
+    "codec": 0.009743034839630127,
+    "packet_loss": 1.0,
+    "hum": 0.0008071212796494365,
+    "clicks": 2.3471988242818043e-05,
+    "pitch_shift": 0.0002451704640407115,
+    "time_stretch": 0.0021041177678853273
+   }
+  },
+  {
+   "end_sample": 1712640,
+   "scores": {
+    "noise": 0.006632951553910971,
+    "music": 0.0004033382865600288,
+    "reverb": 0.0018544375197961926,
+    "clipping": 0.0009115808643400669,
+    "lowpass": 0.00011187550990143791,
+    "highpass": 0.00017521299014333636,
+    "codec": 0.014043528586626053,
+    "packet_loss": 0.9999998807907104,
+    "hum": 0.0019489004043862224,
+    "clicks": 0.0002696320880204439,
+    "pitch_shift": 0.0002727944520302117,
+    "time_stretch": 0.0022116967011243105
+   }
+  },
+  {
+   "end_sample": 1720320,
+   "scores": {
+    "noise": 0.00783770252019167,
+    "music": 0.0003108646778855473,
+    "reverb": 0.0021608860697597265,
+    "clipping": 0.0005478256498463452,
+    "lowpass": 7.779183943057433e-05,
+    "highpass": 0.00022941615316085517,
+    "codec": 0.02856559492647648,
+    "packet_loss": 0.9999997615814209,
+    "hum": 0.002744626486673951,
+    "clicks": 5.3820640459889546e-05,
+    "pitch_shift": 0.0004108029243070632,
+    "time_stretch": 0.0040029482915997505
+   }
+  },
+  {
+   "end_sample": 1728000,
+   "scores": {
+    "noise": 0.012399284169077873,
+    "music": 0.0007469840347766876,
+    "reverb": 0.003314579837024212,
+    "clipping": 0.0017319484613835812,
+    "lowpass": 0.00040173582965508103,
+    "highpass": 0.000244279857724905,
+    "codec": 0.2803817391395569,
+    "packet_loss": 0.9999958276748657,
+    "hum": 0.0026283669285476208,
+    "clicks": 0.0005080148694105446,
+    "pitch_shift": 0.0009487197967246175,
+    "time_stretch": 0.004234743304550648
+   }
+  },
+  {
+   "end_sample": 1735680,
+   "scores": {
+    "noise": 0.034550778567790985,
+    "music": 0.0024371743202209473,
+    "reverb": 0.005663583055138588,
+    "clipping": 0.01921664923429489,
+    "lowpass": 0.0002662602346390486,
+    "highpass": 0.00039904910954646766,
+    "codec": 0.2959870398044586,
+    "packet_loss": 0.9999865293502808,
+    "hum": 0.0023038415238261223,
+    "clicks": 0.0003826572501566261,
+    "pitch_shift": 0.0014090193435549736,
+    "time_stretch": 0.01348102930933237
+   }
+  },
+  {
+   "end_sample": 1743360,
+   "scores": {
+    "noise": 0.013401067815721035,
+    "music": 0.001031078165397048,
+    "reverb": 0.0012008007615804672,
+    "clipping": 0.007362347096204758,
+    "lowpass": 3.190513598383404e-05,
+    "highpass": 4.0205035475082695e-05,
+    "codec": 0.035595040768384933,
+    "packet_loss": 0.9200865030288696,
+    "hum": 0.0005848277360200882,
+    "clicks": 0.00026895757764577866,
+    "pitch_shift": 0.00027897837571799755,
+    "time_stretch": 0.0033592195250093937
+   }
+  },
+  {
+   "end_sample": 1751040,
+   "scores": {
+    "noise": 0.01368726883083582,
+    "music": 0.0009748552110977471,
+    "reverb": 0.0076041207648813725,
+    "clipping": 0.0073387823067605495,
+    "lowpass": 7.838899182388559e-05,
+    "highpass": 9.585695079294965e-05,
+    "codec": 0.029528705403208733,
+    "packet_loss": 0.9784042239189148,
+    "hum": 0.001009060419164598,
+    "clicks": 0.00029061571694910526,
+    "pitch_shift": 0.0006298657390289009,
+    "time_stretch": 0.004141463898122311
+   }
+  },
+  {
+   "end_sample": 1758720,
+   "scores": {
+    "noise": 0.010164436884224415,
+    "music": 0.0004838900931645185,
+    "reverb": 0.009924585931003094,
+    "clipping": 0.00495095644146204,
+    "lowpass": 0.012240536510944366,
+    "highpass": 0.00014971758355386555,
+    "codec": 0.09987355023622513,
+    "packet_loss": 0.3734876811504364,
+    "hum": 0.0007251159404404461,
+    "clicks": 0.00014697796723339707,
+    "pitch_shift": 0.01389610581099987,
+    "time_stretch": 0.24236737191677094
+   }
+  },
+  {
+   "end_sample": 1766400,
+   "scores": {
+    "noise": 0.005930757150053978,
+    "music": 0.00017002117238007486,
+    "reverb": 0.013482741080224514,
+    "clipping": 0.007085520774126053,
+    "lowpass": 0.0011725510703399777,
+    "highpass": 0.0005887723527848721,
+    "codec": 0.01604345068335533,
+    "packet_loss": 0.03163548931479454,
+    "hum": 0.0010387384099885821,
+    "clicks": 7.049895793898031e-05,
+    "pitch_shift": 0.0024205625522881746,
+    "time_stretch": 0.04690960794687271
+   }
+  },
+  {
+   "end_sample": 1774080,
+   "scores": {
+    "noise": 0.017778798937797546,
+    "music": 0.00042141799349337816,
+    "reverb": 0.03267032280564308,
+    "clipping": 0.005940798670053482,
+    "lowpass": 0.00038240072899498045,
+    "highpass": 0.0001172170668723993,
+    "codec": 0.006498858332633972,
+    "packet_loss": 0.2004590481519699,
+    "hum": 0.02394001930952072,
+    "clicks": 8.685373904881999e-05,
+    "pitch_shift": 0.0017311348346993327,
+    "time_stretch": 0.024998094886541367
+   }
+  },
+  {
+   "end_sample": 1781760,
+   "scores": {
+    "noise": 0.01955297403037548,
+    "music": 0.0003279883530922234,
+    "reverb": 0.0026275846175849438,
+    "clipping": 0.015253019519150257,
+    "lowpass": 6.223728996701539e-05,
+    "highpass": 0.00014480120444204658,
+    "codec": 0.0008889154996722937,
+    "packet_loss": 0.002736310940235853,
+    "hum": 0.0025593754835426807,
+    "clicks": 0.00027546711498871446,
+    "pitch_shift": 0.00047728142817504704,
+    "time_stretch": 0.0019068388501182199
+   }
+  },
+  {
+   "end_sample": 1789440,
+   "scores": {
+    "noise": 0.006710178684443235,
+    "music": 0.0007938430062495172,
+    "reverb": 0.0007007194799371064,
+    "clipping": 0.0004028239636681974,
+    "lowpass": 0.00024945149198174477,
+    "highpass": 0.00043224520049989223,
+    "codec": 0.0005431988392956555,
+    "packet_loss": 0.0009628815460018814,
+    "hum": 0.0018867187900468707,
+    "clicks": 0.0005490158800967038,
+    "pitch_shift": 0.0008086979505605996,
+    "time_stretch": 0.0015801641857251525
+   }
+  },
+  {
+   "end_sample": 1797120,
+   "scores": {
+    "noise": 0.004078401252627373,
+    "music": 0.0003162297361996025,
+    "reverb": 0.0003620015340857208,
+    "clipping": 0.00019317246915306896,
+    "lowpass": 0.0002214170090155676,
+    "highpass": 0.00024394142383243889,
+    "codec": 0.0005573348025791347,
+    "packet_loss": 0.00020407760166563094,
+    "hum": 0.0024097803980112076,
+    "clicks": 0.0002490674378350377,
+    "pitch_shift": 0.0002078666293527931,
+    "time_stretch": 0.0006394193042069674
+   }
+  },
+  {
+   "end_sample": 1804800,
+   "scores": {
+    "noise": 0.0022581126540899277,
+    "music": 0.00016919670451898128,
+    "reverb": 0.0008109767804853618,
+    "clipping": 0.00023426712141372263,
+    "lowpass": 0.0006224704557098448,
+    "highpass": 6.346085865516216e-05,
+    "codec": 0.0009201180655509233,
+    "packet_loss": 6.563717033714056e-05,
+    "hum": 0.0010772686218842864,
+    "clicks": 0.00010675472731236368,
+    "pitch_shift": 0.00048064347356557846,
+    "time_stretch": 0.0034474011044949293
+   }
+  },
+  {
+   "end_sample": 1812480,
+   "scores": {
+    "noise": 0.0019101931247860193,
+    "music": 0.00014437601203098893,
+    "reverb": 0.0003699024673551321,
+    "clipping": 0.0005855276831425726,
+    "lowpass": 0.00026129765319637954,
+    "highpass": 6.745567225152627e-05,
+    "codec": 0.0015662765363231301,
+    "packet_loss": 0.00014383859524969012,
+    "hum": 0.00031239030067808926,
+    "clicks": 0.00021826846932526678,
+    "pitch_shift": 0.00021593582641799003,
+    "time_stretch": 0.001186824287287891
+   }
+  },
+  {
+   "end_sample": 1820160,
+   "scores": {
+    "noise": 0.0017086683074012399,
+    "music": 0.00010758751159301028,
+    "reverb": 0.0006420190911740065,
+    "clipping": 0.0004219652619212866,
+    "lowpass": 0.004661220591515303,
+    "highpass": 6.694722833344713e-05,
+    "codec": 0.0061863260343670845,
+    "packet_loss": 0.0002881445689126849,
+    "hum": 0.00033011086634360254,
+    "clicks": 0.00025953780277632177,
+    "pitch_shift": 0.00101941148750484,
+    "time_stretch": 0.006697788834571838
+   }
+  },
+  {
+   "end_sample": 1827840,
+   "scores": {
+    "noise": 0.0013810923555865884,
+    "music": 0.00017989621846936643,
+    "reverb": 0.00025785985053516924,
+    "clipping": 0.0007813009433448315,
+    "lowpass": 0.0010415561264380813,
+    "highpass": 4.7998946683947e-05,
+    "codec": 0.0044041587971150875,
+    "packet_loss": 9.842961299000308e-05,
+    "hum": 0.0005879029049538076,
+    "clicks": 0.00020217031124047935,
+    "pitch_shift": 0.00016566178237553686,
+    "time_stretch": 0.001402318011969328
+   }
+  },
+  {
+   "end_sample": 1835520,
+   "scores": {
+    "noise": 0.0017194662941619754,
+    "music": 0.0001334070402663201,
+    "reverb": 0.00031969117117114365,
+    "clipping": 0.00035214825766161084,
+    "lowpass": 0.0004750326625071466,
+    "highpass": 5.300275006447919e-05,
+    "codec": 0.005644998978823423,
+    "packet_loss": 0.00014002033276483417,
+    "hum": 0.0002167493657907471,
+    "clicks": 0.0001904896053019911,
+    "pitch_shift": 0.0001895501627586782,
+    "time_stretch": 0.0012695114128291607
+   }
+  },
+  {
+   "end_sample": 1843200,
+   "scores": {
+    "noise": 0.002213496947661042,
+    "music": 0.0008763351943343878,
+    "reverb": 0.03275885060429573,
+    "clipping": 0.0002528324257582426,
+    "lowpass": 0.0010227370075881481,
+    "highpass": 0.0002113430091412738,
+    "codec": 0.02738036774098873,
+    "packet_loss": 0.0002636183344293386,
+    "hum": 0.0005059943068772554,
+    "clicks": 0.00022034882567822933,
+    "pitch_shift": 0.0014287708327174187,
+    "time_stretch": 0.15468661487102509
+   }
+  },
+  {
+   "end_sample": 1850880,
+   "scores": {
+    "noise": 0.018981406465172768,
+    "music": 0.003628164529800415,
+    "reverb": 0.9997074007987976,
+    "clipping": 0.0009553368436172605,
+    "lowpass": 0.0011188553180545568,
+    "highpass": 0.00023147046158555895,
+    "codec": 0.009462528862059116,
+    "packet_loss": 0.0017145739402621984,
+    "hum": 0.0016951776342466474,
+    "clicks": 0.00043463235488161445,
+    "pitch_shift": 0.0019075312884524465,
+    "time_stretch": 0.015358301810920238
+   }
+  },
+  {
+   "end_sample": 1858560,
+   "scores": {
+    "noise": 0.003144416958093643,
+    "music": 0.00114942598156631,
+    "reverb": 0.9999992847442627,
+    "clipping": 0.000706903578247875,
+    "lowpass": 0.00017487400327809155,
+    "highpass": 0.00017461109382566065,
+    "codec": 0.0028481106273829937,
+    "packet_loss": 0.0013450909173116088,
+    "hum": 0.0027836093213409185,
+    "clicks": 0.00012075749691575766,
+    "pitch_shift": 0.001068858546204865,
+    "time_stretch": 0.002896880032494664
+   }
+  },
+  {
+   "end_sample": 1866240,
+   "scores": {
+    "noise": 0.0013150464510545135,
+    "music": 0.0005886087892577052,
+    "reverb": 0.9999996423721313,
+    "clipping": 0.0004821345501113683,
+    "lowpass": 0.00016332432278431952,
+    "highpass": 8.25244642328471e-05,
+    "codec": 0.0038415403105318546,
+    "packet_loss": 0.0002757459005806595,
+    "hum": 0.0021003864239901304,
+    "clicks": 0.0002926468150690198,
+    "pitch_shift": 0.00079388078302145,
+    "time_stretch": 0.003243788843974471
+   }
+  },
+  {
+   "end_sample": 1873920,
+   "scores": {
+    "noise": 0.002027797279879451,
+    "music": 0.0009037804557010531,
+    "reverb": 0.9999997615814209,
+    "clipping": 0.00044382704072631896,
+    "lowpass": 0.0003643784439191222,
+    "highpass": 9.77679665083997e-05,
+    "codec": 0.0013340685982257128,
+    "packet_loss": 0.0004014563746750355,
+    "hum": 0.0012443027226254344,
+    "clicks": 0.00019008155504707247,
+    "pitch_shift": 0.0008340107160620391,
+    "time_stretch": 0.00500408373773098
+   }
+  },
+  {
+   "end_sample": 1881600,
+   "scores": {
+    "noise": 0.003103049471974373,
+    "music": 0.00045663531636819243,
+    "reverb": 1.0,
+    "clipping": 0.001028543571010232,
+    "lowpass": 0.0004333005053922534,
+    "highpass": 0.000134840069222264,
+    "codec": 0.0017218597931787372,
+    "packet_loss": 0.0006528943195007741,
+    "hum": 0.0005684447241947055,
+    "clicks": 0.00019236374646425247,
+    "pitch_shift": 0.0006642070366069674,
+    "time_stretch": 0.006758240982890129
+   }
+  },
+  {
+   "end_sample": 1889280,
+   "scores": {
+    "noise": 0.004691542591899633,
+    "music": 0.0003167795075569302,
+    "reverb": 0.9999998807907104,
+    "clipping": 0.00041550802416168153,
+    "lowpass": 0.0003556631854735315,
+    "highpass": 5.474525460158475e-05,
+    "codec": 0.009581520222127438,
+    "packet_loss": 0.00030684718512929976,
+    "hum": 0.0004777336143888533,
+    "clicks": 0.0005161652807146311,
+    "pitch_shift": 0.0004421364574227482,
+    "time_stretch": 0.004448689986020327
+   }
+  },
+  {
+   "end_sample": 1896960,
+   "scores": {
+    "noise": 0.004952403716742992,
+    "music": 0.0003136771556455642,
+    "reverb": 0.9999998807907104,
+    "clipping": 0.0003275162016507238,
+    "lowpass": 0.00029335913131944835,
+    "highpass": 0.0001731558731989935,
+    "codec": 0.0031839574221521616,
+    "packet_loss": 0.00017824156384449452,
+    "hum": 0.00033585948403924704,
+    "clicks": 0.0003351385530550033,
+    "pitch_shift": 0.0005201447638683021,
+    "time_stretch": 0.002578732557594776
+   }
+  },
+  {
+   "end_sample": 1904640,
+   "scores": {
+    "noise": 0.008380064740777016,
+    "music": 0.0007383180782198906,
+    "reverb": 0.9999995231628418,
+    "clipping": 0.0005304665537551045,
+    "lowpass": 0.00043320967233739793,
+    "highpass": 0.00016639157547615469,
+    "codec": 0.00709434924647212,
+    "packet_loss": 0.00015599426114931703,
+    "hum": 0.00044327168143354356,
+    "clicks": 0.002202690811827779,
+    "pitch_shift": 0.0006220739451237023,
+    "time_stretch": 0.0019630950409919024
+   }
+  },
+  {
+   "end_sample": 1912320,
+   "scores": {
+    "noise": 0.026812268421053886,
+    "music": 0.001197613775730133,
+    "reverb": 0.9999995231628418,
+    "clipping": 0.0004919210914522409,
+    "lowpass": 0.0015727273421362042,
+    "highpass": 0.00012365111615508795,
+    "codec": 0.1468505859375,
+    "packet_loss": 0.00017813740123528987,
+    "hum": 0.0003053212712984532,
+    "clicks": 0.001318273600190878,
+    "pitch_shift": 0.0034612861927598715,
+    "time_stretch": 0.005902123637497425
+   }
+  },
+  {
+   "end_sample": 1920000,
+   "scores": {
+    "noise": 0.002358322963118553,
+    "music": 0.0009666032274253666,
+    "reverb": 0.9999994039535522,
+    "clipping": 0.00047994483611546457,
+    "lowpass": 0.0010794284753501415,
+    "highpass": 0.0003615941677708179,
+    "codec": 0.10157519578933716,
+    "packet_loss": 0.000824720598757267,
+    "hum": 0.00037296503433026373,
+    "clicks": 0.00045442377449944615,
+    "pitch_shift": 0.0023130786139518023,
+    "time_stretch": 0.0023951944895088673
+   }
+  },
+  {
+   "end_sample": 1927680,
+   "scores": {
+    "noise": 0.002869649091735482,
+    "music": 0.000667902990244329,
+    "reverb": 0.9999991655349731,
+    "clipping": 0.0011514094658195972,
+    "lowpass": 0.0032570904586464167,
+    "highpass": 0.000314772390993312,
+    "codec": 0.0970170795917511,
+    "packet_loss": 0.0013697141548618674,
+    "hum": 0.0003481558815110475,
+    "clicks": 0.00027483489247970283,
+    "pitch_shift": 0.0024789541494101286,
+    "time_stretch": 0.004627804737538099
+   }
+  },
+  {
+   "end_sample": 1935360,
+   "scores": {
+    "noise": 0.002705874154344201,
+    "music": 0.0015701238298788667,
+    "reverb": 0.9999942779541016,
+    "clipping": 0.0011423570103943348,
+    "lowpass": 0.0024036909453570843,
+    "highpass": 0.0005497183301486075,
+    "codec": 0.02842756174504757,
+    "packet_loss": 0.0007688481127843261,
+    "hum": 0.000602330022957176,
+    "clicks": 0.0005437388317659497,
+    "pitch_shift": 0.0016396326245740056,
+    "time_stretch": 0.0028169250581413507
+   }
+  },
+  {
+   "end_sample": 1943040,
+   "scores": {
+    "noise": 0.004418202210217714,
+    "music": 0.0022455211728811264,
+    "reverb": 0.999998927116394,
+    "clipping": 0.00033255512244068086,
+    "lowpass": 0.0005208163056522608,
+    "highpass": 0.00039564797771163285,
+    "codec": 0.0031837213318794966,
+    "packet_loss": 0.00031200365629047155,
+    "hum": 0.0013377455761656165,
+    "clicks": 0.00042285097879357636,
+    "pitch_shift": 0.0012235833564773202,
+    "time_stretch": 0.0015861871652305126
+   }
+  },
+  {
+   "end_sample": 1950720,
+   "scores": {
+    "noise": 0.004814596381038427,
+    "music": 0.0007418879540637136,
+    "reverb": 0.9999288320541382,
+    "clipping": 0.0001125007911468856,
+    "lowpass": 0.0004918718477711082,
+    "highpass": 0.00017292849952355027,
+    "codec": 0.0005078516551293433,
+    "packet_loss": 0.000167269361554645,
+    "hum": 0.002389147412031889,
+    "clicks": 0.00036903773434460163,
+    "pitch_shift": 0.0015459093265235424,
+    "time_stretch": 0.0006509703816846013
+   }
+  },
+  {
+   "end_sample": 1958400,
+   "scores": {
+    "noise": 0.0027137333527207375,
+    "music": 0.0001938383502420038,
+    "reverb": 0.12848617136478424,
+    "clipping": 0.0002600502921268344,
+    "lowpass": 0.0003774815413635224,
+    "highpass": 9.1660360340029e-05,
+    "codec": 0.00047175478539429605,
+    "packet_loss": 0.00013619728269986808,
+    "hum": 0.0012305703712627292,
+    "clicks": 0.00019728545157704502,
+    "pitch_shift": 0.00023858630447648466,
+    "time_stretch": 0.00065137684578076
+   }
+  },
+  {
+   "end_sample": 1966080,
+   "scores": {
+    "noise": 0.002642130246385932,
+    "music": 0.00013211955956649035,
+    "reverb": 0.0020618573762476444,
+    "clipping": 0.0003080695169046521,
+    "lowpass": 0.0002688553067855537,
+    "highpass": 7.161884423112497e-05,
+    "codec": 0.0003213314339518547,
+    "packet_loss": 0.00022382487077265978,
+    "hum": 0.00036942740553058684,
+    "clicks": 0.0002522555005270988,
+    "pitch_shift": 0.00016441088519059122,
+    "time_stretch": 0.0006434902315959334
+   }
+  },
+  {
+   "end_sample": 1973760,
+   "scores": {
+    "noise": 0.003864408005028963,
+    "music": 0.00023907927970867604,
+    "reverb": 0.00040647602872923017,
+    "clipping": 0.0002606427879072726,
+    "lowpass": 0.00037193921161815524,
+    "highpass": 9.46516083786264e-05,
+    "codec": 0.00023413337476085871,
+    "packet_loss": 0.00010434279829496518,
+    "hum": 0.00046499271411448717,
+    "clicks": 0.00020914075139444321,
+    "pitch_shift": 0.00013615988427773118,
+    "time_stretch": 0.0006824450101703405
+   }
+  },
+  {
+   "end_sample": 1981440,
+   "scores": {
+    "noise": 0.004946073051542044,
+    "music": 0.0001766351197147742,
+    "reverb": 0.0001490796566940844,
+    "clipping": 0.0002586329937912524,
+    "lowpass": 0.00039002022822387516,
+    "highpass": 9.134135325439274e-05,
+    "codec": 0.0004653582873288542,
+    "packet_loss": 0.0001453107688575983,
+    "hum": 0.000764658092521131,
+    "clicks": 0.00019859998428728431,
+    "pitch_shift": 0.00019949179841205478,
+    "time_stretch": 0.0008725134539417922
+   }
+  },
+  {
+   "end_sample": 1989120,
+   "scores": {
+    "noise": 0.015099182724952698,
+    "music": 0.0010688707698136568,
+    "reverb": 0.0007029313128441572,
+    "clipping": 0.005110314581543207,
+    "lowpass": 0.00040624727262184024,
+    "highpass": 0.0001366793003398925,
+    "codec": 0.0010011361446231604,
+    "packet_loss": 0.0009055319824256003,
+    "hum": 0.0013303649611771107,
+    "clicks": 0.00041182449785992503,
+    "pitch_shift": 0.0006291191093623638,
+    "time_stretch": 0.001219233381561935
+   }
+  },
+  {
+   "end_sample": 1996800,
+   "scores": {
+    "noise": 0.009631632827222347,
+    "music": 0.0007477856706827879,
+    "reverb": 0.0003080022579524666,
+    "clipping": 0.0007686155731789768,
+    "lowpass": 0.0004401126061566174,
+    "highpass": 0.00013682182179763913,
+    "codec": 0.0005921947304159403,
+    "packet_loss": 0.00015575095312669873,
+    "hum": 0.0015533039113506675,
+    "clicks": 0.00023055596102494746,
+    "pitch_shift": 0.00021137605654075742,
+    "time_stretch": 0.0007421098998747766
+   }
+  },
+  {
+   "end_sample": 2004480,
+   "scores": {
+    "noise": 0.008773976936936378,
+    "music": 0.00032589721377007663,
+    "reverb": 0.0002971893409267068,
+    "clipping": 0.00048535308451391757,
+    "lowpass": 0.00042780369403772056,
+    "highpass": 5.499725739355199e-05,
+    "codec": 0.0004814275598619133,
+    "packet_loss": 0.00011591867951210588,
+    "hum": 0.001385142095386982,
+    "clicks": 0.00015122222248464823,
+    "pitch_shift": 0.00023276626598089933,
+    "time_stretch": 0.0011877815704792738
+   }
+  },
+  {
+   "end_sample": 2012160,
+   "scores": {
+    "noise": 0.012472403235733509,
+    "music": 0.0005361943622119725,
+    "reverb": 0.0002520398411434144,
+    "clipping": 0.0006122085032984614,
+    "lowpass": 0.0012564504286274314,
+    "highpass": 7.812913827365264e-05,
+    "codec": 0.0019336749101057649,
+    "packet_loss": 9.82961428235285e-05,
+    "hum": 0.001766006462275982,
+    "clicks": 0.0002250705729238689,
+    "pitch_shift": 0.00031256009242497385,
+    "time_stretch": 0.0019425655482336879
+   }
+  },
+  {
+   "end_sample": 2019840,
+   "scores": {
+    "noise": 0.009723787195980549,
+    "music": 0.00037346527096815407,
+    "reverb": 0.03178001567721367,
+    "clipping": 0.0005728410324081779,
+    "lowpass": 0.003558526514098048,
+    "highpass": 0.00011291500413790345,
+    "codec": 0.003225066000595689,
+    "packet_loss": 0.00012481489102356136,
+    "hum": 0.0011280655162408948,
+    "clicks": 0.00015037528646644205,
+    "pitch_shift": 0.004357586149126291,
+    "time_stretch": 0.07479459047317505
+   }
+  },
+  {
+   "end_sample": 2027520,
+   "scores": {
+    "noise": 0.010340833105146885,
+    "music": 0.0002749142877291888,
+    "reverb": 0.008345725014805794,
+    "clipping": 0.0009114757995121181,
+    "lowpass": 0.002424540463835001,
+    "highpass": 0.002869509859010577,
+    "codec": 0.004241840913891792,
+    "packet_loss": 0.22746196389198303,
+    "hum": 0.002392461523413658,
+    "clicks": 0.005105352029204369,
+    "pitch_shift": 0.0006247051060199738,
+    "time_stretch": 0.007087601348757744
+   }
+  },
+  {
+   "end_sample": 2035200,
+   "scores": {
+    "noise": 0.006424957420676947,
+    "music": 0.0005370454746298492,
+    "reverb": 0.0048956070095300674,
+    "clipping": 0.0006481054006144404,
+    "lowpass": 0.00042663488420657814,
+    "highpass": 0.11576935648918152,
+    "codec": 0.005650226026773453,
+    "packet_loss": 0.42737051844596863,
+    "hum": 0.0034769168123602867,
+    "clicks": 0.006367282941937447,
+    "pitch_shift": 0.0006241207011044025,
+    "time_stretch": 0.006118627265095711
+   }
+  },
+  {
+   "end_sample": 2042880,
+   "scores": {
+    "noise": 0.0035871320869773626,
+    "music": 0.0004613414639607072,
+    "reverb": 0.0015476192347705364,
+    "clipping": 0.00053614960052073,
+    "lowpass": 7.264780288096517e-05,
+    "highpass": 0.9928419589996338,
+    "codec": 0.004239084664732218,
+    "packet_loss": 0.07152174413204193,
+    "hum": 0.003798551158979535,
+    "clicks": 0.00623661745339632,
+    "pitch_shift": 0.0007114391191862524,
+    "time_stretch": 0.0017381137004122138
+   }
+  },
+  {
+   "end_sample": 2050560,
+   "scores": {
+    "noise": 0.0012904979521408677,
+    "music": 0.0004325962217990309,
+    "reverb": 0.007650231476873159,
+    "clipping": 0.0001781319733709097,
+    "lowpass": 0.0001961697416845709,
+    "highpass": 0.9998007416725159,
+    "codec": 0.00042392234900034964,
+    "packet_loss": 0.00023997772950679064,
+    "hum": 0.0036904695443809032,
+    "clicks": 0.013565224595367908,
+    "pitch_shift": 0.00034326137392781675,
+    "time_stretch": 0.0025443595368415117
+   }
+  },
+  {
+   "end_sample": 2058240,
+   "scores": {
+    "noise": 0.0017737485468387604,
+    "music": 0.0005103726871311665,
+    "reverb": 0.0005536162061616778,
+    "clipping": 0.00014025485143065453,
+    "lowpass": 0.001514318399131298,
+    "highpass": 0.9997450709342957,
+    "codec": 0.00021948285575490445,
+    "packet_loss": 0.00024698994820937514,
+    "hum": 0.004640944767743349,
+    "clicks": 0.0022014628630131483,
+    "pitch_shift": 0.00031990703428164124,
+    "time_stretch": 0.0016034585423767567
+   }
+  },
+  {
+   "end_sample": 2065920,
+   "scores": {
+    "noise": 0.0006037303828634322,
+    "music": 0.00022452339180745184,
+    "reverb": 0.0004877929750364274,
+    "clipping": 7.118905341485515e-05,
+    "lowpass": 0.003019068855792284,
+    "highpass": 0.9999250173568726,
+    "codec": 0.00021926155022811145,
+    "packet_loss": 8.610642544226721e-05,
+    "hum": 0.006852037739008665,
+    "clicks": 0.002192896790802479,
+    "pitch_shift": 0.0004138321673963219,
+    "time_stretch": 0.0024988639634102583
+   }
+  },
+  {
+   "end_sample": 2073600,
+   "scores": {
+    "noise": 0.0012368159368634224,
+    "music": 0.0003038675640709698,
+    "reverb": 0.000361415819497779,
+    "clipping": 9.263624087907374e-05,
+    "lowpass": 0.0012965210480615497,
+    "highpass": 0.9999635219573975,
+    "codec": 0.0005829333676956594,
+    "packet_loss": 7.975624612299725e-05,
+    "hum": 0.022487524896860123,
+    "clicks": 0.001760711893439293,
+    "pitch_shift": 0.0006302972324192524,
+    "time_stretch": 0.002856497187167406
+   }
+  },
+  {
+   "end_sample": 2081280,
+   "scores": {
+    "noise": 0.0020755028817802668,
+    "music": 0.0008084829896688461,
+    "reverb": 0.00044908016570843756,
+    "clipping": 0.00019614020129665732,
+    "lowpass": 0.002060473430901766,
+    "highpass": 0.9999312162399292,
+    "codec": 0.0005615295958705246,
+    "packet_loss": 9.861327998805791e-05,
+    "hum": 0.029149526730179787,
+    "clicks": 0.0005636755959130824,
+    "pitch_shift": 0.0004330946539994329,
+    "time_stretch": 0.002365338383242488
+   }
+  },
+  {
+   "end_sample": 2088960,
+   "scores": {
+    "noise": 0.003237298456951976,
+    "music": 0.001112809288315475,
+    "reverb": 0.0006628878763876855,
+    "clipping": 0.00011390582221793011,
+    "lowpass": 0.0013133954489603639,
+    "highpass": 0.9999096393585205,
+    "codec": 0.00039245086372829974,
+    "packet_loss": 9.331030742032453e-05,
+    "hum": 0.01882746070623398,
+    "clicks": 0.0011287040542811155,
+    "pitch_shift": 0.00043487895163707435,
+    "time_stretch": 0.0026083493139594793
+   }
+  },
+  {
+   "end_sample": 2096640,
+   "scores": {
+    "noise": 0.004393243696540594,
+    "music": 0.0007683460135012865,
+    "reverb": 0.0006425112369470298,
+    "clipping": 0.0003184464294463396,
+    "lowpass": 0.0001974717597477138,
+    "highpass": 0.9999277591705322,
+    "codec": 0.000535178289283067,
+    "packet_loss": 0.00012648024130612612,
+    "hum": 0.020679157227277756,
+    "clicks": 0.000976220122538507,
+    "pitch_shift": 0.0005288081592880189,
+    "time_stretch": 0.002419340191408992
+   }
+  },
+  {
+   "end_sample": 2104320,
+   "scores": {
+    "noise": 0.005453178659081459,
+    "music": 0.0004433745925780386,
+    "reverb": 0.0007361815660260618,
+    "clipping": 0.0010623371927067637,
+    "lowpass": 0.0001912466686917469,
+    "highpass": 0.9999430179595947,
+    "codec": 0.0006253270548768342,
+    "packet_loss": 0.00039605385973118246,
+    "hum": 0.013890565373003483,
+    "clicks": 0.000998307834379375,
+    "pitch_shift": 0.00046216367627494037,
+    "time_stretch": 0.0020489711314439774
+   }
+  },
+  {
+   "end_sample": 2112000,
+   "scores": {
+    "noise": 0.0034100927878171206,
+    "music": 0.000453987333457917,
+    "reverb": 0.0004491486761253327,
+    "clipping": 0.0002168053761124611,
+    "lowpass": 0.0002774166641756892,
+    "highpass": 0.9999324083328247,
+    "codec": 0.000339040212566033,
+    "packet_loss": 0.0001718929852358997,
+    "hum": 0.010512308217585087,
+    "clicks": 0.0006116474396549165,
+    "pitch_shift": 0.0004334975965321064,
+    "time_stretch": 0.0019452131818979979
+   }
+  },
+  {
+   "end_sample": 2119680,
+   "scores": {
+    "noise": 0.003994493279606104,
+    "music": 0.00048792807501740754,
+    "reverb": 0.00030463625444099307,
+    "clipping": 8.574148523621261e-05,
+    "lowpass": 0.0002522677823435515,
+    "highpass": 0.9999637603759766,
+    "codec": 0.00025993751478381455,
+    "packet_loss": 5.5028525821398944e-05,
+    "hum": 0.009901601821184158,
+    "clicks": 0.0007497818442061543,
+    "pitch_shift": 0.0003475279954727739,
+    "time_stretch": 0.002276852959766984
+   }
+  },
+  {
+   "end_sample": 2127360,
+   "scores": {
+    "noise": 0.0026748625095933676,
+    "music": 0.0005633232649415731,
+    "reverb": 0.0005380096845328808,
+    "clipping": 0.00011731445556506515,
+    "lowpass": 0.0007504952372983098,
+    "highpass": 0.999941349029541,
+    "codec": 0.0006917949649505317,
+    "packet_loss": 4.73131331091281e-05,
+    "hum": 0.01354542002081871,
+    "clicks": 0.0005208326620049775,
+    "pitch_shift": 0.0005578231648541987,
+    "time_stretch": 0.0038370320107787848
+   }
+  },
+  {
+   "end_sample": 2135040,
+   "scores": {
+    "noise": 0.0020660364534705877,
+    "music": 0.0008124866872094572,
+    "reverb": 0.0001050913124345243,
+    "clipping": 4.464218727662228e-05,
+    "lowpass": 0.0004051865835208446,
+    "highpass": 0.9765374660491943,
+    "codec": 0.002074519405141473,
+    "packet_loss": 0.00016930353012867272,
+    "hum": 0.023341158404946327,
+    "clicks": 0.0004794984997715801,
+    "pitch_shift": 0.0001349827361991629,
+    "time_stretch": 0.0016161489766091108
+   }
+  },
+  {
+   "end_sample": 2142720,
+   "scores": {
+    "noise": 0.0015848329057916999,
+    "music": 0.00032244325848296285,
+    "reverb": 0.00010789420048240572,
+    "clipping": 0.00018823592108674347,
+    "lowpass": 0.0004922353546135128,
+    "highpass": 0.004806133918464184,
+    "codec": 0.0034057183656841516,
+    "packet_loss": 0.00013432814739644527,
+    "hum": 0.004943649284541607,
+    "clicks": 0.0003350970218889415,
+    "pitch_shift": 0.00014076707884669304,
+    "time_stretch": 0.0013096524635329843
+   }
+  },
+  {
+   "end_sample": 2150400,
+   "scores": {
+    "noise": 0.0030376100912690163,
+    "music": 0.00022793941025156528,
+    "reverb": 0.003952748142182827,
+    "clipping": 0.0011190616060048342,
+    "lowpass": 0.0002440084208501503,
+    "highpass": 0.00435888534411788,
+    "codec": 0.0009262688108719885,
+    "packet_loss": 0.000163421529578045,
+    "hum": 0.0021530461963266134,
+    "clicks": 0.0003063315525650978,
+    "pitch_shift": 0.0006631905562244356,
+    "time_stretch": 0.0021765718702226877
+   }
+  },
+  {
+   "end_sample": 2158080,
+   "scores": {
+    "noise": 0.004420085810124874,
+    "music": 0.00044745320337824523,
+    "reverb": 0.0005650811945088208,
+    "clipping": 0.0008628967334516346,
+    "lowpass": 0.0001487003028159961,
+    "highpass": 0.0016575875924900174,
+    "codec": 0.0008637584396637976,
+    "packet_loss": 0.00014859387010801584,
+    "hum": 0.0007940548239275813,
+    "clicks": 0.00028570910217240453,
+    "pitch_shift": 0.0003438540443312377,
+    "time_stretch": 0.0024522626772522926
+   }
+  },
+  {
+   "end_sample": 2165760,
+   "scores": {
+    "noise": 0.006434684619307518,
+    "music": 0.0002982892910949886,
+    "reverb": 0.00047658541006967425,
+    "clipping": 0.0007731495425105095,
+    "lowpass": 0.0010158413788303733,
+    "highpass": 9.176119056064636e-05,
+    "codec": 0.001717646955512464,
+    "packet_loss": 0.00011973562504863366,
+    "hum": 0.0018892139196395874,
+    "clicks": 0.0002316908212378621,
+    "pitch_shift": 0.0004440703778527677,
+    "time_stretch": 0.0020916475914418697
+   }
+  },
+  {
+   "end_sample": 2173440,
+   "scores": {
+    "noise": 0.00532383332028985,
+    "music": 0.00020903311087749898,
+    "reverb": 0.00022908717801328748,
+    "clipping": 0.0008229734958149493,
+    "lowpass": 0.002397058065980673,
+    "highpass": 0.00011518451356096193,
+    "codec": 0.011232156306505203,
+    "packet_loss": 0.00019548095588106662,
+    "hum": 0.0014372324803844094,
+    "clicks": 0.0007014728034846485,
+    "pitch_shift": 0.0004679927078541368,
+    "time_stretch": 0.0020312867127358913
+   }
+  },
+  {
+   "end_sample": 2181120,
+   "scores": {
+    "noise": 0.0029344188515096903,
+    "music": 0.00017054170893970877,
+    "reverb": 0.00023015073384158313,
+    "clipping": 0.0007307738997042179,
+    "lowpass": 0.0013801530003547668,
+    "highpass": 8.195440750569105e-05,
+    "codec": 0.012426874600350857,
+    "packet_loss": 7.143311813706532e-05,
+    "hum": 0.0009009032510221004,
+    "clicks": 0.0005661524483002722,
+    "pitch_shift": 0.00014066052972339094,
+    "time_stretch": 0.0011687908554449677
+   }
+  },
+  {
+   "end_sample": 2188800,
+   "scores": {
+    "noise": 0.005488241091370583,
+    "music": 0.0006832047365605831,
+    "reverb": 0.004268230404704809,
+    "clipping": 0.0008959267288446426,
+    "lowpass": 0.0009847023757174611,
+    "highpass": 7.496494799852371e-05,
+    "codec": 0.10854998975992203,
+    "packet_loss": 0.00016532093286514282,
+    "hum": 0.000694242597091943,
+    "clicks": 0.0002697650052141398,
+    "pitch_shift": 0.000267882744083181,
+    "time_stretch": 0.002519411500543356
+   }
+  },
+  {
+   "end_sample": 2196480,
+   "scores": {
+    "noise": 0.004149428568780422,
+    "music": 0.0003235225158277899,
+    "reverb": 0.0006662291125394404,
+    "clipping": 0.001100572175346315,
+    "lowpass": 0.0007303140009753406,
+    "highpass": 7.188898598542437e-05,
+    "codec": 0.027364252135157585,
+    "packet_loss": 9.67694868450053e-05,
+    "hum": 0.0006704683764837682,
+    "clicks": 0.00017011018644552678,
+    "pitch_shift": 0.000442753080278635,
+    "time_stretch": 0.0023527853190898895
+   }
+  },
+  {
+   "end_sample": 2204160,
+   "scores": {
+    "noise": 0.012398968450725079,
+    "music": 0.00039689423283562064,
+    "reverb": 0.0026796115562319756,
+    "clipping": 0.005516755860298872,
+    "lowpass": 0.000918929697945714,
+    "highpass": 6.386816676240414e-05,
+    "codec": 0.024234088137745857,
+    "packet_loss": 0.00011673642438836396,
+    "hum": 0.0009029072825796902,
+    "clicks": 0.0001993277110159397,
+    "pitch_shift": 0.0009274114854633808,
+    "time_stretch": 0.0017887470312416553
+   }
+  },
+  {
+   "end_sample": 2211840,
+   "scores": {
+    "noise": 0.006930868607014418,
+    "music": 0.00026865824474953115,
+    "reverb": 0.0010469671105965972,
+    "clipping": 0.0023177412804216146,
+    "lowpass": 0.00045871303882449865,
+    "highpass": 8.553112274967134e-05,
+    "codec": 0.006244427990168333,
+    "packet_loss": 0.00012913769751321524,
+    "hum": 0.0006677343626506627,
+    "clicks": 0.0005720283952541649,
+    "pitch_shift": 0.0003376588283572346,
+    "time_stretch": 0.0009018054697662592
+   }
+  },
+  {
+   "end_sample": 2219520,
+   "scores": {
+    "noise": 0.007862838916480541,
+    "music": 0.00025902484776452184,
+    "reverb": 0.0006998465396463871,
+    "clipping": 0.002364436164498329,
+    "lowpass": 0.00023138905817177147,
+    "highpass": 0.00012490108201745898,
+    "codec": 0.0025414591655135155,
+    "packet_loss": 0.00045581290032714605,
+    "hum": 0.0014903090195730329,
+    "clicks": 0.00429514842107892,
+    "pitch_shift": 0.00047477326006628573,
+    "time_stretch": 0.001468062517233193
+   }
+  },
+  {
+   "end_sample": 2227200,
+   "scores": {
+    "noise": 0.008588542230427265,
+    "music": 0.00037677993532270193,
+    "reverb": 0.0008057929808273911,
+    "clipping": 0.001466522691771388,
+    "lowpass": 0.0003097617591265589,
+    "highpass": 0.004076333250850439,
+    "codec": 0.004530719481408596,
+    "packet_loss": 0.002458383562043309,
+    "hum": 0.0032878092024475336,
+    "clicks": 0.0012206097599118948,
+    "pitch_shift": 0.00041106087155640125,
+    "time_stretch": 0.001700464985333383
+   }
+  },
+  {
+   "end_sample": 2234880,
+   "scores": {
+    "noise": 0.01198193896561861,
+    "music": 0.0008628856739960611,
+    "reverb": 0.014161631464958191,
+    "clipping": 0.001103401300497353,
+    "lowpass": 0.0011841722298413515,
+    "highpass": 0.00022779035498388112,
+    "codec": 0.15964363515377045,
+    "packet_loss": 0.006571417674422264,
+    "hum": 0.8882983326911926,
+    "clicks": 0.00046793583896942437,
+    "pitch_shift": 0.0021870192140340805,
+    "time_stretch": 0.016259130090475082
+   }
+  },
+  {
+   "end_sample": 2242560,
+   "scores": {
+    "noise": 0.012426687404513359,
+    "music": 0.00028071983251720667,
+    "reverb": 0.01096251793205738,
+    "clipping": 0.0006983241764828563,
+    "lowpass": 0.0004162682453170419,
+    "highpass": 0.0009066577185876667,
+    "codec": 0.04009266197681427,
+    "packet_loss": 0.00027584817144088447,
+    "hum": 0.9079508781433105,
+    "clicks": 0.00037164450623095036,
+    "pitch_shift": 0.013560707680881023,
+    "time_stretch": 0.8751012682914734
+   }
+  },
+  {
+   "end_sample": 2250240,
+   "scores": {
+    "noise": 0.042815227061510086,
+    "music": 0.00025458421441726387,
+    "reverb": 0.004217900335788727,
+    "clipping": 0.007634207606315613,
+    "lowpass": 0.00037022173637524247,
+    "highpass": 0.00046488901716656983,
+    "codec": 0.006491214968264103,
+    "packet_loss": 0.00029843495576642454,
+    "hum": 0.012559453025460243,
+    "clicks": 0.00013169291196390986,
+    "pitch_shift": 0.009385223500430584,
+    "time_stretch": 0.9998452663421631
+   }
+  },
+  {
+   "end_sample": 2257920,
+   "scores": {
+    "noise": 0.009045748971402645,
+    "music": 0.0018724558176472783,
+    "reverb": 0.11335836350917816,
+    "clipping": 0.005818025674670935,
+    "lowpass": 8.221624011639506e-05,
+    "highpass": 0.0005634492263197899,
+    "codec": 0.0007513542659580708,
+    "packet_loss": 8.006799180293456e-05,
+    "hum": 0.007988221012055874,
+    "clicks": 0.00020865537226200104,
+    "pitch_shift": 0.00677912961691618,
+    "time_stretch": 0.9999862909317017
+   }
+  },
+  {
+   "end_sample": 2265600,
+   "scores": {
+    "noise": 0.00658309506252408,
+    "music": 0.001347317942418158,
+    "reverb": 0.14278057217597961,
+    "clipping": 0.002081369748339057,
+    "lowpass": 4.387481021694839e-05,
+    "highpass": 0.0002675042487680912,
+    "codec": 0.0003629163547884673,
+    "packet_loss": 8.582713053328916e-05,
+    "hum": 0.0074220504611730576,
+    "clicks": 0.00031807413324713707,
+    "pitch_shift": 0.011953521519899368,
+    "time_stretch": 0.9999992847442627
+   }
+  },
+  {
+   "end_sample": 2273280,
+   "scores": {
+    "noise": 0.0032239167485386133,
+    "music": 0.0003108593518845737,
+    "reverb": 0.521380603313446,
+    "clipping": 0.002751273801550269,
+    "lowpass": 6.200365169206634e-05,
+    "highpass": 0.0002629220252856612,
+    "codec": 0.0007863445789553225,
+    "packet_loss": 0.00012604825315065682,
+    "hum": 0.006807834375649691,
+    "clicks": 0.0002899362880270928,
+    "pitch_shift": 0.014115066267549992,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2280960,
+   "scores": {
+    "noise": 0.010010725818574429,
+    "music": 0.00028206687420606613,
+    "reverb": 0.5396165251731873,
+    "clipping": 0.002657863311469555,
+    "lowpass": 8.27036055852659e-05,
+    "highpass": 8.568255725549534e-05,
+    "codec": 0.0002846668940037489,
+    "packet_loss": 0.00045980617869645357,
+    "hum": 0.005197781603783369,
+    "clicks": 0.0002192649117205292,
+    "pitch_shift": 0.018699171021580696,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2288640,
+   "scores": {
+    "noise": 0.004473624285310507,
+    "music": 0.00024604814825579524,
+    "reverb": 0.5080846548080444,
+    "clipping": 0.0018639944028109312,
+    "lowpass": 0.0007994449697434902,
+    "highpass": 0.00035217462573200464,
+    "codec": 0.0006318709929473698,
+    "packet_loss": 0.0013943652156740427,
+    "hum": 0.0017933984054252505,
+    "clicks": 0.0008098408579826355,
+    "pitch_shift": 0.01264066994190216,
+    "time_stretch": 0.9999998807907104
+   }
+  },
+  {
+   "end_sample": 2296320,
+   "scores": {
+    "noise": 0.007969573140144348,
+    "music": 0.0002579975698608905,
+    "reverb": 0.520607590675354,
+    "clipping": 0.002998929237946868,
+    "lowpass": 0.000985248596407473,
+    "highpass": 0.000348285015206784,
+    "codec": 0.0014197059208527207,
+    "packet_loss": 0.0029635881073772907,
+    "hum": 0.0011103716678917408,
+    "clicks": 0.0021513761021196842,
+    "pitch_shift": 0.029340051114559174,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2304000,
+   "scores": {
+    "noise": 0.008109191432595253,
+    "music": 0.0002223881456302479,
+    "reverb": 0.13265743851661682,
+    "clipping": 0.0004814073326997459,
+    "lowpass": 0.00027139074518345296,
+    "highpass": 8.217516733566299e-05,
+    "codec": 0.0012062529567629099,
+    "packet_loss": 0.0009530885727144778,
+    "hum": 0.00217136787250638,
+    "clicks": 0.0011712416308000684,
+    "pitch_shift": 0.027122387662529945,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2311680,
+   "scores": {
+    "noise": 0.0058076344430446625,
+    "music": 0.0001394848950440064,
+    "reverb": 0.40521857142448425,
+    "clipping": 0.0004552227910608053,
+    "lowpass": 1.7866508642327972e-05,
+    "highpass": 2.7769256121246144e-05,
+    "codec": 0.0012541894102469087,
+    "packet_loss": 0.00020548694010358304,
+    "hum": 0.0013576018391177058,
+    "clicks": 0.0003264441911596805,
+    "pitch_shift": 0.03214460238814354,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2319360,
+   "scores": {
+    "noise": 0.0021695089526474476,
+    "music": 0.000319213344482705,
+    "reverb": 0.1560053676366806,
+    "clipping": 0.00031936613959260285,
+    "lowpass": 5.6291471992153674e-05,
+    "highpass": 4.925157190882601e-05,
+    "codec": 0.0004504254902713001,
+    "packet_loss": 3.384398223715834e-05,
+    "hum": 0.0022651678882539272,
+    "clicks": 0.0003769825561903417,
+    "pitch_shift": 0.015728972852230072,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2327040,
+   "scores": {
+    "noise": 0.00251026451587677,
+    "music": 0.00031255025533027947,
+    "reverb": 0.009306512773036957,
+    "clipping": 0.00056686089374125,
+    "lowpass": 0.0007562487153336406,
+    "highpass": 7.248255860758945e-05,
+    "codec": 0.00437967199832201,
+    "packet_loss": 6.300968379946426e-05,
+    "hum": 0.020490635186433792,
+    "clicks": 0.00043273542542010546,
+    "pitch_shift": 0.019098501652479172,
+    "time_stretch": 1.0
+   }
+  },
+  {
+   "end_sample": 2334720,
+   "scores": {
+    "noise": 0.0013954059686511755,
+    "music": 0.00013150418817531317,
+    "reverb": 0.00016214937204495072,
+    "clipping": 9.216010221280158e-05,
+    "lowpass": 0.0006729544838890433,
+    "highpass": 3.142414061585441e-05,
+    "codec": 0.001249257125891745,
+    "packet_loss": 6.723174010403454e-05,
+    "hum": 0.0039057638496160507,
+    "clicks": 0.00013834059063810855,
+    "pitch_shift": 0.00023592809156980366,
+    "time_stretch": 0.9882828593254089
+   }
+  },
+  {
+   "end_sample": 2342400,
+   "scores": {
+    "noise": 0.001465469365939498,
+    "music": 0.00013746286276727915,
+    "reverb": 0.0023530907928943634,
+    "clipping": 0.00016587389109190553,
+    "lowpass": 0.0013518892228603363,
+    "highpass": 0.00010430260590510443,
+    "codec": 0.0028109762351959944,
+    "packet_loss": 8.154459646902978e-05,
+    "hum": 0.000886514550074935,
+    "clicks": 9.724662959342822e-05,
+    "pitch_shift": 0.000833064375910908,
+    "time_stretch": 0.905768871307373
+   }
+  },
+  {
+   "end_sample": 2350080,
+   "scores": {
+    "noise": 0.001988563220947981,
+    "music": 0.0002647939254529774,
+    "reverb": 0.0008806221885606647,
+    "clipping": 0.0002592818345874548,
+    "lowpass": 0.0009769115131348372,
+    "highpass": 0.03169738128781319,
+    "codec": 0.002414042828604579,
+    "packet_loss": 0.009992939420044422,
+    "hum": 0.0005364371463656425,
+    "clicks": 0.00016430589312221855,
+    "pitch_shift": 0.0002992272493429482,
+    "time_stretch": 0.4177911579608917
+   }
+  },
+  {
+   "end_sample": 2357760,
+   "scores": {
+    "noise": 0.003036359790712595,
+    "music": 9.08202346181497e-05,
+    "reverb": 0.0017659998266026378,
+    "clipping": 0.00029313351842574775,
+    "lowpass": 0.0004736624250654131,
+    "highpass": 0.0012353608617559075,
+    "codec": 0.002224900061264634,
+    "packet_loss": 0.0014245618367567658,
+    "hum": 0.0006000343128107488,
+    "clicks": 9.243249223800376e-05,
+    "pitch_shift": 0.00016232246707659215,
+    "time_stretch": 0.02511950209736824
+   }
+  },
+  {
+   "end_sample": 2365440,
+   "scores": {
+    "noise": 0.0027763915713876486,
+    "music": 8.813156455289572e-05,
+    "reverb": 0.001177406869828701,
+    "clipping": 0.0002889067982323468,
+    "lowpass": 0.0024832049384713173,
+    "highpass": 0.0006251372396945953,
+    "codec": 0.005385673604905605,
+    "packet_loss": 0.00023457645147573203,
+    "hum": 0.001124285045079887,
+    "clicks": 0.00017010857118293643,
+    "pitch_shift": 0.0005143414600752294,
+    "time_stretch": 0.0023033844772726297
+   }
+  },
+  {
+   "end_sample": 2373120,
+   "scores": {
+    "noise": 0.0025399571750313044,
+    "music": 0.0001695194951025769,
+    "reverb": 0.0008831468294374645,
+    "clipping": 0.00015997949230950326,
+    "lowpass": 0.00017414071771781892,
+    "highpass": 0.00038762169424444437,
+    "codec": 0.0016320358263328671,
+    "packet_loss": 8.715190779184923e-05,
+    "hum": 0.0015361448749899864,
+    "clicks": 0.0002677295415196568,
+    "pitch_shift": 0.00015192158753052354,
+    "time_stretch": 0.0007754878606647253
+   }
+  },
+  {
+   "end_sample": 2380800,
+   "scores": {
+    "noise": 0.0026367653626948595,
+    "music": 0.0003201203071512282,
+    "reverb": 0.0006997871678322554,
+    "clipping": 0.0004709184286184609,
+    "lowpass": 0.00012959462765138596,
+    "highpass": 0.0002767826081253588,
+    "codec": 0.001631071325391531,
+    "packet_loss": 0.0003966871299780905,
+    "hum": 0.0033310982398688793,
+    "clicks": 0.00236566923558712,
+    "pitch_shift": 0.00024886446772143245,
+    "time_stretch": 0.0009337794035673141
+   }
+  },
+  {
+   "end_sample": 2388480,
+   "scores": {
+    "noise": 0.002400200581178069,
+    "music": 0.00039289967389777303,
+    "reverb": 0.0011712070554494858,
+    "clipping": 0.0005743663641624153,
+    "lowpass": 0.0002584325848147273,
+    "highpass": 9.423823212273419e-05,
+    "codec": 0.001616906258277595,
+    "packet_loss": 0.00012108033115509897,
+    "hum": 0.003551540430635214,
+    "clicks": 0.0008619307191111147,
+    "pitch_shift": 0.0003335896471980959,
+    "time_stretch": 0.003912170883268118
+   }
+  },
+  {
+   "end_sample": 2396160,
+   "scores": {
+    "noise": 0.0030309357680380344,
+    "music": 0.000289573596091941,
+    "reverb": 0.00046843994641676545,
+    "clipping": 0.0007430256227962673,
+    "lowpass": 0.00076361681567505,
+    "highpass": 0.001201722421683371,
+    "codec": 0.0012367452727630734,
+    "packet_loss": 0.001770871807821095,
+    "hum": 0.001500247628428042,
+    "clicks": 0.005627286620438099,
+    "pitch_shift": 0.0002336247416678816,
+    "time_stretch": 0.0017266282811760902
+   }
+  },
+  {
+   "end_sample": 2403840,
+   "scores": {
+    "noise": 0.00287078320980072,
+    "music": 0.0003507768560666591,
+    "reverb": 0.0003686472773551941,
+    "clipping": 0.0008781523793004453,
+    "lowpass": 0.0004947310080751777,
+    "highpass": 0.0031863022595643997,
+    "codec": 0.0009709640289656818,
+    "packet_loss": 0.017194749787449837,
+    "hum": 0.0021851416677236557,
+    "clicks": 0.007362604606896639,
+    "pitch_shift": 0.00029528632876463234,
+    "time_stretch": 0.0010498305782675743
+   }
+  },
+  {
+   "end_sample": 2411520,
+   "scores": {
+    "noise": 0.0019881355110555887,
+    "music": 0.0001547568681417033,
+    "reverb": 0.00044212344801053405,
+    "clipping": 0.0004729682405013591,
+    "lowpass": 0.0001501102524343878,
+    "highpass": 0.00017125136218965054,
+    "codec": 0.001354363514110446,
+    "packet_loss": 0.0017450350569561124,
+    "hum": 0.001465019304305315,
+    "clicks": 0.0030560032464563847,
+    "pitch_shift": 0.0002302058128407225,
+    "time_stretch": 0.0007819929160177708
+   }
+  }
+ ]
+}

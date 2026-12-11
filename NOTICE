@@ -1,0 +1,15 @@
+noiseJev-16k RC1
+
+The original noiseJev software in this repository is made available under
+the Apache License, Version 2.0 (LICENSE). The following are separate:
+
+1. The adapted pretrained weights are hosted on Hugging Face, not included
+   here. They are CC BY-NC-SA 4.0, adapted from FunAudioLLM's
+   Qwen-Audio-3.1-Jev-Tiny. The code license does not relicense the weights.
+2. The Jev implementation, frontend, and mel filter bank retain their
+   respective notices and terms. See notices/jev-runtime/README.md and
+   notices/parent-weight-distribution/.
+3. See examples/demo/PROVENANCE.md for the origins and terms of the demo
+   speech and derived media. No rights in third-party material are changed.
+4. AADD by Arina Gertel is a comparator and an inspiration for showing
+   audible examples. It is not the base checkpoint or a runtime dependency.

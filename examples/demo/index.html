@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>noiseJev RC1 · Twelve faults, one recording</title>
+  <meta name="description" content="Live replay of the noiseJev RC1 speech-fault detector on one recording with all twelve fault types injected.">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div class="eyebrow">NOISEJEV / RC1 · LIVE REPLAY</div>
+    <h1>Twelve faults, one recording. Watch the detector call them.</h1>
+    <p class="lede">We took 2½ minutes of read speech and injected each of the twelve fault types noiseJev knows, one at a time, with clean speech in between.
+      Press play. Every detector sits in <b>standby</b> until RC1 opens an alert, and each fault is scored <b class="out">detected</b> or <b class="miss">missed</b> as it passes.</p>
+  </header>
+
+  <div class="transport" role="group" aria-label="Playback">
+    <button id="play" class="btn btn-primary" type="button" aria-pressed="false">▶ Play</button>
+    <button id="restart" class="btn" type="button">↺ Restart</button>
+    <span class="clock"><span id="clock">0:00.0</span> / <span id="duration">–</span></span>
+    <span class="hint">Space plays or pauses · ← → skip 5 s · click a lamp or the timeline to jump</span>
+    <span id="status" class="status" role="status"></span>
+    <audio id="audio" preload="auto"></audio>
+  </div>
+
+  <div class="dash">
+    <section class="panel p-spec" aria-label="Spectrogram and waveform">
+      <div class="panel-head"><h2>Spectrogram · last 8 s</h2>
+        <span class="legend"><i class="sw sw-amber"></i>fault injected <i class="sw sw-teal"></i>RC1 alert open</span></div>
+      <canvas id="spectrogram" class="cv-spec"></canvas>
+      <canvas id="wave" class="cv-wave"></canvas>
+    </section>
+
+    <section class="panel p-side" aria-label="Running score and live spectrum">
+      <div id="scoreboard" class="scoreboard">
+        <div class="stat stat-hit"><span class="stat-k">Detected</span><b data-stat="detected">0</b><span data-stat="scored" class="stat-sub"></span></div>
+        <div class="stat stat-miss"><span class="stat-k">Missed</span><b data-stat="missed">0</b><span class="stat-sub">no alert while in view</span></div>
+        <div class="stat stat-miss"><span class="stat-k">False alarms</span><b data-stat="false">0</b><span data-stat="extra" class="stat-sub"></span></div>
+        <div class="stat"><span class="stat-k">Median delay</span><b data-stat="median">–</b><span class="stat-sub">injection → alert</span></div>
+      </div>
+      <div class="panel-head"><h2>Spectrum now</h2>
+        <span class="legend"><i class="sw sw-ink"></i>now <i class="sw sw-glow"></i>recent <i class="sw sw-peak"></i>peak hold</span></div>
+      <canvas id="spectrum" class="cv-spectrum"></canvas>
+    </section>
+
+    <section class="panel p-lamps" aria-label="Fault detectors">
+      <div class="panel-head"><h2>Twelve detectors</h2>
+        <span class="legend">Bar: live score (log-odds) · tick: RC1’s alert threshold · <i class="sw sw-amber-dash"></i>fault playing <i class="sw sw-teal"></i>alert</span></div>
+      <div id="lamps" class="lamps"></div>
+    </section>
+
+    <section class="panel p-timeline" aria-label="Whole recording timeline">
+      <div class="panel-head"><h2>Whole recording</h2>
+        <span class="legend"><i class="sw sw-amber-dash"></i>injected fault <i class="sw sw-teal"></i>alert open
+          <span class="glyph out">✓</span>detected <span class="glyph miss">✗</span>missed <span class="glyph miss">▼</span>extra alert</span></div>
+      <canvas id="timeline" class="cv-timeline" aria-label="Timeline; click or drag to seek"></canvas>
+    </section>
+
+    <section class="panel p-log" aria-label="Event log">
+      <div class="panel-head"><h2>Event log</h2></div>
+      <ol id="log" class="log" aria-live="off"></ol>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>What you are looking at</h2>
+    <p><b>The detections are real.</b> The lamps, scores and alerts are the saved decisions of the frozen RC1 model (pinned weights, unchanged thresholds) on this exact WAV, replayed on the audio clock. No model runs in your browser. The spectrogram and spectrum are computed here from the same audio. Times are positions in the recording, not microphone-to-alert latency.</p>
+    <p id="final" class="final"></p>
+    <p><b>How the faults were made.</b> Each fault is set to the strongest level of the recipe behind RC1’s external test on McGill voices. The generators are our own reimplementation, not that evaluation’s code, and the levels were fixed before the detector was run: 0 dB noise and music, a large simulated room at 85% wet, clipping at the 75th sample percentile, 1.4 kHz low-pass, 950 Hz high-pass, MP3 at about 8 kbps, 26% packet loss, 50 Hz hum at −16 dB, 16 clicks per second, −7 semitones, and 0.70× time stretch. Each lasts 6 s with 20 ms fades. A fault counts as detected when an alert of the same type opens after it starts while the fault is still inside RC1’s 2.4 s view, with 0.1 s tolerance. That is the same rule as the published evaluation.</p>
+    <p><b>One recording is a demonstration, not an accuracy estimate.</b> On 864 injections of these twelve types into external voices, RC1 caught 93.4%. On the 570 labeled faults used to choose the checkpoint, it caught 80.4%. Reverberation is its weakest type: it caught 33 of 72 on the external test, and none at the mildest level. See the <a href="https://huggingface.co/kanutoCL/noiseJev-16k">model card</a>.</p>
+    <p class="muted"><b>Credits.</b> Speech: VCTK speaker p225 (Yamagishi, Veaux &amp; MacDonald, CSTR VCTK Corpus 0.92, University of Edinburgh, <a href="https://doi.org/10.7488/ds/2645">CC BY 4.0</a>). The voice is not in RC1’s fault-detection fine-tuning data. Music: “George Street Shuffle” by Kevin MacLeod (incompetech.com), CC BY 3.0, via MUSAN. Room: RIRS_NOISES simulated response (Apache 2.0). Neither the music nor the room was used in that fine-tuning.
+      <a href="PROVENANCE.md">Recipe and hashes</a> · <a href="input.wav">Exact WAV</a> · <a href="trace.json">Every score and alert</a></p>
+    <noscript><p>This replay needs JavaScript. The <a href="trace.json">trace</a> and <a href="input.wav">WAV</a> are available directly.</p></noscript>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/views-signal.js"></script>
+<script src="js/views-faults.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

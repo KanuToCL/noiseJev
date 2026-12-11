@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "To cite this research software, cite its tagged GitHub release and the model weights."
+title: "noiseJev-16k: streaming detection of twelve speech-quality faults"
+type: software
+authors:
+  - family-names: "Peña"
+    given-names: "Sergio"
+version: 0.1.0-rc.1
+date-released: 2026-12-11
+repository-code: "https://github.com/KanuToCL/noiseJev"
+url: "https://huggingface.co/kanutoCL/noiseJev-16k"

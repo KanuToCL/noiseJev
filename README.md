@@ -1,0 +1,55 @@
+# noiseJev-16k
+
+Find **what went wrong in a speech recording and when**. Give noiseJev mono 16 kHz audio and it opens and closes timestamped alerts for 12 kinds of faults. It doesn’t transcribe speech or fix the recording.
+
+**[▶ Open the live demo with sound](https://kanutocl.github.io/noiseJev/examples/demo/)** · [Download RC1 weights](https://huggingface.co/kanutoCL/noiseJev-16k/tree/rc1-hub1) · [Results and training data](https://huggingface.co/kanutoCL/noiseJev-16k)
+
+[![Dashboard 2 minutes 8 seconds into the replay. Twelve detector lamps, eleven marked detected; the high-pass alert is lit while the spectrogram shows the low frequencies removed.](examples/demo/dashboard.png)](https://kanutocl.github.io/noiseJev/examples/demo/)
+
+The demo injects **all twelve fault types**, one at a time, into 2½ minutes of read speech from a voice that is not in RC1’s fault-detection training data. Each fault is set to the strongest level of RC1’s external test recipe, using our own reimplementation of its generators. As the audio plays, twelve detector lamps wait in standby. Each fault shows up in the live spectrogram and is scored **detected** or **missed** as it passes. On this clip RC1 detected **12 of 12**, 5 within one second, with a median delay of 1.24 s. It raised **no false alarms** on the clean speech between faults. It did open two extra time-stretch alerts during other faults. The same speech with nothing added produced no alerts. The page replays saved predictions on the audio clock; it is not a measurement of live microphone latency or an accuracy estimate. [Original WAV](examples/demo/input.wav) · [Every score and alert](examples/demo/trace.json) · [How to reproduce it](examples/demo/PROVENANCE.md)
+
+## Try it
+
+In a fresh Python 3.11 environment:
+
+```sh
+git clone https://github.com/KanuToCL/noiseJev.git
+cd noiseJev
+python -m pip install .
+noisejev examples/demo/input.wav --from-hub
+```
+
+The first run downloads the **pinned config and weights** (about 699 MB) from Hugging Face and verifies their checksums. No code is downloaded from the model repo. On the example above, the first two of its 28 alert events are **noise on at 7.68 s** and **noise off at 15.36 s**. For your own recording, substitute an uncompressed **mono, 16 kHz, 16-bit PCM WAV**. Add `--scores` to see all twelve scores, including when no alert opens.
+
+[Python streaming, local files and offline use](USAGE.md) · [Installation options](QUICKSTART.md).
+
+### Watch your own stream
+
+From the clone, run `noisejev-download` and use the local model directory it prints in place of `MODEL_DIR` below:
+
+```sh
+python examples/live_monitor.py --model MODEL_DIR --replay examples/demo/input.wav
+# Optional: capture a real microphone locally (requires a mono 16 kHz input and PortAudio).
+python -m pip install sounddevice
+python examples/live_monitor.py --model MODEL_DIR --mic
+```
+
+The first command feeds the WAV at playback speed **without playing sound** and runs inference as samples arrive. The second opens the microphone only when you start it. Neither saves nor uploads microphone audio. Ctrl+C stops it.
+
+## What it detects
+
+| Unwanted sound | Channel faults | Other changes |
+|---|---|---|
+| Background noise, music, mains hum, clicks | Clipping, low-pass filtering, high-pass filtering, codec artifacts, packet loss | Reverberation, pitch shift, time stretch |
+
+RC1 adapts [FunAudioLLM’s Jev-Tiny audio encoder](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny) with a GRU and label-specific pooling. Every 480 ms it scores the preceding 2.4 s. Multiple alerts can be open at once. Early decisions are marked as warm-up; silence can trigger a time-stretch alert. Listen to flagged segments before acting on them.
+
+## How well does it work?
+
+On the **570 labeled faults** used to select the checkpoint, RC1 caught **80.4%** and AADD v3.1 caught **74.0%**. On a separate test of **864 digital injections on McGill speech**, RC1 caught **93.4%** and AADD caught **94.4%**. These are not field measurements. The [model card](https://huggingface.co/kanutoCL/noiseJev-16k) gives false-alarm rates, latency, denominators, and results by fault. [AADD](https://github.com/gertelrina/aadd) is an independent detector, not our base model.
+
+## What lives where
+
+**GitHub:** installable inference code, tests, and reproducible detection examples. **Hugging Face:** the frozen [RC1 weights and thresholds](https://huggingface.co/kanutoCL/noiseJev-16k/tree/rc1-hub1), [training-data description](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/training-data.md), and evaluation. This is an inference release, not a full training pipeline.
+
+Original noiseJev code: [Apache-2.0](LICENSE). **Weights: [CC BY-NC-SA 4.0](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/LICENSE)**. The code license does not grant commercial rights to the weights. [Third-party notices](NOTICE) · [Demo audio credit](examples/demo/PROVENANCE.md).

@@ -1,0 +1,25 @@
+/* Fault-matrix page: plain on purpose. Marker colours must match MARK in js/views-matrix.js. */
+:root { --hit: #1a9e3f; --miss: #d62828; --wrong: #f08c00; --other: #888; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #111; font: 14px/1.4 system-ui, sans-serif; }
+.mx { max-width: 1280px; margin: 0 auto; padding: 14px 20px; }
+.mx-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 8px; }
+h1 { margin: 0; font-size: 18px; font-weight: 600; }
+.mx-tally { margin-left: auto; font-variant-numeric: tabular-nums; }
+.mx-tally span { margin-left: 14px; }
+.mx-clock { font-variant-numeric: tabular-nums; color: #666; }
+.mx-board { display: block; width: 100%; aspect-ratio: 2.3 / 1; touch-action: none; }
+.mx-legend { margin-top: 6px; color: #444; font-size: 13px; }
+.mx-legend span { margin-right: 16px; }
+.mx-legend svg, .mx-tally svg { width: 11px; height: 11px; vertical-align: -1px; margin-right: 4px; }
+.mx-legend svg.ln { width: 18px; }
+.sw { display: inline-block; width: 16px; height: 9px; background: #e4e4e4; vertical-align: -1px; margin-right: 4px; }
+.mx-status { color: #666; }
+.is-capture .mx-transport, .is-capture .mx-link, .is-capture .mx-status { display: none; }
+.is-capture .mx { max-width: none; height: 100vh; display: flex; flex-direction: column; }
+.is-capture .mx-board { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+@media (max-width: 900px) {
+  .mx-head { flex-wrap: wrap; }
+  .mx-tally { margin-left: 0; }
+  .mx-board { aspect-ratio: 1.3 / 1; }
+}

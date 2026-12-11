@@ -1,0 +1,51 @@
+{
+  "schema": "noisejev.export.v1",
+  "model": "noiseJev-16k RC1",
+  "selection": "tuned-big-v3-pool-s1",
+  "training_seed": 1,
+  "exported_epoch": 3,
+  "base_model": "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+  "base_model_revision": "17d22d82ae329ec35d053f79942f0db69f222e9e",
+  "sdk_commit": "2f0e8af37d567e332bb32e775a552b1784ebb7b9",
+  "changes": "Fine-tuned Jev-Tiny audio encoder and adaptor in FP32, trained a GRU readout with per-label pooling, and applied a validation-locked 12-label alert policy. No language model included.",
+  "license_weights": "CC-BY-NC-SA-4.0",
+  "weight_attribution": "Adapted from FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny; original notices in notices/parent-weight-distribution/.",
+  "source_sha256": {
+    "weights.pt": "24f4ac257320f854dff4163824d7f000b35161dc5da1155bc645da2c1f4c2683",
+    "bundle.json": "8858d587d402d4cefe7dff35be954d3f01e19833b28fc5eb605d99ff8ce67d85",
+    "calibration_receipt": "4ca2b1d955c4899bf0550f084fb6ea2e82dcb629afd1d515f972aa11c866c4c6"
+  },
+  "policy_origin": "counts.candidate.locked of the identified calibration receipt; thresholds, hold time and off-ratio also checked against the frozen external evaluation settings.",
+  "export_files": {
+    "model.safetensors": {
+      "bytes": 698792248,
+      "sha256": "483cf230eb172a5ca25bab5fd45fdc0a9e1bdb01af2eedafdbe1ef6152f6ce55"
+    },
+    "noisejev_config.json": {
+      "bytes": 2115,
+      "sha256": "8dddd41fa9f2a38ee30c9d6d40667b08795e388cd6909c3495cc92e103b6a717"
+    }
+  },
+  "export_versions": {
+    "torch": "2.12.0.dev20260408+cu128",
+    "safetensors": "0.7.0"
+  },
+  "components": {
+    "encoder": {
+      "tensors": 60,
+      "elements": 159764992
+    },
+    "adaptor": {
+      "tensors": 4,
+      "elements": 14683136
+    },
+    "readout": {
+      "tensors": 16,
+      "elements": 247776
+    }
+  },
+  "tensors": 80,
+  "elements_including_buffers": 174695904,
+  "dtype": "float32",
+  "comparison": "Every key, shape, dtype and contiguous tensor byte checked against the selected PyTorch archive, including buffers. Names are component + '.' + original state_dict key. No casting or quantization."
+}

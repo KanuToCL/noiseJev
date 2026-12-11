@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noiseJev RC1 · fault matrix</title>
+<link rel="stylesheet" href="matrix.css">
+</head>
+<body>
+<main class="mx">
+  <header class="mx-head">
+    <h1>noiseJev RC1 · twelve faults in six overlapping pairs</h1>
+    <span class="mx-transport"><button id="play" type="button">▶ Play</button></span>
+    <span class="mx-clock"><span id="clock">0:00.0</span> / <span id="duration">–</span></span>
+    <div class="mx-tally" aria-live="polite">
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5L5.5 4.4H-5.5Z" fill="var(--hit)"/></svg>Detected <b id="t-hit">0</b></span>
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="4.4" fill="var(--miss)"/></svg>Missed <b id="t-miss">0</b></span>
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><rect x="-4" y="-4" width="8" height="8" fill="var(--wrong)"/></svg>Wrong <b id="t-wrong">0</b></span>
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5L4.4 0L0 5.5L-4.4 0Z" fill="var(--other)"/></svg>Other <b id="t-other">0</b></span>
+      <span id="t-of"></span>
+    </div>
+  </header>
+
+  <canvas id="board" class="mx-board" role="img"
+    aria-label="Spectrogram of the recording above a matrix with one row per fault type, on one time axis, with a playhead"></canvas>
+
+  <p class="mx-legend">
+    <span><i class="sw"></i>fault playing</span>
+    <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5L5.5 4.4H-5.5Z" fill="var(--hit)"/></svg>detected, seconds after the fault began</span>
+    <span><svg class="ln" viewBox="0 -6 18 12" aria-hidden="true"><rect y="-1.5" width="16" height="3" fill="var(--hit)"/><rect x="16" y="-4" width="2" height="8" fill="var(--hit)"/></svg>alert open, then closed</span>
+    <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="4.4" fill="var(--miss)"/></svg>missed</span>
+    <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><rect x="-4" y="-4" width="8" height="8" fill="var(--wrong)"/></svg>wrong type or false alarm</span>
+    <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5L4.4 0L0 5.5L-4.4 0Z" fill="var(--other)"/></svg>other flag</span>
+    <a class="mx-link" href="index.html">full dashboard</a>
+  </p>
+  <p id="status" class="mx-status" role="status"></p>
+  <audio id="audio" preload="auto"></audio>
+</main>
+<script src="pairs/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/views-signal.js"></script>
+<script src="js/views-matrix.js"></script>
+<script src="js/matrix-app.js"></script>
+</body>
+</html>
