@@ -48,6 +48,10 @@ RC1 adapts [FunAudioLLM’s Jev-Tiny audio encoder](https://huggingface.co/FunAu
 
 On the **570 labeled faults** used to select the checkpoint, RC1 caught **80.4%** and AADD v3.1 caught **74.0%**. On a separate test of **864 digital injections on McGill speech**, RC1 caught **93.4%** and AADD caught **94.4%**. These are not field measurements. The [model card](https://huggingface.co/kanutoCL/noiseJev-16k) gives false-alarm rates, latency, denominators, and results by fault. [AADD](https://github.com/gertelrina/aadd) is an independent detector, not our base model.
 
+![Percentage comparison of six models on the same recordings. noiseJev RC1 identified 80.4% of faults and AADD v3.1 74.0%; within one second, 57.5% and 51.9%. At least one false alarm occurred on 2.4% and 5.7% of clean recordings, respectively. AST, CLAP, NISQA and DNSMOS identified 5–13% of faults.](assets/release-comparison.png)
+
+This is the selection benchmark above, so it favours the checkpoint chosen on it. Detection uses all 570 faults as the denominator, misses included. False alarms count each of the 1,020 clean recordings once if any alert opened after warm-up. AST and CLAP are general-purpose audio models, and NISQA and DNSMOS estimate speech quality. Their weights stayed frozen, and their outputs were mapped to fault labels on development data. [Exact percentages](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/release-comparison.md).
+
 ## What lives where
 
 **GitHub:** installable inference code, tests, and reproducible detection examples. **Hugging Face:** the frozen [RC1 weights and thresholds](https://huggingface.co/kanutoCL/noiseJev-16k/tree/rc1-hub1), [training-data description](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/training-data.md), and evaluation. This is an inference release, not a full training pipeline.
