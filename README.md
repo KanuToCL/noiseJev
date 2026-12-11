@@ -8,6 +8,10 @@ Find **what went wrong in a speech recording and when**. Give noiseJev mono 16 k
 
 The demo injects **all twelve fault types**, one at a time, into 2½ minutes of read speech from a voice that is not in RC1’s fault-detection training data. Each fault is set to the strongest level of RC1’s external test recipe, using our own reimplementation of its generators. As the audio plays, twelve detector lamps wait in standby. Each fault shows up in the live spectrogram and is scored **detected** or **missed** as it passes. On this clip RC1 detected **12 of 12**, 5 within one second, with a median delay of 1.24 s. It raised **no false alarms** on the clean speech between faults. It did open two extra time-stretch alerts during other faults. The same speech with nothing added produced no alerts. The page replays saved predictions on the audio clock; it is not a measurement of live microphone latency or an accuracy estimate. [Original WAV](examples/demo/input.wav) · [Every score and alert](examples/demo/trace.json) · [How to reproduce it](examples/demo/PROVENANCE.md)
 
+**Overlapping faults (56.5 s video, sound on).** Here the twelve faults play in six overlapping pairs. RC1 caught all 12, 10 within one second, with a median delay of 0.43 s. It raised no false alarms and one wrong-type alert. [Open this view in the browser](https://kanutocl.github.io/noiseJev/examples/demo/matrix.html)
+
+https://github.com/user-attachments/assets/f2237f86-d7bc-4b5c-a386-45c5b903b4dd
+
 ## Try it
 
 In a fresh Python 3.11 environment:
