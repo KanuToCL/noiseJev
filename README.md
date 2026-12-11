@@ -42,6 +42,14 @@ The first command feeds the WAV at playback speed **without playing sound** and 
 |---|---|---|
 | Background noise, music, mains hum, clicks | Clipping, low-pass filtering, high-pass filtering, codec artifacts, packet loss | Reverberation, pitch shift, time stretch |
 
+**Background noise** means added sound under the voice that is neither speech nor music. The training mix had about 4,000 noise episodes from four sources:
+- 2,655 recorded environmental sounds from [FSD50K](https://zenodo.org/records/4060432), drawn from 147 sound classes. These include household sounds, vehicles and traffic, rain and water, wind, animals, alarms and tools.
+- 829 babble episodes made by mixing speech.
+- 489 generated white, pink or brown noise episodes.
+- 95 recorded noises from [MUSAN](https://www.openslr.org/17/).
+
+External checks used band-limited Gaussian noise on McGill speech, room babble (GaMMA) and simulated road noise (Kiel SPID). Wind was part of the training mix but has not been tested on its own.
+
 RC1 adapts [FunAudioLLM’s Jev-Tiny audio encoder](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny) with a GRU and label-specific pooling. Every 480 ms it scores the preceding 2.4 s. Multiple alerts can be open at once. Early decisions are marked as warm-up; silence can trigger a time-stretch alert. Listen to flagged segments before acting on them.
 
 ## How well does it work?
