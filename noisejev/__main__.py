@@ -6,7 +6,7 @@ import wave
 
 import numpy as np
 
-from . import Detector  # noqa: F401  (kept importable here: tests patch Detector through this module)
+from . import Detector  # noqa: F401
 from ._cli import add_model_options, check_model_options, load_detector
 
 
