@@ -17,6 +17,46 @@ Default output is one JSON line per alert opening (`kind: "on"`) or closing (`"o
 
 **Tested CPU installation:** Python 3.11.9, PyTorch 2.9.1+cpu, NumPy 2.3.5, Transformers 5.3.0, safetensors 0.7.0 and huggingface_hub 1.33.0 on Windows, installed from the built wheel. To reproduce it, install `torch==2.9.1` from the PyTorch CPU wheel index and `numpy==2.3.5` before installing the package.
 
+## Score many files at once
+
+```sh
+noisejev-batch recordings/ --from-hub --device cuda:0 --out report
+```
+
+`noisejev-batch` takes WAV files and folders (searched recursively). It scores each file as if it had been streamed through `noisejev` from a reset state, with the same windows, hops, cutoffs and alert rules. Instead of waiting for audio to arrive, it stacks windows from consecutive files into one network call (`--batch-size`, default 64). On an RTX 5070, 6.6 hours of speech in 312 files took 86 s (277× real time, FP32, batch 64, reading the WAVs included), against 350 s (68×) for the streaming runner on the same files. On a 12-core CPU it runs at about 20× real time, against 9× for streaming. Files that are not 16 kHz mono PCM16 WAVs are listed as skipped, not converted. Files shorter than one 0.48 s hop are counted but not scored.
+
+The report folder holds:
+
+- `summary.md`: for each fault, files flagged, alerts, alerts per hour, flagged time, share of the audio and median alert length; faults flagged at the same time; the files with the most flagged time; skipped files.
+- `summary.json`: the same numbers, plus the model, device, batch size and alert policy.
+- `alerts.csv`: one row per alert, with file, fault, start and end on the recording clock, duration and peak score. It also marks alerts that opened during warm-up or were still open at the end of the file.
+- `files.csv`: one row per file, with status, duration, alert count, faults flagged, and flagged seconds overall and for each fault.
+
+**Same alerts as streaming.** With `--batch-size 1` the scores are bit-identical to `noisejev`. Larger batches use other matrix kernels and move scores slightly by up to 1.5e-4 on those 312 files, where all 1,748 alert openings and closings matched streaming exactly. A score that close to a cutoff could still flip an alert, so use `--batch-size 1` when exact reproduction matters.
+
+**Throughput.** Measured on 1.0 h of speech in 48 files, reading the WAVs included, FP32, on an RTX 5070 (12 GB) and a Ryzen 9 9900X (12 threads), with PyTorch 2.12 (CUDA 12.8 build):
+
+| Mode | Real-time factor | ms per 0.48 s decision | PyTorch GPU memory |
+|---|---:|---:|---:|
+| `noisejev`, streaming one file after another | 71× | 6.8 | 0.74 GB |
+| `noisejev-batch --batch-size 1` | 65× | 7.4 | 0.74 GB |
+| `noisejev-batch --batch-size 16` | 260× | 1.9 | 0.82 GB |
+| `noisejev-batch` (default batch of 64) | 248× | 1.9 | 1.2 GB |
+| `noisejev-batch --batch-size 256` | 261× | 1.8 | 2.6 GB |
+| Four `noisejev` processes in parallel | 85× in total | | |
+| CPU, streaming | 8.8× | 55 | |
+| CPU, `noisejev-batch` | 20× | 23 | |
+
+The GPU is the bottleneck: per decision the network takes about 1.7 ms, the CPU frontend 0.16 ms. Beyond a batch of about 16, larger batches only use more memory, and parallel processes share the same GPU rather than adding to it. Timings vary by about 10% between runs.
+
+**Reading the numbers.** Times are on the alert clock. An alert opens at the end of the first hop whose score reaches the cutoff. It closes once the score has stayed below 0.8 × cutoff for the 1 s hold. Flagged spans therefore start late and end late, and durations run long, so counts and which files are affected are more reliable than durations. A file with no alerts is not proof that it is fault-free.
+
+Try it on the two demo recordings:
+
+```sh
+noisejev-batch examples/demo --from-hub --out demo-report
+```
+
 ## Use chunks instead of a WAV
 
 ```python

@@ -28,6 +28,7 @@ Weights = "https://huggingface.co/kanutoCL/noiseJev-16k/tree/6af51818202c2110e94
 [project.scripts]
 noisejev = "noisejev.__main__:main"
 noisejev-download = "noisejev.hub:main"
+noisejev-batch = "noisejev.batch_cli:main"
 
 [tool.setuptools]
 packages = ["noisejev", "noisejev._upstream"]

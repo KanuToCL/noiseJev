@@ -21,6 +21,14 @@ The first run downloads only `config.json` and `model.safetensors` (about 699 MB
 
 Input must be an uncompressed **mono, 16 kHz, 16-bit PCM WAV**. Output is one JSON line per alert opening or closing; `--scores` adds all twelve scores for every 0.48 s hop. `--device cuda:0` uses a CUDA build of PyTorch.
 
+## Score a folder
+
+```sh
+noisejev-batch recordings/ --from-hub --device cuda:0 --out report
+```
+
+Scores every WAV under the folder with the same alert rules as streaming, faster than real time. Writes `summary.md` with fault statistics across files, plus `alerts.csv`, `files.csv` and `summary.json`. See [USAGE.md](USAGE.md#score-many-files-at-once).
+
 ## Offline or air-gapped
 
 ```sh
