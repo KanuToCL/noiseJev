@@ -48,6 +48,8 @@ noisejev-batch recordings/ --from-hub --device cuda:0 --out report
 
 This scores every WAV under the folder with the same windows, cutoffs and alert rules as streaming, but batches windows from many files into each GPU call. On an RTX 5070 it went through 6.6 hours of test speech (312 files) in 86 seconds, **277× real time**, and its 1,748 alert transitions matched the streaming runner exactly. `report/summary.md` counts each fault across the batch: files flagged, alerts per hour, flagged time and faults that occur together. `alerts.csv` and `files.csv` list every alert and every file. [Details](USAGE.md#score-many-files-at-once).
 
+For many live sources at once (microphones, channels, test lines), `StreamGroup` runs every stream through one loaded model and scores their hops together: one RTX 5070 kept up with **240 live streams** without a late decision. [Example and capacity table](USAGE.md#monitor-many-streams-from-one-process).
+
 ## What it detects
 
 | Unwanted sound | Channel faults | Other changes |

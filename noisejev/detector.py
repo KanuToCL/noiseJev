@@ -1,4 +1,5 @@
 """Local-only RC1 loader and streaming interface; no remote code or model downloads."""
+import copy
 from importlib import resources
 import json
 from pathlib import Path
@@ -75,6 +76,13 @@ class Detector:
                                  policy["hold_s"], self.sample_rate)
         self.reset()
 
+    def new_stream(self):
+        """Another stream on the same loaded model, with its own audio history and alert state."""
+        other = copy.copy(self)
+        other.policy = copy.copy(self.policy)
+        other.reset()
+        return other
+
     def reset(self):
         """Clear audio history, fractional hop, sample clock and active alerts."""
         self.policy.reset()
@@ -94,18 +102,37 @@ class Detector:
             scores = torch.sigmoid(self.network(mel))[0].cpu().tolist()
         return dict(zip(self.labels, scores, strict=True))
 
-    def process(self, pcm):
-        """Return one decision per elapsed full hop; keep a partial hop for the next call."""
+    @torch.inference_mode()
+    def score_windows(self, windows):
+        """Score full windows, shape (n, 38,400), in one network call; does not change stream state.
+
+        Returns an (n, labels) float32 array. With one window the scores equal score_window's; larger
+        stacks use other matrix kernels and can differ in the last digits.
+        """
+        stack = np.stack(windows)
+        if stack.ndim != 2 or stack.shape[1] != self.window:
+            raise ValueError(f"Expected windows of {self.window} samples")
+        stack = _waveform(stack.reshape(-1)).reshape(stack.shape)
+        with torch.autocast(device_type="cpu", enabled=False), torch.autocast(
+                device_type=self.device.type, enabled=False):
+            mel = self.frontend(stack).to(self.device)
+            return torch.sigmoid(self.network(mel)).cpu().numpy()
+
+    def _advance(self, pcm):
+        """Consume samples; yield (end_sample, window) for each completed hop, keeping a partial hop."""
         data = np.concatenate((self._tail, _waveform(pcm)))
         full = len(data) // self.hop * self.hop
-        rows = []
+        self._tail = data[full:].copy()
         for start in range(0, full, self.hop):
             self._history = np.concatenate((self._history, data[start:start + self.hop]))[-self.window:]
             # During start-up, place real samples FIRST and fill the rest with zeros.
-            window = np.pad(self._history, (0, self.window - len(self._history)))
-            scores = self.score_window(window)
             self._end += self.hop
-            rows.append({"end_sample": self._end, "scores": scores,
-                         "events": self.policy.update(scores, self._end)})
-        self._tail = data[full:].copy()
+            yield self._end, np.pad(self._history, (0, self.window - len(self._history)))
+
+    def process(self, pcm):
+        """Return one decision per elapsed full hop; keep a partial hop for the next call."""
+        rows = []
+        for end, window in self._advance(pcm):
+            scores = self.score_window(window)
+            rows.append({"end_sample": end, "scores": scores, "events": self.policy.update(scores, end)})
         return rows

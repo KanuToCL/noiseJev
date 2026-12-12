@@ -2,5 +2,6 @@
 from .alerts import AlertState
 from .detector import Detector
 from .hub import download as download_model
+from .streams import StreamGroup
 
-__all__ = ["Detector", "AlertState", "download_model"]
+__all__ = ["Detector", "AlertState", "StreamGroup", "download_model"]

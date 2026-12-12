@@ -74,6 +74,39 @@ detector.reset()  # before starting an unrelated recording
 
 Feed successive 1-D arrays (signed PCM16 or floats in [-1, 1]) to the same detector, in order. Chunk size does not define hop size. Several labels may be open simultaneously; the scores do not sum to one. The provided label-specific open thresholds, 0.8 close ratio, 1 s hold, no autocast, and FP32 precision reproduce the selected operating policy. The loader sets the process-wide PyTorch matmul precision to highest and disables CUDA TF32; use a separate process if your other models require other settings. During warm-up it right-pads available samples with zeros. Keep or filter warm-up events explicitly; later closings can refer to an alert already open during warm-up.
 
+## Monitor many streams from one process
+
+```python
+from noisejev import Detector, StreamGroup, download_model
+
+detector = Detector.from_pretrained(download_model(), device="cuda:0")
+group = StreamGroup(detector)  # one copy of the weights for every stream
+# Each call: the newest samples from each source, under any key. A new key starts a stream.
+out = group.process({"line-1": chunk1, "line-2": chunk2})
+for key, rows in out.items():
+    for row in rows:
+        for event in row["events"]:
+            print(key, event["kind"], event["label"], event["end_sample"] / detector.sample_rate)
+group.reset("line-1")  # after an input gap on that source
+```
+
+Each key is an independent stream with the same windows, warm-up and alert rules as its own `Detector`. All hops completed in one call are scored together, up to `batch_size` windows (default 256) per network call. With `batch_size=1` the output equals separate detectors exactly. Every chunk is validated before any stream advances.
+
+**Live capacity on one RTX 5070.** In a paced test every stream received a new 0.48 s hop of speech every 0.48 s, for 40 hops per row. A hop is late when scoring all streams takes longer than the 0.48 s until the next one arrives.
+
+| Streams | Setup | Time to score one hop for all streams, median / 95th percentile | Late hops | PyTorch GPU memory |
+|---:|---|---:|---:|---:|
+| 32 | separate `Detector`s in one loop | 209 / 230 ms | 0 of 40 | 0.74 GB |
+| 48 | separate `Detector`s | 334 / 375 ms | 1 | 0.74 GB |
+| 64 | separate `Detector`s | 478 / 554 ms | 18 | 0.74 GB |
+| 64 | `StreamGroup` | 111 / 114 ms | 0 | 1.2 GB |
+| 128 | `StreamGroup` | 232 / 242 ms | 0 | 1.7 GB |
+| 192 | `StreamGroup` | 360 / 371 ms | 0 | 2.1 GB |
+| 240 | `StreamGroup` | 446 / 454 ms | 0 | 2.5 GB |
+| 256 | `StreamGroup` | 475 / 488 ms | 7 | 2.6 GB |
+
+The streams in a group wait for one shared call, so that time is added to every decision's latency: 58 ms with 32 streams, about 0.37 s with 192. Leave headroom for other GPU work; about 200 streams keeps the 95th percentile under 80% of a hop. The GPU was also driving the desktop during the test.
+
 ## Tests
 
 ```sh

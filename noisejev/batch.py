@@ -2,23 +2,20 @@
 
 Each file is scored as if streamed through `Detector.process` from a reset state: one decision per
 complete 0.48 s hop over the newest 2.4 s (right-padded with zeros during warm-up); the last
-partial hop is not scored. Windows are built lazily and consecutive files share network batches.
-Each file's scores are then replayed through its own copy of the alert policy, in order.
+partial hop is not scored. Each file gets its own stream (`Detector.new_stream`), so its windows come
+from the same code as streaming; they are built lazily and consecutive files share network batches.
+Each file's scores are then replayed through that stream's alert policy, in order.
 
 With `batch_size=1` the scores are identical to `Detector.process`. Larger batches use other
 matrix kernels, which moved scores by up to 1.5e-4 on a 312-file CUDA test; an alert changes only
 if a score sits that close to a cutoff (none did there).
 """
 from collections import deque
-import copy
 from dataclasses import dataclass, field
 from pathlib import Path
 import wave
 
 import numpy as np
-import torch
-
-from .detector import _waveform
 
 
 @dataclass
@@ -56,37 +53,24 @@ def read_pcm16(path):
 
 
 class _Job:
-    def __init__(self, result, wave_f, hop):
-        self.result, self.wave = result, wave_f
-        self.n = len(wave_f) // hop
-        self.scores = None
+    def __init__(self, result, stream=None, pcm=None):
+        self.result, self.stream = result, stream
+        self.n = 0 if pcm is None else len(pcm) // stream.hop
+        self.hops = None if pcm is None else stream._advance(pcm)
+        self.scores = None if pcm is None else np.empty((self.n, len(stream.labels)), np.float32)
         self.filled = 0
 
 
-def _window(wave_f, end, size):
-    segment = wave_f[max(0, end - size):end]
-    return segment if len(segment) == size else np.pad(segment, (0, size - len(segment)))
-
-
-@torch.inference_mode()
-def _score(detector, windows):
-    with torch.autocast(device_type="cpu", enabled=False), torch.autocast(
-            device_type=detector.device.type, enabled=False):
-        mel = detector.frontend(np.stack(windows)).to(detector.device)
-        return torch.sigmoid(detector.network(mel)).cpu().numpy()
-
-
-def _replay(detector, job):
+def _replay(job):
     result = job.result
     if job.scores is None:  # skipped file
         return result
-    policy = copy.copy(detector.policy)
-    policy.reset()
-    result.end_samples = np.arange(1, job.n + 1, dtype=np.int64) * detector.hop
+    stream = job.stream
+    result.end_samples = np.arange(1, job.n + 1, dtype=np.int64) * stream.hop
     result.scores = job.scores
     for end, row in zip(result.end_samples, job.scores):
-        result.events += policy.update(dict(zip(detector.labels, row.tolist())), int(end))
-    job.wave = None
+        result.events += stream.policy.update(dict(zip(stream.labels, row.tolist())), int(end))
+    job.stream = job.hops = None
     return result
 
 
@@ -97,7 +81,7 @@ def score_files(detector, paths, batch_size=64):
     jobs, windows, owners = deque(), [], []
 
     def run():
-        for (job, k), row in zip(owners, _score(detector, windows)):
+        for (job, k), row in zip(owners, detector.score_windows(windows)):
             job.scores[k] = row
             job.filled += 1
         windows.clear()
@@ -105,22 +89,21 @@ def score_files(detector, paths, batch_size=64):
 
     def finished():
         while jobs and jobs[0].filled == jobs[0].n:
-            yield _replay(detector, jobs.popleft())
+            yield _replay(jobs.popleft())
 
     for path in paths:
         try:
             pcm = read_pcm16(path)
         except ValueError as error:
-            jobs.append(_Job(FileResult(Path(path), str(error)), np.empty(0, np.float32), detector.hop))
+            jobs.append(_Job(FileResult(Path(path), str(error))))
             yield from finished()
             continue
-        job = _Job(FileResult(Path(path), "ok", len(pcm)), _waveform(pcm), detector.hop)
-        job.scores = np.empty((job.n, len(detector.labels)), np.float32)
+        job = _Job(FileResult(Path(path), "ok", len(pcm)), detector.new_stream(), pcm)
         if job.n == 0:
             job.result.status = "too_short"
         jobs.append(job)
-        for k in range(job.n):
-            windows.append(_window(job.wave, (k + 1) * detector.hop, detector.window))
+        for k, (_, window) in enumerate(job.hops):
+            windows.append(window)
             owners.append((job, k))
             if len(windows) == batch_size:
                 run()

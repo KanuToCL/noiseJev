@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from noisejev import Detector, hub
+from noisejev import Detector, StreamGroup, hub
 from noisejev.batch import read_pcm16, score_files
 
 MODEL_DIR = os.environ.get("NOISEJEV_MODEL_DIR")
@@ -49,3 +49,16 @@ def test_rc1_batch_matches_streaming_on_the_demo_recording(detector):
     key = lambda e: (e["kind"], e["label"], e["end_sample"])
     assert [key(e) for e in batched.events] == [key(e) for e in events]
     assert np.abs(batched.scores - exact.scores).max() < 1e-4
+
+
+def test_rc1_stream_group_matches_separate_detectors(detector):
+    rng = np.random.default_rng(3)
+    audio = {k: (rng.standard_normal(detector.hop * 3 + 500) * 1500).astype(np.int16) for k in "ab"}
+    expected = {}
+    for key, pcm in audio.items():
+        stream = detector.new_stream()
+        expected[key] = stream.process(pcm[:9000]) + stream.process(pcm[9000:])
+    group = StreamGroup(detector, batch_size=1)
+    first = group.process({k: pcm[:9000] for k, pcm in audio.items()})
+    second = group.process({k: pcm[9000:] for k, pcm in audio.items()})
+    assert {k: first[k] + second[k] for k in audio} == expected
