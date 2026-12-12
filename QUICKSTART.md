@@ -49,7 +49,7 @@ for step in detector.process(samples):  # successive mono 16 kHz PCM16 or [-1, 1
         print(event["kind"], event["label"], event["end_sample"] / detector.sample_rate)
 ```
 
-See [USAGE.md](USAGE.md) for the output format, warm-up and policy details.
+See [USAGE.md](USAGE.md) for the output format, warm-up and policy details. To monitor many live sources from one process with one copy of the weights, use `StreamGroup` ([example](USAGE.md#monitor-many-streams-from-one-process)).
 
 ## Licenses
 

@@ -38,11 +38,11 @@ The report folder holds:
 
 | Mode | Real-time factor | ms per 0.48 s decision | PyTorch GPU memory |
 |---|---:|---:|---:|
-| `noisejev`, streaming one file after another | 71× | 6.8 | 0.74 GB |
-| `noisejev-batch --batch-size 1` | 65× | 7.4 | 0.74 GB |
-| `noisejev-batch --batch-size 16` | 260× | 1.9 | 0.82 GB |
-| `noisejev-batch` (default batch of 64) | 248× | 1.9 | 1.2 GB |
-| `noisejev-batch --batch-size 256` | 261× | 1.8 | 2.6 GB |
+| `noisejev`, streaming one file after another | 71× | 6.8 | 0.72 GiB |
+| `noisejev-batch --batch-size 1` | 65× | 7.4 | 0.72 GiB |
+| `noisejev-batch --batch-size 16` | 260× | 1.9 | 0.80 GiB |
+| `noisejev-batch` (default batch of 64) | 248× | 1.9 | 1.2 GiB |
+| `noisejev-batch --batch-size 256` | 261× | 1.8 | 2.5 GiB |
 | Four `noisejev` processes in parallel | 85× in total | | |
 | CPU, streaming | 8.8× | 55 | |
 | CPU, `noisejev-batch` | 20× | 23 | |
@@ -96,14 +96,14 @@ Each key is an independent stream with the same windows, warm-up and alert rules
 
 | Streams | Setup | Time to score one hop for all streams, median / 95th percentile | Late hops | PyTorch GPU memory |
 |---:|---|---:|---:|---:|
-| 32 | separate `Detector`s in one loop | 209 / 230 ms | 0 of 40 | 0.74 GB |
-| 48 | separate `Detector`s | 334 / 375 ms | 1 | 0.74 GB |
-| 64 | separate `Detector`s | 478 / 554 ms | 18 | 0.74 GB |
-| 64 | `StreamGroup` | 111 / 114 ms | 0 | 1.2 GB |
-| 128 | `StreamGroup` | 232 / 242 ms | 0 | 1.7 GB |
-| 192 | `StreamGroup` | 360 / 371 ms | 0 | 2.1 GB |
-| 240 | `StreamGroup` | 446 / 454 ms | 0 | 2.5 GB |
-| 256 | `StreamGroup` | 475 / 488 ms | 7 | 2.6 GB |
+| 32 | separate `Detector`s in one loop | 209 / 230 ms | 0 of 40 | 0.72 GiB |
+| 48 | separate `Detector`s | 334 / 375 ms | 1 | 0.72 GiB |
+| 64 | separate `Detector`s | 478 / 554 ms | 18 | 0.72 GiB |
+| 64 | `StreamGroup` | 111 / 114 ms | 0 | 1.2 GiB |
+| 128 | `StreamGroup` | 232 / 242 ms | 0 | 1.6 GiB |
+| 192 | `StreamGroup` | 360 / 371 ms | 0 | 2.1 GiB |
+| 240 | `StreamGroup` | 446 / 454 ms | 0 | 2.4 GiB |
+| 256 | `StreamGroup` | 475 / 488 ms | 7 | 2.5 GiB |
 
 The streams in a group wait for one shared call, so that time is added to every decision's latency: 58 ms with 32 streams, about 0.37 s with 192. Leave headroom for other GPU work; about 200 streams keeps the 95th percentile under 80% of a hop. The GPU was also driving the desktop during the test.
 

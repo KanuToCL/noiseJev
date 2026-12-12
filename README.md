@@ -74,8 +74,19 @@ On the **570 labeled faults** used to select the checkpoint, RC1 caught **80.4%*
 
 This is the selection benchmark above, so it favours the checkpoint chosen on it. Detection uses all 570 faults as the denominator, misses included. False alarms count each of the 1,020 clean recordings once if any alert opened after warm-up. AST and CLAP are general-purpose audio models, and NISQA and DNSMOS estimate speech quality. Their weights stayed frozen, and their outputs were mapped to fault labels on development data. [Exact percentages](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/release-comparison.md).
 
+## How fast is it?
+
+| Use | One RTX 5070, FP32 | PyTorch GPU memory |
+|---|---|---:|
+| One live stream (`noisejev`, `Detector`) | 6.8 ms per 0.48 s decision | 0.72 GiB |
+| Many live streams in one process (`StreamGroup`) | 240 streams, every decision on time | 2.4 GiB |
+| Folders of recordings (`noisejev-batch`) | 277× real time, same alerts as streaming | 1.2 GiB |
+| CPU only (12-core Ryzen 9 9900X) | 9× real time streaming, 20× in batch | – |
+
+The weights are 699 MB in FP32. A whole streaming process, CUDA context included, used 0.74–0.95 GiB of GPU memory. Timings vary by about 10% between runs. [Throughput by batch size and live capacity](USAGE.md#score-many-files-at-once).
+
 ## What lives where
 
-**GitHub:** installable inference code, tests, and reproducible detection examples. **Hugging Face:** the frozen [RC1 weights and thresholds](https://huggingface.co/kanutoCL/noiseJev-16k/tree/rc1-hub1), [training-data description](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/training-data.md), and evaluation. This is an inference release, not a full training pipeline.
+**GitHub:** installable inference code for live streams, many streams at once and folders of recordings, plus tests and reproducible detection examples. **Hugging Face:** the frozen [RC1 weights and thresholds](https://huggingface.co/kanutoCL/noiseJev-16k/tree/rc1-hub1), [training-data description](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/training-data.md), and evaluation. This is an inference release, not a full training pipeline.
 
 Original noiseJev code: [Apache-2.0](LICENSE). **Weights: [CC BY-NC-SA 4.0](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/LICENSE)**. The code license does not grant commercial rights to the weights. [Third-party notices](NOTICE) · [Demo audio credit](examples/demo/PROVENANCE.md).
