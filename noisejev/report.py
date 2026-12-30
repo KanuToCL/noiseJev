@@ -83,12 +83,23 @@ def display_names(results):
     return [p.relative_to(root).as_posix() for p in paths]
 
 
+def _audio_seconds(results, sample_rate):
+    # Sum frames at their original rate before rounding, not the ceil(N/3) detector count.
+    frames_by_rate = {}
+    for result in results:
+        rate = result.input_rate if result.input_frames is not None else sample_rate
+        frames = result.input_frames if result.input_frames is not None else result.samples
+        frames_by_rate[rate] = frames_by_rate.get(rate, 0) + frames
+    return sum(frames / rate for rate, frames in frames_by_rate.items())
+
+
 def summarize(results, names, alerts, labels, sample_rate, wall_s, settings):
     """Dataset-level statistics as a JSON-ready dict."""
-    scored = [(r, n) for r, n in zip(results, names) if r.status in ("ok", "too_short")]
-    ok_files = [n for r, n in scored if r.status == "ok"]
-    audio_s = sum(r.samples for r, _ in scored) / sample_rate
-    hours = audio_s / 3600
+    ingested = [r for r in results if r.status in ("ok", "too_short")]
+    ok_files = [n for r, n in zip(results, names) if r.status == "ok"]
+    audio_s = _audio_seconds(ingested, sample_rate)
+    scored_s = _audio_seconds((r for r in ingested if r.status == "ok"), sample_rate)
+    hours = scored_s / 3600
     by_file = {}
     for alert in alerts:
         by_file.setdefault(alert.file, []).append(alert)
@@ -100,7 +111,7 @@ def summarize(results, names, alerts, labels, sample_rate, wall_s, settings):
         flagged = sum(a.duration_s for a in mine)
         per_label[label] = {
             "alerts": len(mine), "files": len(files), "files_pct": _pct(len(files), len(ok_files)),
-            "flagged_s": round(flagged, 2), "flagged_pct_of_audio": _pct(flagged, audio_s),
+            "flagged_s": round(flagged, 2), "flagged_pct_of_audio": _pct(flagged, scored_s),
             "median_alert_s": round(median(a.duration_s for a in mine), 2) if mine else None,
             "alerts_per_hour": round(len(mine) / hours, 2) if hours else None,
             "open_at_end": sum(not a.closed for a in mine), "opened_in_warmup": sum(a.warmup for a in mine)}
@@ -118,16 +129,18 @@ def summarize(results, names, alerts, labels, sample_rate, wall_s, settings):
 
     ranked = sorted(by_file.items(), key=lambda kv: -_union_s(kv[1]))[:10]
     top = [{"file": f, "flagged_s": round(_union_s(a), 2),
-            "labels": [l for l in labels if any(x.label == l for x in a)]} for f, a in ranked]
+            "labels": [label for label in labels if any(x.label == label for x in a)]} for f, a in ranked]
     return {
+        "status": "no_scored_files" if not ok_files else ("partial" if len(ok_files) < len(results) else "ok"),
         "files": len(results), "scored_files": len(ok_files),
-        "too_short_files": sum(r.status == "too_short" for r, _ in scored),
+        "too_short_files": sum(r.status == "too_short" for r in ingested),
         "skipped": [{"file": n, "reason": r.status} for r, n in zip(results, names)
                     if r.status not in ("ok", "too_short")],
-        "audio_s": round(audio_s, 2), "files_with_alerts": len(by_file),
+        "audio_s": round(audio_s, 2), "scored_audio_s": round(scored_s, 2),
+        "files_with_alerts": len(by_file),
         "files_without_alerts": len(ok_files) - len(by_file), "alerts": len(alerts),
         "per_label": per_label, "flagged_together": together, "most_flagged_files": top,
-        "wall_s": round(wall_s, 2), "x_real_time": round(audio_s / wall_s, 1) if wall_s else None,
+        "wall_s": round(wall_s, 2), "x_real_time": round(audio_s / wall_s, 1) if wall_s and ok_files else None,
         "settings": settings}
 
 
@@ -143,13 +156,25 @@ def markdown(summary, labels):
     s, cfg = summary, summary["settings"]
     lines = [
         "# noiseJev batch report", "",
-        f"{s['files']} files · {_hms(s['audio_s'])} of audio · {len(s['skipped'])} skipped"
-        f" · {s['too_short_files']} shorter than one 0.48 s hop", "",
+        f"{s['files']} files · {_hms(s['audio_s'])} ingested · {_hms(s['scored_audio_s'])} in scored files"
+        f" · {len(s['skipped'])} skipped"
+        f" · {s['too_short_files']} too short for a decision", ""]
+    if cfg.get("input_rate"):
+        lines += [f"Input: {cfg['input_rate']} Hz · detector clock: {cfg['detector_rate']} Hz", ""]
+    if not s["scored_files"]:
+        lines += ["**No files scored. No fault assessment was made.**", "",
+                  "Check the input rate, WAV format and durations in `files.csv`.", ""]
+        lines += [f"- {k['file']}: {k['reason']}" for k in s["skipped"]]
+        return "\n".join(lines)
+    if s["scored_files"] < s["files"]:
+        lines += ["**Partial result.** Unscored files are not evidence of clean audio. See `files.csv`.", ""]
+    lines += [
         f"Scored in {_hms(s['wall_s'])} on {cfg['device_name']} (batch {cfg['batch_size']}, FP32): "
-        f"**{s['x_real_time']}× real time**, reading the WAVs included.", "",
+        f"**{s['x_real_time']}× real time** for ingested duration, including WAV reads.", "",
         f"**{s['files_with_alerts']} of {s['scored_files']} files** had at least one alert "
         f"({_pct(s['files_with_alerts'], s['scored_files'])}%); {s['files_without_alerts']} had none.", "",
-        "| Fault | Files flagged | % of files | Alerts | Alerts per hour | Flagged time | % of audio | Median alert |",
+        "Alerts per hour and flagged percentages use only the duration of files with decisions.", "",
+        "| Fault | Files flagged | % of files | Alerts | Alerts per hour | Flagged time | % of scored audio | Median alert |",
         "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for label in labels:
         p = s["per_label"][label]
@@ -158,11 +183,11 @@ def markdown(summary, labels):
                      f"{p['alerts_per_hour']} | {_hms(p['flagged_s'])} | {p['flagged_pct_of_audio']}% | {median_s} |")
     if s["flagged_together"]:
         lines += ["", "## Faults flagged at the same time", "", "| Faults | Files |", "|---|---:|"]
-        lines += [f"| {' + '.join(l.replace('_', ' ') for l in t['labels'])} | {t['files']} |"
+        lines += [f"| {' + '.join(label.replace('_', ' ') for label in t['labels'])} | {t['files']} |"
                   for t in s["flagged_together"][:10]]
     if s["most_flagged_files"]:
         lines += ["", "## Files with the most flagged time", "", "| File | Flagged | Faults |", "|---|---:|---|"]
-        lines += [f"| {t['file']} | {_hms(t['flagged_s'])} | {', '.join(l.replace('_', ' ') for l in t['labels'])} |"
+        lines += [f"| {t['file']} | {_hms(t['flagged_s'])} | {', '.join(label.replace('_', ' ') for label in t['labels'])} |"
                   for t in s["most_flagged_files"]]
     if s["skipped"]:
         lines += ["", "## Skipped files", ""] + [f"- {k['file']}: {k['reason']}" for k in s["skipped"]]
@@ -196,10 +221,11 @@ def write_report(out_dir, results, labels, sample_rate, window, wall_s, settings
         writer.writerow(["file", "status", "duration_s", "decisions", "alerts", "faults", "flagged_s_any"]
                         + [f"flagged_s_{label}" for label in labels])
         for r, n, group in zip(results, names, per_file):
-            writer.writerow([n, r.status, f"{r.samples / sample_rate:.2f}", len(r.end_samples), len(group),
-                             ";".join(l for l in labels if any(a.label == l for a in group)),
+            duration = r.duration_s if r.input_frames is not None else r.samples / sample_rate
+            writer.writerow([n, r.status, f"{duration:.2f}", len(r.end_samples), len(group),
+                             ";".join(label for label in labels if any(a.label == label for a in group)),
                              f"{_union_s(group):.2f}"]
-                            + [f"{sum(a.duration_s for a in group if a.label == l):.2f}" for l in labels])
+                            + [f"{sum(a.duration_s for a in group if a.label == label):.2f}" for label in labels])
 
     summary = summarize(results, names, alerts, labels, sample_rate, wall_s, settings)
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

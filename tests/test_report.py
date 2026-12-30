@@ -95,6 +95,24 @@ def test_write_report_writes_csv_json_and_markdown(tmp_path, batch):
     assert "| hum | 2 | 66.67% | 2 |" in md and "line2/d.wav: not 16 kHz" in md
 
 
+@pytest.mark.parametrize("rate", [16000, 48000])
+def test_short_files_do_not_dilute_alert_rates_or_flagged_percentages(tmp_path, rate):
+    valid = result("valid.wav", 3, [on("hum", 1), off("hum", 3)])
+    valid.input_rate = rate
+    valid.input_frames = 3 * HOP * (rate // SR)
+    valid.samples = 3 * HOP
+    short = FileResult(Path("short.wav"), "too_short", 6400, input_rate=rate, input_frames=rate * 2 // 5)
+    batch = [valid, short, FileResult(Path("bad.wav"), "unreadable WAV")]
+    summary = write_report(tmp_path, batch, list(LABELS), SR, WINDOW, 1.0,
+                           {"device_name": "test CPU", "batch_size": 8, "model": "test"})
+    assert summary["audio_s"] == 1.84 and summary["scored_audio_s"] == 1.44
+    assert summary["x_real_time"] == 1.8
+    assert summary["per_label"]["hum"]["alerts_per_hour"] == 2500.0
+    assert summary["per_label"]["hum"]["flagged_pct_of_audio"] == 66.67
+    md = (tmp_path / "summary.md").read_text(encoding="utf-8")
+    assert "1.8 s ingested" in md and "1.4 s in scored files" in md
+
+
 def test_cli_scores_a_folder_and_writes_the_report(tmp_path, monkeypatch, make_detector, capsys):
     data = tmp_path / "data"
     data.mkdir()

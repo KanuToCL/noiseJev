@@ -1,2 +1,3 @@
 include USAGE.md export_manifest.json
 include tests/conftest.py
+include CHANGELOG.md examples/input48.py

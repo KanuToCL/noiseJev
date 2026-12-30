@@ -19,15 +19,25 @@ noisejev recording.wav --from-hub
 
 The first run downloads only `config.json` and `model.safetensors` (about 699 MB) from the pinned revision into the Hugging Face cache, and checks both against pinned sizes and SHA-256 values before loading. Nothing downloaded is executed. Later runs reuse the cache; add `--offline` to forbid network access.
 
-Input must be an uncompressed **mono, 16 kHz, 16-bit PCM WAV**. Output is one JSON line per alert opening or closing; `--scores` adds all twelve scores for every 0.48 s hop. `--device cuda:0` uses a CUDA build of PyTorch.
+Input must be an uncompressed **mono, 16-bit PCM WAV**, 16 kHz by default. Output is one JSON line per alert opening or closing; `--scores` adds all twelve scores for every 0.48 s hop. `--device cuda:0` uses a CUDA build of PyTorch.
+
+For **48 kHz input only**, use `noisejev recording.wav --input-rate 48000 --from-hub --scores`.
+GitHub runner `0.2.0rc2` adds this option for single files and offline batches
+plus the [`Stream48k` API](USAGE.md#48-khz-input). Use classic PCM WAV (format tag 1).
+The Hub snapshot's bundled runner, stream groups and microphone example
+remain 16 kHz only. RC1 sees 16 kHz after filtering, not audio above 8 kHz.
+The filter's 3.125 ms delay is not the time to detect a fault.
 
 ## Score a folder
 
 ```sh
 noisejev-batch recordings/ --from-hub --device cuda:0 --out report
+noisejev-batch recordings48/ --input-rate 48000 --from-hub --out report48
 ```
 
-Scores every WAV under the folder with the same alert rules as streaming, faster than real time. Writes `summary.md` with fault statistics across files, plus `alerts.csv`, `files.csv` and `summary.json`. See [USAGE.md](USAGE.md#score-many-files-at-once).
+Choose one command per rate. Check `summary.json` for `status` and `files.csv` for
+each input. Partial results warn; if no files can be scored, the command exits
+nonzero. Unscored is not clean. [Batch details](USAGE.md#score-many-files-at-once).
 
 ## Offline or air-gapped
 

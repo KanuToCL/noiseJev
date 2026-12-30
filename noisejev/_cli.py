@@ -2,6 +2,11 @@
 from . import Detector, hub
 
 
+def add_input_rate(parser):
+    parser.add_argument("--input-rate", type=int, choices=(16000, 48000), default=16000,
+                        help="required WAV rate in Hz (default 16000); 48000 enables causal conversion")
+
+
 def add_model_options(parser):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--model", default=".", help="local RC1 directory (default: current directory)")

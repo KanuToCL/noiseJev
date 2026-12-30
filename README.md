@@ -25,7 +25,13 @@ noisejev examples/demo/input.wav --from-hub
 
 The first run downloads the **pinned config and weights** (about 699 MB) from Hugging Face and verifies their checksums. No code is downloaded from the model repo. On the example above, the first two of its 28 alert events are **noise on at 7.68 s** and **noise off at 15.36 s**. For your own recording, substitute an uncompressed **mono, 16 kHz, 16-bit PCM WAV**. Add `--scores` to see all twelve scores, including when no alert opens.
 
-[Python streaming, local files and offline use](USAGE.md) · [Installation options](QUICKSTART.md).
+**noiseJev-48K Lite** is the 48 kHz input adapter for noiseJev-16k RC1.
+It uses the original weights, not a smaller model. For a mono PCM16 WAV use
+`noisejev recording.wav --input-rate 48000 --from-hub --scores`. It filters and
+downsamples to 16 kHz before RC1. This is **not** a native 48 kHz model; it cannot
+use content above 8 kHz. [Streaming API and generated example](USAGE.md#48-khz-input).
+
+[Python streaming, local files and offline use](USAGE.md) · [Installation options](QUICKSTART.md) · [Runner changes](CHANGELOG.md).
 
 ### Watch your own stream
 
@@ -44,9 +50,17 @@ The first command feeds the WAV at playback speed **without playing sound** and 
 
 ```sh
 noisejev-batch recordings/ --from-hub --device cuda:0 --out report
+noisejev-batch recordings48/ --input-rate 48000 --from-hub --out report48
 ```
 
-This scores every WAV under the folder with the same windows, cutoffs and alert rules as streaming, but batches windows from many files into each GPU call. On an RTX 5070 it went through 6.6 hours of test speech (312 files) in 86 seconds, **277× real time**, and its 1,748 alert transitions matched the streaming runner exactly. `report/summary.md` counts each fault across the batch: files flagged, alerts per hour, flagged time and faults that occur together. `alerts.csv` and `files.csv` list every alert and every file. [Details](USAGE.md#score-many-files-at-once).
+Choose one rate per run: 16 kHz by default, or 48 kHz classic mono PCM16 WAV
+with the flag. Conversion resets for every file. Check `files.csv` for skips
+and short files; if none were scored, the command exits nonzero. The report
+lists alerts, affected files, alert rates and overlapping faults. [Details](USAGE.md#score-many-files-at-once).
+
+**16 kHz benchmark:** On an RTX 5070, 6.6 hours of test speech (312 files)
+took 86 seconds, **277× real time**. All 1,748 alert transitions matched streaming
+in that historical run. [Compare alerts within the same runtime](USAGE.md#runtime-and-reproducibility).
 
 For many live sources at once (microphones, channels, test lines), `StreamGroup` runs every stream through one loaded model and scores their hops together: one RTX 5070 kept up with **240 live streams** without a late decision. [Example and capacity table](USAGE.md#monitor-many-streams-from-one-process).
 
@@ -75,6 +89,8 @@ On the **570 labeled faults** used to select the checkpoint, RC1 caught **80.4%*
 This is the selection benchmark above, so it favours the checkpoint chosen on it. Detection uses all 570 faults as the denominator, misses included. False alarms count each of the 1,020 clean recordings once if any alert opened after warm-up. AST and CLAP are general-purpose audio models, and NISQA and DNSMOS estimate speech quality. Their weights stayed frozen, and their outputs were mapped to fault labels on development data. [Exact percentages](https://huggingface.co/kanutoCL/noiseJev-16k/blob/rc1-hub1/evaluation/release-comparison.md).
 
 ## How fast is it?
+
+These measurements used 16 kHz input. They do not measure the 48 kHz conversion cost.
 
 | Use | One RTX 5070, FP32 | PyTorch GPU memory |
 |---|---|---:|
